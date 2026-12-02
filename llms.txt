@@ -2,7 +2,7 @@
 
 > Canvario turns one small JSON file (a "recipe") into a self-contained HTML report page: tiles, bars, lines and tables, with no script in the page. You give the library a function that runs a SQL query; your database connection stays in your own code. Apache 2.0.
 
-Install (.NET): `dotnet add package BPS.Canvario` (the library) and `dotnet tool install BPS.Canvario.Tool` (the `canvasctl` checker). Not yet on nuget.org: build a local feed with `tools/Pack-DevKit.ps1`.
+Install (.NET): `dotnet add package BPS.Canvario` (the library) and `dotnet tool install --global BPS.Canvario.Tool` (the `canvasctl` checker). Both are on nuget.org.
 
 Any other language (Python, Node...): `canvasctl plan` lists the SQL a recipe needs, your code runs it on your own database and writes the rows as JSON, `canvasctl draw` prints the page.
 

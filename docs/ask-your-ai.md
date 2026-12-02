@@ -130,7 +130,7 @@ Then list the fixes you recommend, smallest first, and wait for my go-ahead.
 
 ## If the AI gets stuck
 
-- **It says the package cannot be found.** The packages may not be published yet. Tell it: "Build the packages from the Canvario repository with tools\Pack-DevKit.ps1 and install from that folder, as docs/add-to-your-app.md says."
+- **It says the package cannot be found.** The packages are `BPS.Canvario` and `BPS.Canvario.Tool` on nuget.org. Check that your project is allowed to download from nuget.org. If you are running a starter from this repository, tell it: "Run tools\Pack-DevKit.ps1 first."
 - **It keeps guessing column names.** Paste the table's column list into the chat, or tell it the command that prints your schema.
 - **It wants to write its own chart code.** Tell it: "Use a Canvario recipe only. Read docs/writing-recipes.md and pick the closest file in the examples folder."
 - **The page is blank.** Ask it to open the report route by itself (not inside the frame) and read you the error.

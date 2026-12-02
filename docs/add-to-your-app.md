@@ -44,12 +44,12 @@ dotnet tool install --global BPS.Canvario.Tool
 | `BPS.Canvario` | The library: reads a recipe, writes the SQL, draws the page. It has no dependencies. |
 | `BPS.Canvario.Tool` | The `canvasctl` command: checks a recipe, and plans and draws for other languages. |
 
-**Until the packages are on nuget.org**, build them from this repository. One script makes a local folder with both, and the starters already look there:
+Both packages are on nuget.org: [BPS.Canvario](https://www.nuget.org/packages/BPS.Canvario) and [BPS.Canvario.Tool](https://www.nuget.org/packages/BPS.Canvario.Tool).
+
+**The starters are different:** they build against packages made from this repository's source. Run this once before you run a starter:
 
 ```
 powershell -File tools\Pack-DevKit.ps1
-dotnet add package BPS.Canvario --source artifacts\feed
-dotnet tool install --global BPS.Canvario.Tool --add-source artifacts\feed
 ```
 
 ## Write and check a recipe

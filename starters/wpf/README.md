@@ -4,7 +4,7 @@ A desktop window that shows one report from the repository's invented demo data 
 
 ## Run it
 
-1. Build the package feed once (until `BPS.Canvario` is on nuget.org): run `tools\Pack-DevKit.ps1`.
+1. Build the package feed once: run `tools\Pack-DevKit.ps1`. The starter uses packages made from this repository's source.
 2. In this folder: `dotnet run`. Needs Windows 11 and the WebView2 runtime (already on Windows 11).
 
 To save a picture of the page and close (a check that it works): `CanvarioStarterWpf.exe --screenshot <file.png>`.

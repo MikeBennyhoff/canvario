@@ -46,7 +46,7 @@ var html = await CanvasRecipeRenderer.RenderAsync(recipe, db.QueryAsync, ct, Can
 
 **[docs/add-to-your-app.md](docs/add-to-your-app.md) is the developer guide**: install, the query function, the SQL dialects (SQL Server, PostgreSQL, MySQL, SQLite, DuckDB), showing the page safely, and a complete Python example.
 
-The packages are `BPS.Canvario` (the library) and `BPS.Canvario.Tool` (`canvasctl`).
+The packages are on nuget.org: [`BPS.Canvario`](https://www.nuget.org/packages/BPS.Canvario) (the library) and [`BPS.Canvario.Tool`](https://www.nuget.org/packages/BPS.Canvario.Tool) (`canvasctl`).
 
 ## What is in here
 
