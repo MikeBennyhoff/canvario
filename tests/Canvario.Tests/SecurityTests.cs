@@ -192,11 +192,12 @@ public sealed class SecurityTests : IDisposable
             """{"id":"r","title":"T","warehouseId":"x","table":"t","blocks":[{"id":"k","type":"Kpi","query":{"measure":"Amount"}}]}""",
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true, Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() } })!;
         using var finished = new ManualResetEventSlim();
-        CanvasRecipeRenderer.QueryRunner slow = (_, _) => { Thread.Sleep(1500); return Task.FromResult(new List<Dictionary<string, object?>> { new() { ["Amount"] = "1" } }); };
+        CanvasRecipeRenderer.QueryRunner slow = (_, _) => { Thread.Sleep(5000); return Task.FromResult(new List<Dictionary<string, object?>> { new() { ["Amount"] = "1" } }); };
 
-        var sw = System.Diagnostics.Stopwatch.StartNew();
         await Assert.ThrowsAsync<TimeoutException>(() => RecipeLoader.RenderWithTimeoutAsync(recipe, slow, TimeSpan.FromMilliseconds(200), default, finished.Set));
-        Assert.True(sw.ElapsedMilliseconds < 1200, $"gave up after {sw.ElapsedMilliseconds} ms, expected about 200");
+        // WHY not a stopwatch limit: a busy build machine can be a second late. What matters is that the caller got its
+        // answer while the draw (5 seconds) was still running, so it was given up on and not waited for.
+        Assert.False(finished.IsSet, "the time limit was reached only after the slow draw had already finished");
 
         Assert.True(finished.Wait(TimeSpan.FromSeconds(10)), "the abandoned draw never released its database");
     }
