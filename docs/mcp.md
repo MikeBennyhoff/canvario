@@ -19,7 +19,7 @@ A report path must be the full path of an existing `.json` file. Files over 2 MB
 
 ## Install
 
-1. Build it once (needs the .NET 10 SDK): `dotnet publish canvario/src/Canvario.Mcp/Canvario.Mcp.csproj -c Release -r win-x64 --self-contained false -o C:\Tools\canvario-mcp`. The folder holds `canvario-mcp.exe` and the examples.
+1. Build it once (needs the .NET 10 SDK): `dotnet publish src/Canvario.Mcp/Canvario.Mcp.csproj -c Release -r win-x64 --self-contained false -o C:\Tools\canvario-mcp`. The folder holds `canvario-mcp.exe` and the examples.
 2. In your AI app's MCP settings add a server that runs that exe, by its full path. For Claude Desktop (`claude_desktop_config.json`):
 
 ```json
