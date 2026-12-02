@@ -20,8 +20,31 @@ jobs:
       - name: Packages the viewer, the command line and the MCP server ship have no High or Critical vulnerability
         shell: pwsh
         run: ./tools/Check-Packages.ps1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Packs into artifacts/feed, the folder the starters read their packages from.
       - name: The library and the command line pack (license, readme, icon included)
-        run: ./tools/Pack-DevKit.ps1 -Out ${{ runner.temp }}/feed
+        run: ./tools/Pack-DevKit.ps1
+        shell: pwsh
+
+      # From here on the packages are used the way a developer uses them: installed, not referenced as projects.
+      - name: The ASP.NET starter installs the package and returns its report page
+        run: dotnet test starters/aspnet-sqlite-tests/Starter.Tests.csproj --nologo
+      - name: The WPF starter builds against the package
+        run: dotnet build starters/wpf-sqlite/Starter.csproj --nologo
+      - name: canvasctl installs as a tool from the package
+        shell: pwsh
+        run: |
+          dotnet tool install BPS.Canvario.Tool --add-source artifacts/feed --tool-path ${{ runner.temp }}/tools
+          "CANVASCTL=${{ runner.temp }}\tools\canvasctl.exe" >> $env:GITHUB_ENV
+          "CANVARIO_EXAMPLES=${{ github.workspace }}\examples" >> $env:GITHUB_ENV
+      - name: The npm wrapper plans, runs the queries and draws through the installed canvasctl
+        working-directory: npm
+        run: node --test
+      - name: The Next.js starter returns its report page
+        working-directory: starters/nextjs-sqlite
+        run: npm install --no-audit --no-fund && npm test
         shell: pwsh
 
   npm:
