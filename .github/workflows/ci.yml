@@ -36,7 +36,8 @@ jobs:
         run: node --test
       - name: The npm wrapper has no known vulnerable dependency
         working-directory: npm
-        run: npm audit --omit=dev
+        # npm audit needs a lock file; the wrapper has no dependencies, so none is kept in the repository
+        run: npm install --package-lock-only --ignore-scripts && npm audit --omit=dev
 
   dco:
     if: github.event_name == 'pull_request'
