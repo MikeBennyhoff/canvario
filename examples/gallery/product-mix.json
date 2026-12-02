@@ -1,0 +1,26 @@
+{
+  "name": "Product Mix",
+  "category": "Sales",
+  "blurb": "Treemap of units sold by product — the part-to-whole product mix view.",
+  "recipe": {
+    "id": "product-mix",
+    "title": "Product Mix",
+    "subtitle": "Units sold by product",
+    "warehouseId": "sample-data",
+    "table": "OpportunityLineItem",
+    "schema": "salesforce",
+    "blocks": [
+      {
+        "id": "tree",
+        "type": "Bar",
+        "title": "Units Sold by Product",
+        "query": {
+          "measure": "Quantity",
+          "dimension": "Product2Id",
+          "aggregate": "sum",
+          "renderAs": "treemap"
+        }
+      }
+    ]
+  }
+}

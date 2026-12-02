@@ -1,0 +1,7 @@
+{
+  "id": "bar-treemap", "title": "Mix by stage", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",
+  "blocks": [
+    { "id": "tree", "type": "Bar", "title": "Amount by stage (part of whole)",
+      "query": { "measure": "Amount", "dimension": "StageName", "aggregate": "sum", "renderAs": "treemap" } }
+  ]
+}

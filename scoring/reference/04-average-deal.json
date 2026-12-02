@@ -1,0 +1,1 @@
+{ "id": "r", "title": "Average deal", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",  "blocks": [ { "id": "k", "type": "Kpi", "label": "Average deal", "query": { "measure": "Amount", "aggregate": "avg", "valueType": "money" } } ] }

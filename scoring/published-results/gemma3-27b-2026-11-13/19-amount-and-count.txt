@@ -1,0 +1,25 @@
+```json
+{
+  "id": "opportunity-report",
+  "title": "Opportunity Report",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "amount-by-account",
+      "type": "Bar",
+      "title": "Amount by Account",
+      "query": {
+        "measure": "Amount",
+        "dimension": "AccountId",
+        "sort": "Value",
+        "sortDir": "Descending",
+        "overlayMeasure": "Id",
+        "overlayAggregate": "count",
+        "valueType": "money"
+      }
+    }
+  ]
+}
+```

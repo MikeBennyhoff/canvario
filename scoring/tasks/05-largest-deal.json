@@ -1,0 +1,16 @@
+{
+  "id": "05-largest-deal",
+  "kind": "new",
+  "prompt": "Show the amount of the single largest opportunity, as money.",
+  "checks": {
+    "blocks": [
+      "Kpi"
+    ],
+    "columns": [
+      "Amount"
+    ],
+    "aggregates": [
+      "max"
+    ]
+  }
+}

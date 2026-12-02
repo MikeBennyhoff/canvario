@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>CanvarioStarter</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BPS.Canvario" Version="0.1.*" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Update="report.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="seed.sql" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

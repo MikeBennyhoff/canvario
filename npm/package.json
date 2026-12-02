@@ -1,0 +1,12 @@
+{
+  "name": "bps-canvario",
+  "version": "0.1.0",
+  "description": "Draw Canvario reports from Node: plan the SQL, run it on your own database, draw the page. A thin wrapper over the canvasctl command.",
+  "license": "Apache-2.0",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": ["index.js", "index.d.ts", "README.md"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["report", "canvario", "sql", "html", "dashboard"]
+}

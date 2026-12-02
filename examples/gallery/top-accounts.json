@@ -1,0 +1,25 @@
+{
+  "name": "Top Accounts",
+  "category": "Sales",
+  "blurb": "Ranked table of total opportunity amount by account — the \"who matters most\" view.",
+  "recipe": {
+    "id": "top-accounts",
+    "title": "Top Accounts",
+    "subtitle": "Accounts ranked by total opportunity amount",
+    "warehouseId": "sample-data",
+    "table": "Opportunity",
+    "schema": "salesforce",
+    "blocks": [
+      {
+        "id": "tbl",
+        "type": "Table",
+        "title": "Total Opportunity Amount by Account",
+        "query": {
+          "measure": "Amount",
+          "dimension": "AccountId",
+          "aggregate": "sum"
+        }
+      }
+    ]
+  }
+}

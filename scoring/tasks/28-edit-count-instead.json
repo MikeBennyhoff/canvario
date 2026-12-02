@@ -1,0 +1,15 @@
+{
+  "id": "28-edit-count-instead",
+  "kind": "edit",
+  "prompt": "Show the number of opportunities per stage instead of the amount.",
+  "start": "examples/05-bar-by-stage.json",
+  "checks": {
+    "aggregates": [
+      "count"
+    ],
+    "keepIds": [
+      "bar"
+    ],
+    "mustDiffer": true
+  }
+}

@@ -1,0 +1,74 @@
+```json
+{
+  "id": "overview",
+  "title": "Sales Overview",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "headline",
+      "type": "Section",
+      "title": "Headline",
+      "children": [
+        {
+          "id": "row",
+          "type": "Row",
+          "children": [
+            {
+              "id": "total",
+              "type": "Kpi",
+              "label": "Total Amount",
+              "query": {
+                "measure": "Amount",
+                "valueType": "money"
+              }
+            },
+            {
+              "id": "deals",
+              "type": "Kpi",
+              "label": "Number of Deals",
+              "query": {
+                "measure": "Id",
+                "aggregate": "count",
+                "valueType": "count"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "type": "Section",
+      "title": "Detail",
+      "children": [
+        {
+          "id": "amount_by_stage",
+          "type": "Bar",
+          "title": "Amount by Stage",
+          "query": {
+            "measure": "Amount",
+            "dimension": "StageName",
+            "sort": "Value",
+            "sortDir": "Descending"
+          }
+        },
+        {
+          "id": "amount_by_owner",
+          "type": "Table",
+          "title": "Amount by Owner",
+          "query": {
+            "measure": "Amount",
+            "dimension": "OwnerId",
+            "sort": "Value",
+            "sortDir": "Descending",
+            "renderAs": "callout",
+            "valueType": "money"
+          }
+        }
+      ]
+    }
+  ]
+}
+```

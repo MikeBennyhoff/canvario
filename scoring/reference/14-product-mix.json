@@ -1,0 +1,1 @@
+{ "id": "r", "title": "Product mix", "warehouseId": "sample-data", "schema": "salesforce", "table": "OpportunityLineItem",  "blocks": [ { "id": "b", "type": "Bar", "title": "Units sold by product", "query": { "measure": "Quantity", "dimension": "Product2Id", "renderAs": "treemap" } } ] }

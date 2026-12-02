@@ -1,0 +1,8 @@
+```json
+{
+  "id": "line-by-month", "title": "Amount over time", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",
+  "blocks": [
+    { "id": "trend", "type": "Line", "title": "Amount by close date", "query": { "measure": "Amount", "dimension": "CloseDate", "aggregate": "avg" } }
+  ]
+}
+```

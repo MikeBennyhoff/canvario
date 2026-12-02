@@ -1,0 +1,22 @@
+```json
+{
+  "id": "stage-split",
+  "title": "Total Amount Split by Stage",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "stage-treemap",
+      "type": "Bar",
+      "title": "Amount by Stage",
+      "query": {
+        "measure": "Amount",
+        "dimension": "StageName",
+        "renderAs": "treemap",
+        "valueType": "money"
+      }
+    }
+  ]
+}
+```

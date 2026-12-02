@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>BPS.Canvario</AssemblyName>
+    <RootNamespace>BPS.Canvario</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <!-- NuGet package BPS.Canvario (the open Canvario library). Build it with:  dotnet pack -p:OpenPackage=true
+       OpenPackage leaves out Hierarchy\ (it stays internal, like Export-Canvario.ps1 does). A normal build or a project reference is unchanged. -->
+  <PropertyGroup>
+    <PackageId>BPS.Canvario</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>BPS</Authors>
+    <Description>Turns a small JSON recipe into one self-contained HTML report page (charts, tiles, tables; no script). You supply the function that runs a SQL query, so your database connection stays in your own code.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>PACKAGE-README.md</PackageReadmeFile>
+    <PackageTags>reports;charts;html;sql;json;dashboards</PackageTags>
+    <PackageIcon>icon.png</PackageIcon>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(OpenPackage)' == 'true'">
+    <Compile Remove="Hierarchy\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="PACKAGE-README.md" Pack="true" PackagePath="\" />
+    <None Include="icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Deliberately NO PackageReference and NO ProjectReference here (see the module note
+         in CanvasRecipeRenderer.cs). Several independent host programs reference this project,
+         and none of them should have to pull in the others' dependencies (cloud SDKs, web
+         hosting, etc.) just to render a recipe. Every leaf's actual DB call is injected via CanvasRecipeRenderer.QueryRunner,
+         which is exactly what keeps this project able to stay dependency-free. -->
+  </ItemGroup>
+</Project>

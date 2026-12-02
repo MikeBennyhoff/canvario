@@ -1,0 +1,23 @@
+{
+  "id": "21-overview-page",
+  "kind": "new",
+  "prompt": "Make an overview page: a section called Headline with two numbers side by side (total amount and number of deals), and a section called Detail with a bar chart of amount by stage and a table of amount by owner.",
+  "checks": {
+    "blocks": [
+      "Section",
+      "Row",
+      "Kpi",
+      "Bar",
+      "Table"
+    ],
+    "textContains": [
+      "Headline",
+      "Detail"
+    ],
+    "columns": [
+      "Amount",
+      "StageName",
+      "OwnerId"
+    ]
+  }
+}

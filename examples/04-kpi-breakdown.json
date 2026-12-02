@@ -1,0 +1,7 @@
+{
+  "id": "kpi-breakdown", "title": "Pipeline by stage (card)", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",
+  "blocks": [
+    { "id": "stages", "type": "Kpi", "title": "Stages",
+      "query": { "measure": "Amount", "breakdownDimension": "StageName", "breakdownCountColumn": "Id", "breakdownValueMeasure": "Amount", "valueType": "money" } }
+  ]
+}

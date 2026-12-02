@@ -1,0 +1,24 @@
+```json
+{
+  "id": "opportunity-report",
+  "title": "Opportunity Report",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "top-owners",
+      "type": "Table",
+      "title": "Top Opportunity Owners",
+      "query": {
+        "measure": "Amount",
+        "dimension": "OwnerId",
+        "sort": "Value",
+        "sortDir": "Descending",
+        "renderAs": "rankedCards",
+        "valueType": "money"
+      }
+    }
+  ]
+}
+```

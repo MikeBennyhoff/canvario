@@ -1,0 +1,24 @@
+```json
+{
+  "id": "opportunity-by-stage-and-owner",
+  "title": "Opportunity Amount by Stage and Owner",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "bar-chart",
+      "type": "Bar",
+      "title": "Amount by Stage and Owner",
+      "query": {
+        "measure": "Amount",
+        "dimension": "StageName",
+        "seriesDimension": "OwnerId",
+        "sort": "Value",
+        "sortDir": "Descending",
+        "valueType": "money"
+      }
+    }
+  ]
+}
+```

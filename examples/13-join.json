@@ -1,0 +1,7 @@
+{
+  "id": "join", "title": "Line items by opportunity stage", "warehouseId": "sample-data", "schema": "salesforce", "table": "OpportunityLineItem",
+  "join": { "table": "Opportunity", "leftColumn": "OpportunityId", "rightColumn": "Id" },
+  "blocks": [
+    { "id": "by-stage", "type": "Bar", "title": "Line item value by stage of its opportunity", "query": { "measure": "TotalPrice", "dimension": "StageName" } }
+  ]
+}

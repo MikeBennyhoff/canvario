@@ -1,0 +1,49 @@
+{
+  "name": "Rep Performance",
+  "category": "Sales",
+  "blurb": "Leaderboard-style view of total opportunity amount and deals won per sales rep.",
+  "recipe": {
+    "id": "rep-performance",
+    "title": "Rep Performance",
+    "subtitle": "Won/lost opportunities and total amount by owner",
+    "warehouseId": "sample-data",
+    "table": "Opportunity",
+    "schema": "salesforce",
+    "blocks": [
+      {
+        "id": "row",
+        "type": "Row",
+        "children": [
+          {
+            "id": "amt",
+            "type": "Bar",
+            "title": "Total Amount by Owner",
+            "query": {
+              "measure": "Amount",
+              "dimension": "OwnerId",
+              "aggregate": "sum"
+            }
+          },
+          {
+            "id": "won",
+            "type": "Bar",
+            "title": "Deals Won by Owner",
+            "query": {
+              "measure": "Id",
+              "dimension": "OwnerId",
+              "aggregate": "count",
+              "filters": [
+                {
+                  "column": "StageName",
+                  "in": [
+                    "Closed Won"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+```json
+{
+  "id": "line-item-summary",
+  "title": "Line Item Summary",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "OpportunityLineItem",
+  "blocks": [
+    {
+      "id": "total-quantity",
+      "type": "Kpi",
+      "label": "Total Quantity",
+      "query": {
+        "measure": "Quantity",
+        "aggregate": "sum",
+        "valueType": "count"
+      }
+    },
+    {
+      "id": "total-price",
+      "type": "Kpi",
+      "label": "Total Price",
+      "query": {
+        "measure": "TotalPrice",
+        "aggregate": "sum",
+        "valueType": "money"
+      }
+    }
+  ]
+}
+```

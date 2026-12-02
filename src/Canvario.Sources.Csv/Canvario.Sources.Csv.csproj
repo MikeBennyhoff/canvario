@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Same DuckDB version the server product uses. The runner only opens private in-memory databases, never a catalog file. -->
+    <PackageReference Include="DuckDB.NET.Data.Full" Version="1.2.0" />
+    <ProjectReference Include="$(CanvasLibDir)BPS.Canvario.csproj" />
+  </ItemGroup>
+</Project>

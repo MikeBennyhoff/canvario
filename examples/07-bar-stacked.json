@@ -1,0 +1,7 @@
+{
+  "id": "bar-stacked", "title": "Stage by owner", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",
+  "blocks": [
+    { "id": "stack", "type": "Bar", "title": "Amount by stage, split by owner",
+      "query": { "measure": "Amount", "dimension": "StageName", "seriesDimension": "OwnerId", "aggregate": "sum" } }
+  ]
+}

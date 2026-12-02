@@ -1,0 +1,25 @@
+```json
+{
+  "id": "recipe-1",
+  "title": "Top Accounts by Opportunity Amount",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "top-accounts",
+      "type": "Table",
+      "title": "Top 5 Accounts",
+      "query": {
+        "measure": "Amount",
+        "dimension": "AccountId",
+        "sort": "Value",
+        "sortDir": "Descending",
+        "limit": 5,
+        "renderAs": "callout",
+        "valueType": "money"
+      }
+    }
+  ]
+}
+```

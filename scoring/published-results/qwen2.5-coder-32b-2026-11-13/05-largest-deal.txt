@@ -1,0 +1,21 @@
+```json
+{
+  "id": "largest-opportunity",
+  "title": "Largest Opportunity Amount",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "largest-amount",
+      "type": "Kpi",
+      "label": "Largest Opportunity Amount",
+      "query": {
+        "measure": "Amount",
+        "aggregate": "max",
+        "valueType": "money"
+      }
+    }
+  ]
+}
+```

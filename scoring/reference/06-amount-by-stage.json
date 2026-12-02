@@ -1,0 +1,1 @@
+{ "id": "r", "title": "Amount by stage", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",  "blocks": [ { "id": "b", "type": "Bar", "title": "Amount by stage", "query": { "measure": "Amount", "dimension": "StageName", "sort": "Value", "sortDir": "Descending" } } ] }

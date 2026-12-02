@@ -1,0 +1,36 @@
+```json
+{
+  "id": "opportunity-summary",
+  "title": "Opportunity Summary for Q1 2026",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "period": {
+    "column": "CloseDate",
+    "start": "2026-01-01",
+    "endExclusive": "2026-07-01"
+  },
+  "blocks": [
+    {
+      "id": "total-amount",
+      "type": "Kpi",
+      "label": "Total Amount",
+      "query": {
+        "measure": "Amount",
+        "aggregate": "sum",
+        "valueType": "money"
+      }
+    },
+    {
+      "id": "number-of-deals",
+      "type": "Kpi",
+      "label": "Number of Deals",
+      "query": {
+        "measure": "Id",
+        "aggregate": "count",
+        "valueType": "count"
+      }
+    }
+  ]
+}
+```

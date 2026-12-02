@@ -1,0 +1,1 @@
+{ "id": "r", "title": "Largest deal", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",  "blocks": [ { "id": "k", "type": "Kpi", "label": "Largest deal", "query": { "measure": "Amount", "aggregate": "max", "valueType": "money" } } ] }

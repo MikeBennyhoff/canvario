@@ -1,0 +1,23 @@
+```json
+{
+  "id": "line-chart",
+  "title": "Total Amount Over Close Date",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "line1",
+      "type": "Line",
+      "title": "Total Amount Over Close Date",
+      "query": {
+        "measure": "Amount",
+        "dimension": "CloseDate",
+        "sort": "Value",
+        "sortDir": "Ascending",
+        "valueType": "money"
+      }
+    }
+  ]
+}
+```

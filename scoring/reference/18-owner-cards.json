@@ -1,0 +1,1 @@
+{ "id": "r", "title": "Owners", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",  "blocks": [ { "id": "t", "type": "Table", "title": "Owners by amount", "query": { "measure": "Amount", "dimension": "OwnerId", "renderAs": "rankedCards", "valueType": "money" } } ] }

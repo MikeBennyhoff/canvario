@@ -1,0 +1,24 @@
+```json
+{
+  "id": "opportunity-breakdown",
+  "title": "Opportunity Breakdown by Stage",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "stage-breakdown",
+      "type": "Bar",
+      "title": "Amount by Stage",
+      "query": {
+        "measure": "Amount",
+        "dimension": "StageName",
+        "sort": "Value",
+        "sortDir": "Descending",
+        "renderAs": "treemap",
+        "valueType": "money"
+      }
+    }
+  ]
+}
+```

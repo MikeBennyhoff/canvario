@@ -1,0 +1,6 @@
+<Project>
+  <!-- Public layout: the Canvas library is src\BPS.Canvario under the repository root. -->
+  <PropertyGroup>
+    <CanvasLibDir>$(MSBuildThisFileDirectory)src\BPS.Canvario\</CanvasLibDir>
+  </PropertyGroup>
+</Project>

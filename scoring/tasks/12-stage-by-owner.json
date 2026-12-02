@@ -1,0 +1,15 @@
+{
+  "id": "12-stage-by-owner",
+  "kind": "new",
+  "prompt": "A bar chart of amount by stage where each bar is split into segments by owner.",
+  "checks": {
+    "blocks": [
+      "Bar"
+    ],
+    "columns": [
+      "Amount",
+      "StageName"
+    ],
+    "seriesDimension": "OwnerId"
+  }
+}

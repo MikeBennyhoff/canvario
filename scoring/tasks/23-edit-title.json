@@ -1,0 +1,18 @@
+{
+  "id": "23-edit-title",
+  "kind": "edit",
+  "prompt": "Change the title of the report to \"Pipeline by stage\". Leave everything else exactly as it is.",
+  "start": "examples/05-bar-by-stage.json",
+  "checks": {
+    "textContains": [
+      "Pipeline by stage"
+    ],
+    "keepIds": [
+      "bar"
+    ],
+    "unchanged": [
+      "bar"
+    ],
+    "mustDiffer": true
+  }
+}

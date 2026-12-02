@@ -1,0 +1,258 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Pipeline by Stage</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<style> :root{
+  --bg:#eef1f4; --panel:#ffffff; --line:#d8dee5; --line-soft:#e9edf1;
+  --fg:#1f2933; --dim:#52606d; --faint:#7b8794;
+  --accent:#1f4e79; --danger:#c62828; --good:#1aab40; --warn:#a66a00;
+  --hl-yellow:#f2b705; --hl-orange:#e8730c; --hl-red:#c62828; --hl-green:#1aab40; --hl-blue:#2f7fd1; --hl-gray:#8a8f98;
+  --masthead:#123a5c;
+  /* A multi-measure line chart: plan is a quiet gray, forecast is amber, and the forecast window is a light amber wash. Actual uses --accent. */
+  --plan:#8a94a0; --forecast:#b7791f; --forecast-band:rgba(183,121,31,.10);
+  /* Figures and axis text: a monospace stack that exists on Windows, macOS and Linux, so nothing is fetched. */
+  --mono: Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;
+  --sans: "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+ }
+ @media (prefers-color-scheme: dark){
+  :root{
+   --bg:#14181b; --panel:#1b2024; --line:#2c3338; --line-soft:#232a2e;
+   --fg:#e6eaed; --dim:#93a1ab; --faint:#6b7b86;
+   --accent:#5b9bd5; --danger:#e05c5c; --good:#3fb950; --warn:#d4a72c;
+   --hl-yellow:#f5c518; --hl-orange:#f08a2c; --hl-red:#e05c5c; --hl-green:#3fb950; --hl-blue:#5b9bd5; --hl-gray:#9aa3ad;
+   --masthead:#123a5c;
+   --plan:#8b98a5; --forecast:#e0a43a; --forecast-band:rgba(224,164,58,.14);
+  }
+ }
+ body{font:14px/1.6 var(--sans);margin:0;padding:0;
+  color:var(--fg);background:var(--bg)}
+ /* A colored band across the top of every Canvas report, same "deliberately fixed, not
+  neutral chrome" choice a client-facing masthead makes elsewhere in this product — a
+  report is meant to read as branded output, not a bare query dump, regardless of which
+  page theme (light/dark) the viewer is on. Added live to match the hand-built BPS
+  mockup this renderer is meant to visually match. */
+ .rpt-masthead{background:var(--masthead);padding:1.15rem 1rem}
+ .rpt-masthead-inner{max-width:1200px;margin:0 auto}
+ .rpt-page-inner{max-width:1200px;margin:0 auto;padding:1.5rem 1rem 2rem}
+ h1{font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:0 0 .3rem;color:#fff}
+ .rpt-canvas-subtitle{color:rgba(255,255,255,.78);margin:0;font-size:13px}
+ /* Eyebrow + source line.
+    Both additive/opt-in (see RenderPage): a recipe that never sets them renders the
+    exact single-block masthead every recipe already produced. */
+ .rpt-masthead-row{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;flex-wrap:wrap}
+ .rpt-masthead-eyebrow{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--warn);font-weight:600;font-family:var(--mono);margin-bottom:.15rem}
+ .rpt-masthead-src{font-size:11.5px;color:rgba(255,255,255,.72);text-align:right;
+  line-height:1.5;font-family:var(--mono);flex:0 0 auto}
+ .rpt-canvas-row{display:flex;gap:1rem;flex-wrap:wrap;margin:0 0 1.25rem}
+ .rpt-canvas-row>*{flex:1 1 220px}
+ .rpt-canvas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:0 0 1.25rem}
+ /* A Grid block's explicit `columns` count (RenderGrid's inline style) fixes N equal-width
+    tracks regardless of viewport — fine on desktop, but N=4 on a 375px phone gives ~85px
+    columns and every card overflows. Found by checking the page with the browser's
+    own mobile emulation, not just read from the CSS. Beat the inline style back to the same
+    auto-fit/minmax responsive behavior the no-columns default already has, but only once the
+    viewport is too narrow for a fixed count to make sense — desktop keeps the author's choice. */
+ @media (max-width:480px){.rpt-canvas-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important}
+  h1{font-size:20px} .rpt-page-inner{padding:1rem .75rem 1.5rem} .rpt-masthead-src{text-align:left}}
+ .rpt-canvas-section{margin:0 0 1.5rem}
+ .rpt-canvas-section-title{font-size:16px;font-weight:600;margin:0 0 .6rem;color:var(--fg)}
+ /* Section-tag divider:
+    RenderAs=="tag" on a Row/Grid/Section swaps the bold heading above for this compact
+    uppercase label instead — a lightweight divider between report sections, not a
+    card/heading. Generous top margin since it's meant to visually separate whatever
+    came before it, unlike section-title which sits snug against its own section. */
+ .rpt-canvas-section-tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--dim);margin:2.25rem 0 .65rem;font-family:var(--mono)}
+ .rpt-chart-head{display:flex;justify-content:space-between;align-items:flex-start;
+  flex-wrap:wrap;gap:.6rem;margin:0 0 .5rem}
+ .rpt-canvas-chart-title{font-size:14px;font-weight:600;color:var(--fg);margin:0}
+ .rpt-canvas-chart-subtitle{font-size:12px;color:var(--dim);margin:.15rem 0 0;max-width:52ch}
+ .rpt-chart-legend{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center;
+  font-size:12px;color:var(--dim)}
+ .rpt-chart-legend-line.rpt-chart-legend-actual{border-top:3px solid var(--accent)}
+ .rpt-chart-legend-line.rpt-chart-legend-plan{border-top:2px solid var(--plan)}
+ .rpt-chart-legend-line.rpt-chart-legend-forecast{border-top:2px dashed var(--forecast)}
+ .rpt-chart-legend-swatch.rpt-chart-legend-fc{background:var(--forecast-band);border:1px dashed var(--forecast);width:11px;height:9px}
+ .rpt-chart-legend-item{display:flex;align-items:center;gap:.35rem}
+ .rpt-chart-legend-swatch{width:9px;height:9px;border-radius:2px;display:inline-block}
+ .rpt-chart-legend-line{width:15px;height:0;display:inline-block;border-top:2px solid var(--fg)}
+ .rpt-chart-legend-line-dashed{border-top-style:dashed}
+ .rpt-chart-legend-line-accent{border-top-color:var(--accent)}
+ .rpt-canvas-text{color:var(--dim);font-size:13px;line-height:1.6}
+ .rpt-canvas-link{color:var(--accent);font-size:13px;text-decoration:underline}
+ .rpt-canvas-nav-link{display:inline-block;color:var(--fg);background:var(--band,rgba(127,127,127,.15));border:1px solid var(--border);border-radius:6px;padding:.4rem .9rem;font-size:13px;font-weight:600;text-decoration:none;margin:0 .35rem .35rem 0}
+ .rpt-canvas-nav-link:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+ .rpt-kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem;margin:0 0 1.25rem}
+ /* Top accent bar + a bigger number distinguish a KPI (the headline figure) from a chart
+  or table (supporting detail) — before this, both got the identical bordered-box
+  treatment and nothing signaled "read this one first." Found in a design review. */
+ .rpt-kpi{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:6px;padding:.85rem 1rem;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+ .rpt-kpi-title{font-size:12px;color:var(--dim);margin-bottom:.25rem}
+ .rpt-kpi-label{font-size:12px;color:var(--dim);margin-bottom:.25rem}
+ .rpt-kpi-val{font-size:26px;line-height:1.2;font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+ .rpt-kpi.st-bad{border-left:5px solid var(--bad,#b3261e)}.rpt-kpi.st-watch{border-left:5px solid var(--warn,#a66a00)}.rpt-kpi.st-ok{border-left:5px solid var(--good,#2e7d32)}
+ .rpt-kpi-st{margin-top:.3rem;font-size:12px;font-weight:600}.st-bad .rpt-kpi-st{color:var(--bad,#b3261e)}.st-watch .rpt-kpi-st{color:var(--warn,#a66a00)}.st-ok .rpt-kpi-st{color:var(--good,#2e7d32)}
+ /* Richer KPI card fields — subtitle ("X% to plan"), Plan/Total bordered rows, and a
+  static caption — added to match a denser dashboard KPI style. */
+ .rpt-kpi-subtitle{font-size:12px;color:var(--dim);margin-top:.15rem}
+ .rpt-kpi-up{color:var(--good);font-weight:600}
+ .rpt-kpi-down{color:var(--danger);font-weight:600}
+ .rpt-kpi-caption{font-size:11.5px;color:var(--faint);margin-top:.4rem;line-height:1.5}
+ .rpt-kpi-extra-row{display:flex;justify-content:space-between;align-items:baseline;
+  margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--line-soft);font-size:13px}
+ .rpt-kpi-extra-row span:first-child{color:var(--dim)}
+ .rpt-kpi-extra-row span:last-child{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+ .rpt-kpi-headline{margin-bottom:.2rem}
+ .rpt-chart-wrap{margin:0 0 1rem;padding:.75rem .5rem .25rem;background:var(--panel);
+  border:1px solid var(--line);border-radius:6px;overflow-x:auto;
+  box-shadow:0 1px 2px rgba(16,24,40,.05)}
+ .rpt-chart{display:block;max-height:260px}
+ .rpt-chart-axis{stroke:var(--line);stroke-width:1}
+ .rpt-chart-grid{stroke:var(--line-soft);stroke-width:1;stroke-dasharray:2 3}
+ .rpt-chart-tick{fill:var(--faint);font:8px 'Consolas','Segoe UI',monospace}
+ @media print{
+  body{background:#fff}
+  .rpt-masthead{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rpt-chart-wrap,.rpt-kpi,.rpt-canvas-section-title{break-inside:avoid;page-break-inside:avoid}
+  .rpt-chart-hint{display:none}
+  .rpt-page-inner{padding-top:.75rem}
+  .rpt-chart-wrap,.rpt-kpi{box-shadow:none}
+  .rpt-chart-fc-band,.rpt-chart-legend-fc{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rpt-thresh-table tr{break-inside:avoid;page-break-inside:avoid}
+ }
+ /* Multi-measure line chart. Each style differs by pattern and point shape as well as colour. */
+ .rpt-chart-ml{stroke-linejoin:round;stroke-linecap:round}
+ .rpt-chart-ml-actual{stroke:var(--accent);stroke-width:2.5}
+ .rpt-chart-ml-plan{stroke:var(--plan);stroke-width:1.5}
+ .rpt-chart-ml-forecast{stroke:var(--forecast);stroke-width:2;stroke-dasharray:6 4}
+ .rpt-chart-ml-join{stroke-width:1.5;opacity:.7}
+ .rpt-chart-mp-actual{fill:var(--accent)}
+ .rpt-chart-mp-plan{fill:var(--plan)}
+ .rpt-chart-mp-forecast{fill:var(--panel);stroke:var(--forecast);stroke-width:1.75}
+ .rpt-chart-fc-band{fill:var(--forecast-band)}
+ .rpt-chart-fc-edge{stroke:var(--forecast);stroke-width:1;stroke-dasharray:2 3}
+ .rpt-chart-fc-lbl{fill:var(--forecast);font:600 8px var(--sans)}
+ /* A dense multi-measure chart: it fills the card's width, and its text is sized here (viewBox units), larger on a narrow screen where the whole chart is scaled down. */
+ .rpt-chart-wide{width:100%;max-height:340px}
+ .rpt-chart-wide text{font-size:10.5px}
+ @media (max-width:600px){.rpt-chart-wide text{font-size:15px}}
+ .rpt-chart-bar{fill:var(--accent)}
+ .rpt-chart-bar-max{fill:var(--danger)}
+ .rpt-chart-line{stroke:var(--accent);stroke-width:2}
+ .rpt-chart-pt{fill:var(--accent)}
+ /* recipe highlights: after every default bar/point fill so they win, whatever the chart type */
+ .rpt-hl-yellow{fill:var(--hl-yellow)} .rpt-hl-orange{fill:var(--hl-orange)} .rpt-hl-red{fill:var(--hl-red)}
+ .rpt-hl-green{fill:var(--hl-green)} .rpt-hl-blue{fill:var(--hl-blue)} .rpt-hl-gray{fill:var(--hl-gray)}
+ .rpt-chart-val{fill:var(--dim);font:600 8px 'Consolas','Segoe UI',monospace}
+ .rpt-chart-lbl{fill:var(--faint);font:8px "Segoe UI",system-ui,sans-serif}
+ .rpt-chart-seg-val{fill:#fff;font:600 9px 'Consolas','Segoe UI',monospace}
+ .rpt-chart-overlay-line{stroke:var(--fg);stroke-width:2;stroke-dasharray:5 4}
+ .rpt-chart-overlay-pt{fill:var(--panel);stroke:var(--fg);stroke-width:1.5}
+ .rpt-chart-overlay2-line{stroke:var(--accent);stroke-width:2}
+ .rpt-chart-overlay2-pt{fill:var(--accent)}
+ .rpt-chart-lbl2{fill:var(--faint);font:8px "Segoe UI",system-ui,sans-serif}
+ .rpt-kpi-bucketbar{height:6px;border-radius:3px;overflow:hidden;display:flex;
+  background:var(--line);margin:.4rem 0}
+ .rpt-kpi-bucketbar span{height:100%}
+ .rpt-kpi-spark-wrap{margin:.3rem 0 .1rem}
+ .rpt-kpi-spark{display:block}
+ .rpt-kpi-line-spark{display:inline-flex;align-items:center;margin-left:.5rem;vertical-align:middle}
+ .rpt-kpi-line-spark .rpt-kpi-spark{width:44px;height:16px}
+ .rpt-kpi-spark-area{fill:var(--accent);opacity:.12;stroke:none}
+ .rpt-kpi-spark-line{fill:none;stroke:var(--accent);stroke-width:1.4}
+ .rpt-kpi-spark-dot{fill:var(--accent)}
+ .rpt-kpi-breakdown{padding:.85rem 1rem 1rem}
+ .rpt-kpi-brk-row{display:grid;grid-template-columns:14px 1fr auto auto auto;gap:.5rem;align-items:center;padding:.25rem 0;font-size:12.5px}
+ .rpt-kpi-brk-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+ .rpt-kpi-brk-label{color:var(--fg)}
+ .rpt-kpi-brk-spark{display:inline-flex;align-items:center}
+ .rpt-kpi-brk-spark .rpt-kpi-spark{width:44px;height:16px}
+ .rpt-kpi-brk-count{color:var(--dim);text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+ .rpt-kpi-brk-val{color:var(--fg);font-weight:600;text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+ .rpt-thresh-table{width:100%;border-collapse:collapse;font-size:13px}
+ .rpt-thresh-table th{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);
+  color:var(--dim);font-size:12px;font-weight:600;white-space:nowrap}
+ .rpt-thresh-table td{padding:.4rem .6rem;border-bottom:1px solid var(--line-soft)}
+ .rpt-thresh-table tbody tr:last-child td{border-bottom:none}
+ /* The first column is the label; every other column holds figures, so they line up on the right. */
+ .rpt-thresh-table th:not(:first-child),.rpt-thresh-table td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+ .rpt-thresh-table td:first-child{white-space:nowrap}
+ .rpt-thresh-good{border-left:3px solid var(--good)}
+ .rpt-thresh-warn{border-left:3px solid var(--warn)}
+ .rpt-thresh-bad{border-left:3px solid var(--danger)}
+ .rpt-empty{color:var(--faint);font-style:italic;font-size:13px;padding:.4rem 0}
+ .rpt-thresh-more{margin-top:.3rem}
+ .rpt-thresh-more>summary{cursor:pointer;color:var(--dim);font-size:12px;padding:.3rem 0;list-style:none}
+ .rpt-thresh-more>summary::-webkit-details-marker{display:none}
+ .rpt-thresh-more>summary::before{content:"▸ ";display:inline-block}
+ .rpt-thresh-more[open]>summary::before{content:"▾ "}
+ .rpt-thresh-more>summary:hover{color:var(--fg)}
+ .rpt-chart-hint{color:var(--faint);font-size:11px;font-style:italic;margin-top:.3rem}
+ .rpt-rankcard-row{display:grid;grid-template-columns:150px 70px 1fr 72px;align-items:center;gap:12px;padding:7px 4px}
+ .rpt-rankcard-row-margin{grid-template-columns:150px 70px 1fr 52px 72px}
+ .rpt-rankcard-row+.rpt-rankcard-row{border-top:1px solid var(--border)}
+ .rpt-rankcard-label{font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .rpt-rankcard-spark svg{width:70px;height:20px;display:block}
+ .rpt-rankcard-track{position:relative;height:10px;border-radius:5px;background:var(--band,rgba(127,127,127,.15));overflow:hidden}
+ .rpt-rankcard-fill{position:absolute;top:0;bottom:0;border-radius:5px}
+ .rpt-rankcard-margin{font-size:12px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .rpt-rankcard-margin.good{color:var(--good)}
+ .rpt-rankcard-margin.danger{color:var(--danger)}
+ .rpt-rankcard-val{font-size:12px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .rpt-treemap{display:flex;gap:3px;width:100%}
+ .rpt-treemap-grid{display:grid;gap:3px}
+ .rpt-treemap-tile{display:flex;flex-direction:column;justify-content:flex-end;
+  padding:.6rem .7rem;border-radius:4px;color:#fff;overflow:hidden;min-width:0;
+  min-height:0;height:100%;box-sizing:border-box}
+ .rpt-treemap-pct{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+ .rpt-treemap-label{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .rpt-treemap-val{font-size:10.5px;opacity:.85;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.rpt-pie{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+ .rpt-pie-svg{width:220px;height:220px;flex:none}
+ .rpt-pie-slice{stroke:var(--panel);stroke-width:2}
+ .rpt-pie-hole{fill:var(--panel)}
+ .rpt-pie-total{font-size:20px;font-weight:600;fill:var(--fg);font-variant-numeric:tabular-nums}
+ .rpt-pie-total-label{font-size:11px;fill:var(--dim);opacity:.8}
+ .rpt-pie-legend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-width:180px;flex:1}
+ .rpt-pie-legend li{display:flex;align-items:center;gap:8px;font-size:12.5px}
+ .rpt-pie-dot{width:10px;height:10px;border-radius:50%;flex:none}
+ .rpt-pie-label{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .rpt-pie-val{margin-left:auto;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:11.5px;opacity:.85}
+ .rpt-heatmatrix{border-collapse:collapse;width:100%;font-size:11.5px;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+ .rpt-heatmatrix th,.rpt-heatmatrix td{padding:.45rem .55rem;text-align:right;white-space:nowrap}
+ .rpt-heatmatrix thead th{color:var(--dim);font-size:11px;font-weight:600;border-bottom:1px solid var(--line);font-family:"Segoe UI",system-ui,sans-serif}
+ .rpt-gauge-wrap{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+ .rpt-gauge{width:100%;max-width:260px;height:auto}
+ .rpt-gauge-labels{display:flex;justify-content:space-between;width:100%;max-width:260px}
+ .rpt-gauge-label-left,.rpt-gauge-label-right{display:flex;flex-direction:column}
+ .rpt-gauge-label-right{align-items:flex-end;text-align:right}
+ .rpt-gauge-label-tag{font-size:11px;color:var(--dim)}
+ .rpt-gauge-label-val{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+ .rpt-heatmatrix thead th:first-child,.rpt-heatmatrix tbody th{text-align:left}
+ .rpt-heatmatrix tbody th{color:var(--fg);font-weight:600;font-size:12px;font-family:"Segoe UI",system-ui,sans-serif}
+ .rpt-heatmatrix tfoot{border-top:1px solid var(--line);font-weight:600}
+ .rpt-heatmatrix tfoot th{text-align:left;font-family:"Segoe UI",system-ui,sans-serif}
+ .rpt-heatmatrix-total{font-weight:600}
+ .rpt-callout{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.1rem}
+ .rpt-callout-row{display:grid;grid-template-columns:20px 1fr auto;gap:.6rem;align-items:center;
+  padding:.4rem .2rem;font-size:13px;border-bottom:1px solid var(--line-soft)}
+ .rpt-callout-row:last-child{border-bottom:none}
+ .rpt-callout-rank{color:var(--faint);font-size:11px;font-weight:600;text-align:right;font-family:var(--mono)}
+ .rpt-callout-label{color:var(--fg)}
+ .rpt-callout-val{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;
+  display:flex;align-items:center;justify-content:flex-end;gap:.3rem;font-family:var(--mono)}
+ .rpt-callout-up{color:var(--good)}
+ .rpt-callout-down{color:var(--danger)}</style></head><body>
+<div class="rpt-masthead"><div class="rpt-masthead-inner">
+<div>
+
+<h1>Pipeline by Stage</h1>
+<p class="rpt-canvas-subtitle">Open and closed opportunity amount by stage</p>
+</div>
+</div></div>
+<div class="rpt-page-inner">
+<section data-canvario-block="pipeline-by-stage" data-canvario-type="Section" class="rpt-canvas-section"><div data-canvario-block="bar" data-canvario-type="Bar" class="rpt-chart-wrap" id="cv-bar"><div class="rpt-chart-head"><div><div class="rpt-canvas-chart-title">Opportunity Amount by Stage</div></div></div><svg viewBox="0 0 560 240" xmlns="http://www.w3.org/2000/svg" class="rpt-chart"><text x="36" y="197" class="rpt-chart-tick" text-anchor="end">0</text><line x1="40" y1="151.5" x2="552" y2="151.5" class="rpt-chart-grid" /><text x="36" y="154.5" class="rpt-chart-tick" text-anchor="end">1M</text><line x1="40" y1="109" x2="552" y2="109" class="rpt-chart-grid" /><text x="36" y="112" class="rpt-chart-tick" text-anchor="end">2M</text><line x1="40" y1="66.5" x2="552" y2="66.5" class="rpt-chart-grid" /><text x="36" y="69.5" class="rpt-chart-tick" text-anchor="end">3M</text><line x1="40" y1="24" x2="552" y2="24" class="rpt-chart-grid" /><text x="36" y="27" class="rpt-chart-tick" text-anchor="end">4M</text><line x1="40" y1="194" x2="552" y2="194" class="rpt-chart-axis" /><rect x="54.67" y="86.74" width="56" height="107.26" rx="2" class="rpt-chart-bar"><title>Closed Lost: 2.5M</title></rect><text x="82.67" y="82.74" class="rpt-chart-val" text-anchor="middle">2.5M</text><text x="82.67" y="208" class="rpt-chart-lbl" text-anchor="middle">Closed Lost<title>Closed Lost</title></text><rect x="140" y="40.97" width="56" height="153.03" rx="2" class="rpt-chart-bar rpt-chart-bar-max"><title>Closed Won: 3.6M</title></rect><text x="168" y="36.97" class="rpt-chart-val" text-anchor="middle">3.6M</text><text x="168" y="208" class="rpt-chart-lbl" text-anchor="middle">Closed Won<title>Closed Won</title></text><rect x="225.33" y="139.91" width="56" height="54.09" rx="2" class="rpt-chart-bar"><title>Negotiation: 1.3M</title></rect><text x="253.33" y="135.91" class="rpt-chart-val" text-anchor="middle">1.3M</text><text x="253.33" y="208" class="rpt-chart-lbl" text-anchor="middle">Negotiation<title>Negotiation</title></text><rect x="310.67" y="142.48" width="56" height="51.52" rx="2" class="rpt-chart-bar"><title>Proposal: 1.2M</title></rect><text x="338.67" y="138.48" class="rpt-chart-val" text-anchor="middle">1.2M</text><text x="338.67" y="208" class="rpt-chart-lbl" text-anchor="middle">Proposal<title>Proposal</title></text><rect x="396" y="90.27" width="56" height="103.73" rx="2" class="rpt-chart-bar"><title>Prospecting: 2.4M</title></rect><text x="424" y="86.27" class="rpt-chart-val" text-anchor="middle">2.4M</text><text x="424" y="208" class="rpt-chart-lbl" text-anchor="middle">Prospecting<title>Prospecting</title></text><rect x="481.33" y="110.82" width="56" height="83.18" rx="2" class="rpt-chart-bar"><title>Qualification: 2M</title></rect><text x="509.33" y="106.82" class="rpt-chart-val" text-anchor="middle">2M</text><text x="509.33" y="208" class="rpt-chart-lbl" text-anchor="middle">Qualification<title>Qualification</title></text></svg></div><div data-canvario-block="cnt" data-canvario-type="Bar" class="rpt-chart-wrap" id="cv-cnt"><div class="rpt-chart-head"><div><div class="rpt-canvas-chart-title">Opportunity Count by Stage</div></div></div><svg viewBox="0 0 560 240" xmlns="http://www.w3.org/2000/svg" class="rpt-chart"><text x="36" y="197" class="rpt-chart-tick" text-anchor="end">0</text><line x1="40" y1="151.5" x2="552" y2="151.5" class="rpt-chart-grid" /><text x="36" y="154.5" class="rpt-chart-tick" text-anchor="end">10</text><line x1="40" y1="109" x2="552" y2="109" class="rpt-chart-grid" /><text x="36" y="112" class="rpt-chart-tick" text-anchor="end">20</text><line x1="40" y1="66.5" x2="552" y2="66.5" class="rpt-chart-grid" /><text x="36" y="69.5" class="rpt-chart-tick" text-anchor="end">30</text><line x1="40" y1="24" x2="552" y2="24" class="rpt-chart-grid" /><text x="36" y="27" class="rpt-chart-tick" text-anchor="end">40</text><line x1="40" y1="194" x2="552" y2="194" class="rpt-chart-axis" /><rect x="54.67" y="87.75" width="56" height="106.25" rx="2" class="rpt-chart-bar"><title>Closed Lost: 25</title></rect><text x="82.67" y="83.75" class="rpt-chart-val" text-anchor="middle">25</text><text x="82.67" y="208" class="rpt-chart-lbl" text-anchor="middle">Closed Lost<title>Closed Lost</title></text><rect x="140" y="32.5" width="56" height="161.5" rx="2" class="rpt-chart-bar rpt-chart-bar-max"><title>Closed Won: 38</title></rect><text x="168" y="28.5" class="rpt-chart-val" text-anchor="middle">38</text><text x="168" y="208" class="rpt-chart-lbl" text-anchor="middle">Closed Won<title>Closed Won</title></text><rect x="225.33" y="126" width="56" height="68" rx="2" class="rpt-chart-bar"><title>Negotiation: 16</title></rect><text x="253.33" y="122" class="rpt-chart-val" text-anchor="middle">16</text><text x="253.33" y="208" class="rpt-chart-lbl" text-anchor="middle">Negotiation<title>Negotiation</title></text><rect x="310.67" y="138.75" width="56" height="55.25" rx="2" class="rpt-chart-bar"><title>Proposal: 13</title></rect><text x="338.67" y="134.75" class="rpt-chart-val" text-anchor="middle">13</text><text x="338.67" y="208" class="rpt-chart-lbl" text-anchor="middle">Proposal<title>Proposal</title></text><rect x="396" y="83.5" width="56" height="110.5" rx="2" class="rpt-chart-bar"><title>Prospecting: 26</title></rect><text x="424" y="79.5" class="rpt-chart-val" text-anchor="middle">26</text><text x="424" y="208" class="rpt-chart-lbl" text-anchor="middle">Prospecting<title>Prospecting</title></text><rect x="481.33" y="100.5" width="56" height="93.5" rx="2" class="rpt-chart-bar"><title>Qualification: 22</title></rect><text x="509.33" y="96.5" class="rpt-chart-val" text-anchor="middle">22</text><text x="509.33" y="208" class="rpt-chart-lbl" text-anchor="middle">Qualification<title>Qualification</title></text></svg></div></section>
+</div>
+</body></html>

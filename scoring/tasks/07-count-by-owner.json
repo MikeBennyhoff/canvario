@@ -1,0 +1,16 @@
+{
+  "id": "07-count-by-owner",
+  "kind": "new",
+  "prompt": "A bar chart of how many opportunities each owner has.",
+  "checks": {
+    "blocks": [
+      "Bar"
+    ],
+    "columns": [
+      "OwnerId"
+    ],
+    "aggregates": [
+      "count"
+    ]
+  }
+}

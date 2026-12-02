@@ -1,0 +1,1041 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canvario recipe (spec v0.1)",
+  "description": "A report recipe: measures and dimensions by name, never SQL. The meaning of each field is in canvario-report-spec.md.",
+  "type": [
+    "object",
+    "null"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "warehouseId": {
+      "type": "string"
+    },
+    "table": {
+      "type": "string"
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "Row",
+              "Grid",
+              "Section",
+              "Kpi",
+              "Line",
+              "Bar",
+              "Table",
+              "Matrix",
+              "Text"
+            ]
+          },
+          "children": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/properties/blocks/items"
+            },
+            "default": null
+          },
+          "columns": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "subtitle": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "query": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "measure": {
+                "type": "string"
+              },
+              "dimension": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "aggregate": {
+                "type": "string",
+                "default": "sum"
+              },
+              "renderAs": {
+                "type": "string",
+                "default": "bar"
+              },
+              "sort": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "sortDir": {
+                "type": "string",
+                "default": "Ascending"
+              },
+              "limit": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "default": null
+              },
+              "valueScale": {
+                "type": "number",
+                "default": 1
+              },
+              "valueType": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "measures": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "default": null
+              },
+              "columnDimension": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "seriesDimension": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "overlayMeasure": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "overlayAggregate": {
+                "type": "string",
+                "default": "sum"
+              },
+              "overlayTable": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "overlaySchema": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "overlayJoin": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "table": {
+                    "type": "string"
+                  },
+                  "leftColumn": {
+                    "type": "string"
+                  },
+                  "rightColumn": {
+                    "type": "string"
+                  },
+                  "schema": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "default": null
+                  }
+                },
+                "required": [
+                  "table",
+                  "leftColumn",
+                  "rightColumn"
+                ],
+                "default": null
+              },
+              "overlay2Measure": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "overlay2Aggregate": {
+                "type": "string",
+                "default": "avg"
+              },
+              "overlay2Table": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "overlay2Schema": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "overlay2Join": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "table": {
+                    "type": "string"
+                  },
+                  "leftColumn": {
+                    "type": "string"
+                  },
+                  "rightColumn": {
+                    "type": "string"
+                  },
+                  "schema": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "default": null
+                  }
+                },
+                "required": [
+                  "table",
+                  "leftColumn",
+                  "rightColumn"
+                ],
+                "default": null
+              },
+              "breakdownDimension": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "breakdownCountColumn": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "breakdownValueMeasure": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "planMeasure": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "planAggregate": {
+                "type": "string",
+                "default": "sum"
+              },
+              "planLabel": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "planDistinctByColumn": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "totalLabel": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "totalCountColumn": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "totalValueMeasure": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "totalDistinctByColumn": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "priorPeriodColumn": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "currentPeriodStart": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "currentPeriodEndExclusive": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "priorPeriodStart": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "priorPeriodEndExclusive": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "sparklineDimension": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "seriesSources": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "table": {
+                      "type": "string"
+                    },
+                    "measure": {
+                      "type": "string"
+                    },
+                    "seriesLabel": {
+                      "type": "string"
+                    },
+                    "schema": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "aggregate": {
+                      "type": "string",
+                      "default": "sum"
+                    },
+                    "dimensionColumn": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "join": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "table": {
+                          "type": "string"
+                        },
+                        "leftColumn": {
+                          "type": "string"
+                        },
+                        "rightColumn": {
+                          "type": "string"
+                        },
+                        "schema": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "default": null
+                        }
+                      },
+                      "required": [
+                        "table",
+                        "leftColumn",
+                        "rightColumn"
+                      ],
+                      "default": null
+                    }
+                  },
+                  "required": [
+                    "table",
+                    "measure",
+                    "seriesLabel"
+                  ]
+                },
+                "default": null
+              },
+              "segmentSources": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/properties/blocks/items/properties/query/properties/seriesSources/items"
+                },
+                "default": null
+              },
+              "marginMeasure": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "marginDenominator": {
+                "type": "string",
+                "default": "total"
+              },
+              "marginTable": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "marginSchema": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "marginJoin": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "table": {
+                    "type": "string"
+                  },
+                  "leftColumn": {
+                    "type": "string"
+                  },
+                  "rightColumn": {
+                    "type": "string"
+                  },
+                  "schema": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "default": null
+                  }
+                },
+                "required": [
+                  "table",
+                  "leftColumn",
+                  "rightColumn"
+                ],
+                "default": null
+              },
+              "sparklineTable": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "sparklineSchema": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "sparklineJoin": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "table": {
+                    "type": "string"
+                  },
+                  "leftColumn": {
+                    "type": "string"
+                  },
+                  "rightColumn": {
+                    "type": "string"
+                  },
+                  "schema": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "default": null
+                  }
+                },
+                "required": [
+                  "table",
+                  "leftColumn",
+                  "rightColumn"
+                ],
+                "default": null
+              },
+              "filters": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "column": {
+                      "type": "string"
+                    },
+                    "min": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "max": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "maxExclusive": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "in": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "default": null
+                    },
+                    "notIn": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "default": null
+                    },
+                    "notLike": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "default": null
+                    },
+                    "subquery": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "table": {
+                          "type": "string"
+                        },
+                        "keyColumn": {
+                          "type": "string"
+                        },
+                        "where": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/properties/blocks/items/properties/query/properties/filters/items"
+                          }
+                        },
+                        "schema": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "default": null
+                        }
+                      },
+                      "required": [
+                        "table",
+                        "keyColumn",
+                        "where"
+                      ],
+                      "default": null
+                    },
+                    "keepNull": {
+                      "type": "boolean",
+                      "default": false
+                    }
+                  },
+                  "required": [
+                    "column"
+                  ]
+                },
+                "default": null
+              },
+              "seriesMeasures": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "measure": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "aggregate": {
+                      "type": "string",
+                      "default": "sum"
+                    },
+                    "style": {
+                      "type": "string",
+                      "default": "actual"
+                    }
+                  },
+                  "required": [
+                    "measure"
+                  ]
+                },
+                "default": null
+              },
+              "forecastFrom": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              }
+            },
+            "required": [
+              "measure"
+            ],
+            "default": null
+          },
+          "format": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "thresholds": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "at": {
+                      "type": "number"
+                    },
+                    "cssClass": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "cssClass"
+                  ]
+                },
+                "default": null
+              },
+              "thresholdColumnIndex": {
+                "type": "integer",
+                "default": 1
+              },
+              "categoryColors": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "default": null
+              },
+              "thresholdRule": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              }
+            },
+            "default": null
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "caption": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "renderAs": {
+            "type": "string",
+            "default": "section"
+          },
+          "table": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "schema": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "blockJoin": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "table": {
+                "type": "string"
+              },
+              "leftColumn": {
+                "type": "string"
+              },
+              "rightColumn": {
+                "type": "string"
+              },
+              "schema": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              }
+            },
+            "required": [
+              "table",
+              "leftColumn",
+              "rightColumn"
+            ],
+            "default": null
+          },
+          "href": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "highlights": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "color": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "color"
+              ]
+            },
+            "default": null
+          },
+          "isContainer": {
+            "type": "boolean"
+          },
+          "isDataLeaf": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "type"
+        ]
+      }
+    },
+    "schema": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "join": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "table": {
+          "type": "string"
+        },
+        "leftColumn": {
+          "type": "string"
+        },
+        "rightColumn": {
+          "type": "string"
+        },
+        "schema": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "table",
+        "leftColumn",
+        "rightColumn"
+      ],
+      "default": null
+    },
+    "filters": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "#/properties/blocks/items/properties/query/properties/filters/items"
+      },
+      "default": null
+    },
+    "period": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "column": {
+          "type": "string"
+        },
+        "start": {
+          "type": "string"
+        },
+        "endExclusive": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "column",
+        "start",
+        "endExclusive"
+      ],
+      "default": null
+    },
+    "allowedRoles": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "default": null
+    },
+    "eyebrow": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "sourceLine": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "sqlModelId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "workspaceId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "datasetId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "subtitle",
+    "warehouseId",
+    "table",
+    "blocks"
+  ]
+}

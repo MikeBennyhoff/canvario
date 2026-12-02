@@ -1,0 +1,47 @@
+## 01-kpi-total.json
+SELECT SUM([Amount]) AS [Amount] FROM [salesforce].[Opportunity];
+## 02-kpi-count-filtered.json
+SELECT COUNT([Id]) AS [Id] FROM [salesforce].[Opportunity] WHERE [StageName] IN ('Closed Won');
+SELECT COUNT([Id]) AS [Id] FROM [salesforce].[Opportunity];
+## 03-kpi-strip.json
+SELECT SUM([Quantity]) AS [Quantity], SUM([TotalPrice]) AS [TotalPrice] FROM [salesforce].[OpportunityLineItem];
+## 04-kpi-breakdown.json
+SELECT [StageName], COUNT([Id]) AS Cnt, SUM([Amount]) AS Value FROM [salesforce].[Opportunity] GROUP BY [StageName] ORDER BY [StageName];
+## 05-bar-by-stage.json
+SELECT [StageName], SUM([Amount]) AS Value FROM [salesforce].[Opportunity] GROUP BY [StageName] ORDER BY Value DESC;
+## 06-bar-treemap.json
+SELECT [StageName], SUM([Amount]) AS Value FROM [salesforce].[Opportunity] GROUP BY [StageName] ORDER BY [StageName] ASC;
+## 07-bar-stacked.json
+SELECT [StageName], [OwnerId], SUM([Amount]) AS Value FROM [salesforce].[Opportunity] GROUP BY [StageName], [OwnerId] ORDER BY [StageName] ASC, [OwnerId];
+## 08-line-by-month.json
+SELECT [CloseDate], SUM([Amount]) AS Value FROM [salesforce].[Opportunity] GROUP BY [CloseDate] ORDER BY [CloseDate] ASC;
+## 09-table-top-accounts.json
+SELECT TOP 10 [AccountId], SUM([Amount]) AS Value FROM [salesforce].[Opportunity] GROUP BY [AccountId] ORDER BY Value DESC;
+## 10-table-callout.json
+SELECT TOP 5 [AccountId], SUM([Amount]) AS Value FROM [salesforce].[Opportunity] GROUP BY [AccountId] ORDER BY Value DESC;
+## 11-layout-sections.json
+SELECT SUM([Amount]) AS [Amount] FROM [salesforce].[Opportunity];
+SELECT COUNT([Id]) AS [Id] FROM [salesforce].[Opportunity];
+SELECT [StageName], SUM([Amount]) AS Value FROM [salesforce].[Opportunity] GROUP BY [StageName] ORDER BY [StageName] ASC;
+SELECT [OwnerId], SUM([Amount]) AS Value FROM [salesforce].[Opportunity] GROUP BY [OwnerId] ORDER BY Value DESC;
+## 12-filters-and-period.json
+SELECT COUNT([Id]) AS [Id] FROM [salesforce].[Opportunity] WHERE [Amount] >= 10000 AND [CloseDate] >= '2026-01-01' AND [CloseDate] < '2026-07-01';
+SELECT [StageName], SUM([Amount]) AS Value FROM [salesforce].[Opportunity] WHERE [Amount] >= 10000 AND [CloseDate] >= '2026-01-01' AND [CloseDate] < '2026-07-01' GROUP BY [StageName] ORDER BY [StageName] ASC;
+## 13-join.json
+SELECT [StageName], SUM([TotalPrice]) AS Value FROM [salesforce].[OpportunityLineItem] LEFT JOIN [salesforce].[Opportunity] ON [salesforce].[OpportunityLineItem].[OpportunityId] = [salesforce].[Opportunity].[Id] GROUP BY [StageName] ORDER BY [StageName] ASC;
+## 14-bar-with-overlay.json
+SELECT [AccountId], COUNT([Id]) AS Value FROM [salesforce].[Opportunity] GROUP BY [AccountId] ORDER BY [AccountId] ASC;
+SELECT [AccountId], SUM([Amount]) AS Value FROM [salesforce].[Opportunity] GROUP BY [AccountId] ORDER BY [AccountId] ASC;
+## 15-ranked-cards.json
+SELECT TOP 8 [AccountId], SUM([Amount]) AS Value FROM [salesforce].[Opportunity] GROUP BY [AccountId] ORDER BY [AccountId] ASC;
+## 16-kpi-sparkline.json
+SELECT SUM([Amount]) AS [Amount] FROM [salesforce].[Opportunity];
+SELECT [CloseDate], SUM([Amount]) AS Value FROM [salesforce].[Opportunity] GROUP BY [CloseDate] ORDER BY [CloseDate] ASC;
+## 17-bar-highlight.json
+SELECT [StageName], SUM([Amount]) AS Value FROM [salesforce].[Opportunity] GROUP BY [StageName] ORDER BY Value DESC;
+## 18-bar-pie.json
+SELECT [StageName], SUM([Amount]) AS Value FROM [salesforce].[Opportunity] GROUP BY [StageName] ORDER BY Value DESC;
+SELECT [StageName], SUM([Amount]) AS Value FROM [salesforce].[Opportunity] GROUP BY [StageName] ORDER BY Value DESC;
+## 19-json-tickets.json
+SELECT SUM([Hours]) AS [Hours] FROM [support].[Tickets];
+SELECT [Priority], SUM([Hours]) AS Value FROM [support].[Tickets] GROUP BY [Priority] ORDER BY Value DESC;

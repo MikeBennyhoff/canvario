@@ -1,0 +1,21 @@
+```json
+{
+  "id": "total-amount",
+  "title": "Total Opportunity Amount",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "kpi-total",
+      "type": "Kpi",
+      "label": "Total Amount",
+      "query": {
+        "measure": "Amount",
+        "aggregate": "sum",
+        "valueType": "money"
+      }
+    }
+  ]
+}
+```

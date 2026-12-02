@@ -1,0 +1,16 @@
+{
+  "id": "25-edit-group-by-owner",
+  "kind": "edit",
+  "prompt": "Group the bar chart by owner instead of by stage.",
+  "start": "examples/05-bar-by-stage.json",
+  "checks": {
+    "columns": [
+      "OwnerId",
+      "Amount"
+    ],
+    "keepIds": [
+      "bar"
+    ],
+    "mustDiffer": true
+  }
+}

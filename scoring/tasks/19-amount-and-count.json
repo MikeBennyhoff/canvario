@@ -1,0 +1,15 @@
+{
+  "id": "19-amount-and-count",
+  "kind": "new",
+  "prompt": "A bar chart of total amount per account with a line on top showing the number of deals per account.",
+  "checks": {
+    "blocks": [
+      "Bar"
+    ],
+    "columns": [
+      "AccountId",
+      "Amount",
+      "Id"
+    ]
+  }
+}

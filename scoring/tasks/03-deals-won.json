@@ -1,0 +1,16 @@
+{
+  "id": "03-deals-won",
+  "kind": "new",
+  "prompt": "Show how many deals were won (the stage is Closed Won).",
+  "checks": {
+    "blocks": [
+      "Kpi"
+    ],
+    "aggregates": [
+      "count"
+    ],
+    "filterColumns": [
+      "StageName"
+    ]
+  }
+}

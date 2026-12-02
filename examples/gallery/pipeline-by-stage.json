@@ -1,0 +1,35 @@
+{
+  "name": "Pipeline by Stage",
+  "category": "Sales",
+  "blurb": "Opportunity amount and count broken down by sales stage — where the pipeline is concentrated.",
+  "recipe": {
+    "id": "pipeline-by-stage",
+    "title": "Pipeline by Stage",
+    "subtitle": "Open and closed opportunity amount by stage",
+    "warehouseId": "sample-data",
+    "table": "Opportunity",
+    "schema": "salesforce",
+    "blocks": [
+      {
+        "id": "bar",
+        "type": "Bar",
+        "title": "Opportunity Amount by Stage",
+        "query": {
+          "measure": "Amount",
+          "dimension": "StageName",
+          "aggregate": "sum"
+        }
+      },
+      {
+        "id": "cnt",
+        "type": "Bar",
+        "title": "Opportunity Count by Stage",
+        "query": {
+          "measure": "Id",
+          "dimension": "StageName",
+          "aggregate": "count"
+        }
+      }
+    ]
+  }
+}

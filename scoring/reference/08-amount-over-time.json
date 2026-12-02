@@ -1,0 +1,1 @@
+{ "id": "r", "title": "Amount over time", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",  "blocks": [ { "id": "l", "type": "Line", "title": "Amount by close date", "query": { "measure": "Amount", "dimension": "CloseDate" } } ] }

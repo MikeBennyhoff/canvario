@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Test (conformance cases, examples, scoring set, security tests)
+        run: dotnet test tests/Canvario.Tests/Canvario.Tests.csproj --nologo
+      - name: Build the viewer
+        run: dotnet build src/Canvario.Viewer/Canvario.Viewer.csproj --nologo
+      - name: Packages the viewer, the command line and the MCP server ship have no High or Critical vulnerability
+        shell: pwsh
+        run: ./tools/Check-Packages.ps1
+      - name: The library and the command line pack (license, readme, icon included)
+        run: ./tools/Pack-DevKit.ps1 -Out ${{ runner.temp }}/feed
+        shell: pwsh
+
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test the npm wrapper
+        working-directory: npm
+        run: node --test
+      - name: The npm wrapper has no known vulnerable dependency
+        working-directory: npm
+        run: npm audit --omit=dev
+
+  dco:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Every commit in the pull request is signed off
+        run: |
+          missing=0
+          for c in $(git rev-list ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}); do
+            if ! git show -s --format=%B "$c" | grep -qiE '^Signed-off-by: .+ <.+>$'; then
+              echo "Commit $c has no Signed-off-by line (use git commit -s)"; missing=1
+            fi
+          done
+          exit $missing

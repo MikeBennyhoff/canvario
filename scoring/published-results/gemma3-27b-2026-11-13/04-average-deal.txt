@@ -1,0 +1,21 @@
+```json
+{
+  "id": "avg-opp",
+  "title": "Average Opportunity Amount",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "kpi-avg",
+      "type": "Kpi",
+      "label": "Average Opportunity Amount",
+      "query": {
+        "measure": "Amount",
+        "aggregate": "avg",
+        "valueType": "money"
+      }
+    }
+  ]
+}
+```

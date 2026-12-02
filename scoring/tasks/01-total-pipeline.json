@@ -1,0 +1,20 @@
+{
+  "id": "01-total-pipeline",
+  "kind": "new",
+  "prompt": "Show one number: the total amount of all opportunities, formatted as money.",
+  "checks": {
+    "blocks": [
+      "Kpi"
+    ],
+    "table": "Opportunity",
+    "columns": [
+      "Amount"
+    ],
+    "aggregates": [
+      "sum"
+    ],
+    "valueType": [
+      "money"
+    ]
+  }
+}

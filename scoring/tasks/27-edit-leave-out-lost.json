@@ -1,0 +1,15 @@
+{
+  "id": "27-edit-leave-out-lost",
+  "kind": "edit",
+  "prompt": "Leave out the opportunities whose stage is Closed Lost, everywhere in the report.",
+  "start": "examples/05-bar-by-stage.json",
+  "checks": {
+    "filterColumns": [
+      "StageName"
+    ],
+    "keepIds": [
+      "bar"
+    ],
+    "mustDiffer": true
+  }
+}

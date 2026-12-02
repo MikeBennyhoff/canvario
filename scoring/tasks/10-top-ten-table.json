@@ -1,0 +1,18 @@
+{
+  "id": "10-top-ten-table",
+  "kind": "new",
+  "prompt": "A table of the ten accounts with the highest total amount, biggest first, amounts as money.",
+  "checks": {
+    "blocks": [
+      "Table"
+    ],
+    "columns": [
+      "AccountId",
+      "Amount"
+    ],
+    "limit": 10,
+    "valueType": [
+      "money"
+    ]
+  }
+}

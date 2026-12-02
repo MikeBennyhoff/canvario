@@ -1,0 +1,28 @@
+```json
+{
+  "id": "total-amount-trend",
+  "title": "Total Amount with Trend",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "period": {
+    "column": "CloseDate",
+    "start": "2026-01-01",
+    "endExclusive": "2026-07-01"
+  },
+  "blocks": [
+    {
+      "id": "total-amount",
+      "type": "Kpi",
+      "label": "Total Amount",
+      "query": {
+        "measure": "Amount",
+        "aggregate": "sum",
+        "valueType": "money",
+        "dimension": "CloseDate",
+        "renderAs": "sparkline"
+      }
+    }
+  ]
+}
+```

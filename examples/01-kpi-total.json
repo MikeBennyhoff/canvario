@@ -1,0 +1,6 @@
+{
+  "id": "kpi-total", "title": "Pipeline total", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",
+  "blocks": [
+    { "id": "total", "type": "Kpi", "query": { "measure": "Amount", "aggregate": "sum", "valueType": "money" }, "label": "Pipeline amount" }
+  ]
+}

@@ -1,0 +1,20 @@
+```json
+{
+  "id": "line-chart",
+  "title": "Amount Trend",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "line-chart-block",
+      "type": "Line",
+      "title": "Total Amount Over Time",
+      "query": {
+        "measure": "Amount",
+        "dimension": "CloseDate"
+      }
+    }
+  ]
+}
+```

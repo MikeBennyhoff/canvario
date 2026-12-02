@@ -1,0 +1,85 @@
+{
+  "specVersion": "0.1",
+  "about": "Portable verdict cases for the Canvario Report Spec v0.1. An implementation conforms (level 1) when, for every case, it accepts the recipe (expect \"ok\") or refuses it (expect \"problem\") and, for a problem, its message contains the text in \"contains\". \"render\": true means the verdict needs the data (the example sources.json and data folder); \"render\": false is decided from the file alone. \"expectWarning\" names text that must appear in a warning for an accepted recipe.",
+  "cases": [
+    { "id": "ok-bar-pie-and-donut", "expect": "ok", "render": false,
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "table": "Opportunity", "blocks": [
+        { "id": "a", "type": "Bar", "query": { "measure": "Amount", "dimension": "StageName", "renderAs": "pie" } },
+        { "id": "b", "type": "Bar", "query": { "measure": "Amount", "dimension": "StageName", "renderAs": "donut" } } ] } },
+
+    { "id": "ok-minimal", "expect": "ok", "render": false,
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "table": "Opportunity", "blocks": [ { "id": "k", "type": "Kpi", "query": { "measure": "Amount" } } ] } },
+
+    { "id": "ok-text-block-needs-no-query", "expect": "ok", "render": false,
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "table": "Opportunity", "blocks": [ { "id": "t", "type": "Text", "text": "Hello" } ] } },
+
+    { "id": "ok-kpi-strip-needs-no-single-measure", "expect": "ok", "render": false,
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "table": "Opportunity", "blocks": [ { "id": "k", "type": "Kpi", "query": { "measures": ["Amount", "Id"] } } ] } },
+
+    { "id": "ok-with-misspelled-field-warns", "expect": "ok", "render": false, "expectWarning": "colour",
+      "recipe": { "id": "r", "title": "T", "colour": "red", "warehouseId": "sample-data", "table": "Opportunity", "blocks": [ { "id": "k", "type": "Kpi", "query": { "measure": "Amount" } } ] } },
+
+    { "id": "problem-leaf-without-query", "expect": "problem", "render": false, "contains": "Kpi leaf 'k' needs a Query.",
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "table": "Opportunity", "blocks": [ { "id": "k", "type": "Kpi" } ] } },
+
+    { "id": "problem-line-without-dimension", "expect": "problem", "render": false, "contains": "Line leaf needs a Dimension.",
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "table": "Opportunity", "blocks": [ { "id": "l", "type": "Line", "query": { "measure": "Amount" } } ] } },
+
+    { "id": "problem-bar-without-measure", "expect": "problem", "render": false, "contains": "Bar leaf needs query.measure",
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "table": "Opportunity", "blocks": [ { "id": "b", "type": "Bar", "query": { "dimension": "StageName" } } ] } },
+
+    { "id": "problem-total-label-without-total", "expect": "problem", "render": false, "contains": "totalLabel is set",
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "table": "Opportunity", "blocks": [ { "id": "k", "type": "Kpi", "query": { "measure": "Amount", "totalLabel": "All" } } ] } },
+
+    { "id": "problem-matrix-column-dimension-not-built", "expect": "problem", "render": false, "contains": "not yet built",
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "table": "Opportunity", "blocks": [ { "id": "m", "type": "Matrix", "query": { "measure": "Amount", "dimension": "StageName", "columnDimension": "OwnerId" } } ] } },
+
+    { "id": "problem-error-inside-a-row-names-the-child", "expect": "problem", "render": false, "contains": "Kpi leaf 'inner' needs a Query.",
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "table": "Opportunity", "blocks": [ { "id": "row", "type": "Row", "children": [ { "id": "inner", "type": "Kpi" } ] } ] } },
+
+    { "id": "problem-empty-blocks", "expect": "problem", "render": false, "contains": "needs a \"blocks\" list",
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "table": "Opportunity", "blocks": [] } },
+
+    { "id": "problem-missing-warehouse-id", "expect": "problem", "render": false, "contains": "needs a \"warehouseId\"",
+      "recipe": { "id": "r", "title": "T", "table": "Opportunity", "blocks": [ { "id": "k", "type": "Kpi", "query": { "measure": "Amount" } } ] } },
+
+    { "id": "problem-unknown-block-type", "expect": "problem", "render": false, "contains": "wrong shape",
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "table": "Opportunity", "blocks": [ { "id": "p", "type": "Pie", "query": { "measure": "Amount", "dimension": "StageName" } } ] } },
+
+    { "id": "problem-sql-in-a-measure", "expect": "problem", "render": true, "contains": "is not a valid identifier",
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity", "blocks": [ { "id": "k", "type": "Kpi", "query": { "measure": "Amount); DROP TABLE x;--" } } ] } },
+
+    { "id": "problem-filter-value-is-not-a-literal", "expect": "problem", "render": true, "contains": "not a valid filter value",
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity", "filters": [ { "column": "Amount", "min": "1 OR 1=1" } ], "blocks": [ { "id": "k", "type": "Kpi", "query": { "measure": "Amount" } } ] } },
+
+    { "id": "problem-max-and-max-exclusive-together", "expect": "problem", "render": true, "contains": "sets both Max and MaxExclusive",
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity", "filters": [ { "column": "Amount", "max": "10", "maxExclusive": "20" } ], "blocks": [ { "id": "k", "type": "Kpi", "query": { "measure": "Amount" } } ] } },
+
+    { "id": "problem-negative-limit", "expect": "problem", "render": true, "contains": "limit must be a positive number",
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity", "blocks": [ { "id": "t", "type": "Table", "query": { "measure": "Amount", "dimension": "StageName", "limit": -5 } } ] } },
+
+    { "id": "problem-aggregate-that-does-not-exist", "expect": "problem", "render": true, "contains": "aggregate 'median' is not allowed",
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity", "blocks": [ { "id": "k", "type": "Kpi", "query": { "measure": "Amount", "aggregate": "median" } } ] } },
+
+    { "id": "problem-one-series-source", "expect": "problem", "render": true, "contains": "needs at least 2 sources",
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity", "blocks": [ { "id": "b", "type": "Bar", "query": { "measure": "ignored", "dimension": "CloseDate", "seriesSources": [ { "table": "Opportunity", "measure": "Amount", "seriesLabel": "A" } ] } } ] } },
+
+    { "id": "problem-column-that-does-not-exist", "expect": "problem", "render": true, "contains": "could not be drawn",
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity", "blocks": [ { "id": "k", "type": "Kpi", "query": { "measure": "Ammount" } } ] } },
+
+    { "id": "problem-table-that-does-not-exist", "expect": "problem", "render": true, "contains": "could not be drawn",
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunities", "blocks": [ { "id": "k", "type": "Kpi", "query": { "measure": "Amount" } } ] } },
+
+    { "id": "ok-bar-highlight", "expect": "ok", "render": false,
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "table": "Opportunity", "blocks": [ { "id": "b", "type": "Bar", "query": { "measure": "Amount", "dimension": "StageName" }, "highlights": [ { "label": "Closed Won", "color": "yellow" } ] } ] } },
+
+    { "id": "problem-highlight-on-a-kpi", "expect": "problem", "render": false, "contains": "highlights belong on a Bar or Line block",
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "table": "Opportunity", "blocks": [ { "id": "k", "type": "Kpi", "query": { "measure": "Amount" }, "highlights": [ { "label": "x", "color": "red" } ] } ] } },
+
+    { "id": "problem-highlight-colour-not-a-name", "expect": "problem", "render": false, "contains": "is not one of yellow, orange, red, green, blue, gray",
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "table": "Opportunity", "blocks": [ { "id": "b", "type": "Bar", "query": { "measure": "Amount", "dimension": "StageName" }, "highlights": [ { "label": "Closed Won", "color": "#ffcc00" } ] } ] } },
+
+    { "id": "problem-highlight-same-label-twice", "expect": "problem", "render": false, "contains": "is highlighted twice",
+      "recipe": { "id": "r", "title": "T", "warehouseId": "sample-data", "table": "Opportunity", "blocks": [ { "id": "b", "type": "Bar", "query": { "measure": "Amount", "dimension": "StageName" }, "highlights": [ { "label": "Closed Won", "color": "red" }, { "label": "closed won", "color": "blue" } ] } ] } }
+  ]
+}

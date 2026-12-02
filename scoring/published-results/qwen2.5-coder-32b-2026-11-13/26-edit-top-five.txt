@@ -1,0 +1,9 @@
+```json
+{
+  "id": "table-top-accounts", "title": "Top accounts", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",
+  "blocks": [
+    { "id": "top", "type": "Table", "title": "Top 5 accounts by amount",
+      "query": { "measure": "Amount", "dimension": "AccountId", "aggregate": "sum", "sort": "Value", "sortDir": "Descending", "limit": 5, "valueType": "money", "renderAs": "rankedCards" } }
+  ]
+}
+```

@@ -1,0 +1,28 @@
+```json
+{
+  "id": "line-items-by-stage",
+  "title": "Total Price of Line Items by Opportunity Stage",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "OpportunityLineItem",
+  "join": {
+    "table": "Opportunity",
+    "leftColumn": "OpportunityId",
+    "rightColumn": "Id"
+  },
+  "blocks": [
+    {
+      "id": "bar-chart",
+      "type": "Bar",
+      "title": "Total Price by Stage",
+      "query": {
+        "measure": "TotalPrice",
+        "dimension": "StageName",
+        "sort": "Value",
+        "sortDir": "Descending",
+        "valueType": "money"
+      }
+    }
+  ]
+}
+```

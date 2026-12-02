@@ -1,0 +1,1 @@
+{ "id": "r", "title": "Top accounts", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",  "blocks": [ { "id": "t", "type": "Table", "title": "Top ten accounts", "query": { "measure": "Amount", "dimension": "AccountId", "sort": "Value", "sortDir": "Descending", "limit": 10, "valueType": "money" } } ] }

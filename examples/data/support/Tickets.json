@@ -1,0 +1,86 @@
+[
+ {
+  "Id": "T-001",
+  "Priority": "High",
+  "Status": "Open",
+  "Hours": 6.5,
+  "Opened": "2026-01-10"
+ },
+ {
+  "Id": "T-002",
+  "Priority": "Medium",
+  "Status": "Closed",
+  "Hours": 3.0,
+  "Opened": "2026-01-11"
+ },
+ {
+  "Id": "T-003",
+  "Priority": "Low",
+  "Status": "Closed",
+  "Hours": 1.5,
+  "Opened": "2026-01-12"
+ },
+ {
+  "Id": "T-004",
+  "Priority": "High",
+  "Status": "Open",
+  "Hours": 8.0,
+  "Opened": "2026-01-13"
+ },
+ {
+  "Id": "T-005",
+  "Priority": "Medium",
+  "Status": "Closed",
+  "Hours": 2.5,
+  "Opened": "2026-02-14"
+ },
+ {
+  "Id": "T-006",
+  "Priority": "Low",
+  "Status": "Open",
+  "Hours": 1.0,
+  "Opened": "2026-02-15"
+ },
+ {
+  "Id": "T-007",
+  "Priority": "High",
+  "Status": "Closed",
+  "Hours": 5.5,
+  "Opened": "2026-02-16"
+ },
+ {
+  "Id": "T-008",
+  "Priority": "Medium",
+  "Status": "Closed",
+  "Hours": 4.0,
+  "Opened": "2026-02-17"
+ },
+ {
+  "Id": "T-009",
+  "Priority": "Low",
+  "Status": "Open",
+  "Hours": 0.5,
+  "Opened": "2026-03-18"
+ },
+ {
+  "Id": "T-010",
+  "Priority": "Medium",
+  "Status": "Open",
+  "Hours": 3.5,
+  "Opened": "2026-03-19"
+ },
+ {
+  "Id": "T-011",
+  "Priority": "High",
+  "Status": "Closed",
+  "Hours": 7.0,
+  "Opened": "2026-03-20"
+ },
+ {
+  "Id": "T-012",
+  "Priority": "Low",
+  "Status": "Closed",
+  "Hours": 2.0,
+  "Opened": "2026-03-21"
+ }
+]

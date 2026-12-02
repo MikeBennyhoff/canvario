@@ -1,0 +1,26 @@
+# Canvario
+
+> Canvario turns one small JSON file (a "recipe") into a self-contained HTML report page: tiles, bars, lines and tables, with no script in the page. You give the library a function that runs a SQL query; your database connection stays in your own code. Apache 2.0.
+
+Install (.NET): `dotnet add package BPS.Canvario` (the library) and `dotnet tool install BPS.Canvario.Tool` (the `canvasctl` checker). Not yet on nuget.org: build a local feed with `canvario/tools/Pack-DevKit.ps1`.
+
+Any other language (Node, Python...): `canvasctl plan` lists the SQL a recipe needs, your code runs it on your own database and writes the rows as JSON, `canvasctl draw` prints the page. Node wrapper: `npm install bps-canvario` (not yet on npm; `canvario/tools/Pack-DevKit.ps1` builds a local tarball).
+
+Use it in four steps: write a recipe, check it with `canvasctl validate report.json`, write the query function, show the page (WebView2 in a Windows app, an iframe in a web app).
+
+## Docs
+- [AGENTS.md block to copy into your repo](docs/agents-block.md): the rules and the C# call, written for an AI coding tool.
+- [Writing recipes](docs/writing-recipes.md): every block type and query field, with examples.
+- [Common mistakes](docs/common-mistakes.md): the error text and the fix.
+- [Report spec](spec/canvario-report-spec.md) and [JSON Schema](spec/canvario-recipe.schema.json): the exact format. `canvasctl schema` prints the schema.
+- [Examples](examples): 19 small recipes with sample data (CSV and JSON files).
+- [Threat model](docs/threat-model.md): why the page carries no script and what the viewer blocks.
+
+## Starters
+- [ASP.NET web app with SQLite](starters/aspnet-sqlite/README.md)
+- [Windows 11 WPF app with SQLite](starters/wpf-sqlite/README.md)
+- [Next.js app with SQLite](starters/nextjs-sqlite/README.md)
+
+## Optional
+- [Viewer](docs/viewer.md): a Windows app that opens a recipe and the files beside it.
+- [MCP helper](docs/mcp.md): lets an AI tool check and draw recipes.

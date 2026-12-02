@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>canvario-mcp</AssemblyName>
+    <RootNamespace>Canvario.Mcp</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol" Version="1.4.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Canvario.Viewer.Core\Canvario.Viewer.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- the shipped examples travel with the server, like the viewer, so get_example works anywhere -->
+    <Content Include="..\..\examples\**\*" Exclude="..\..\examples\**\.canvario\**" Link="examples\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

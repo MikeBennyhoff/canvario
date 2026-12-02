@@ -1,0 +1,9 @@
+{
+  "id": "bar-pie", "title": "Where the pipeline sits", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",
+  "blocks": [
+    { "id": "share", "type": "Bar", "title": "Share of amount by stage (donut)",
+      "query": { "measure": "Amount", "dimension": "StageName", "aggregate": "sum", "renderAs": "donut", "sort": "Value", "sortDir": "Descending" } },
+    { "id": "share-pie", "type": "Bar", "title": "The same shares as a pie",
+      "query": { "measure": "Amount", "dimension": "StageName", "aggregate": "sum", "renderAs": "pie", "sort": "Value", "sortDir": "Descending" } }
+  ]
+}

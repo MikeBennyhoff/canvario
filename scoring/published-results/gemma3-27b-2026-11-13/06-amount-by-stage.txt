@@ -1,0 +1,22 @@
+```json
+{
+  "id": "opportunity-report",
+  "title": "Opportunity Report",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "bar-chart",
+      "type": "Bar",
+      "title": "Amount by stage",
+      "query": {
+        "measure": "Amount",
+        "dimension": "StageName",
+        "sort": "Value",
+        "sortDir": "Descending"
+      }
+    }
+  ]
+}
+```

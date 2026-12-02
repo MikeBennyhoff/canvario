@@ -1,0 +1,28 @@
+```json
+{
+  "id": "stage-summary",
+  "title": "Opportunity Summary by Stage",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "stage-table",
+      "type": "Table",
+      "title": "Opportunities by Stage",
+      "query": {
+        "measure": "Amount",
+        "dimension": "StageName",
+        "sort": "Value",
+        "sortDir": "Descending",
+        "limit": 10,
+        "renderAs": "rankedCards",
+        "valueType": "money",
+        "breakdownDimension": "StageName",
+        "breakdownCountColumn": "Id",
+        "breakdownValueMeasure": "Amount"
+      }
+    }
+  ]
+}
+```

@@ -1,0 +1,49 @@
+```json
+{
+  "id": "opportunity-analysis",
+  "title": "Opportunity Analysis",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "total-amount",
+      "type": "Kpi",
+      "label": "Total Opportunity Amount",
+      "query": {
+        "measure": "Amount",
+        "valueType": "money"
+      }
+    },
+    {
+      "id": "won-deals",
+      "type": "Kpi",
+      "label": "Deals Won",
+      "query": {
+        "measure": "Id",
+        "aggregate": "count",
+        "valueType": "count",
+        "filters": [
+          {
+            "column": "StageName",
+            "in": [
+              "Closed Won"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "product-split",
+      "type": "Bar",
+      "title": "Units Sold by Product",
+      "query": {
+        "measure": "Quantity",
+        "dimension": "Product2Id",
+        "renderAs": "treemap",
+        "valueType": "count"
+      }
+    }
+  ]
+}
+```

@@ -1,0 +1,23 @@
+```json
+{
+  "id": "bar-chart",
+  "title": "Total Amount by Stage",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "bar",
+      "type": "Bar",
+      "title": "Amount by stage",
+      "query": {
+        "measure": "Amount",
+        "dimension": "StageName",
+        "sort": "Value",
+        "sortDir": "Descending",
+        "valueType": "money"
+      }
+    }
+  ]
+}
+```

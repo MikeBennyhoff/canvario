@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Canvario.Viewer</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Canvario.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The text "Copy AI instructions" puts on the clipboard travels inside the viewer, so it needs no files beside it. -->
+    <EmbeddedResource Include="..\..\docs\ai-instructions.md" LogicalName="ai-instructions.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The viewer's logic with no window in it (load, check, render, watch, remember settings), so it can be tested without WPF. -->
+    <ProjectReference Include="$(CanvasLibDir)BPS.Canvario.csproj" />
+    <ProjectReference Include="..\Canvario.Sources.Csv\Canvario.Sources.Csv.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,17 @@
+{
+  "id": "22-amount-with-trend",
+  "kind": "new",
+  "prompt": "Show the total amount as one number with a small trend line over the close date.",
+  "checks": {
+    "blocks": [
+      "Kpi"
+    ],
+    "columns": [
+      "Amount",
+      "CloseDate"
+    ],
+    "renderAs": [
+      "sparkline"
+    ]
+  }
+}

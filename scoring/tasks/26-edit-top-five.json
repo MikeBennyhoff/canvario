@@ -1,0 +1,15 @@
+{
+  "id": "26-edit-top-five",
+  "kind": "edit",
+  "prompt": "Show only the top five accounts, as the short ranked list style.",
+  "start": "examples/09-table-top-accounts.json",
+  "checks": {
+    "renderAs": [
+      "callout"
+    ],
+    "limit": 5,
+    "keepIds": [
+      "top"
+    ]
+  }
+}

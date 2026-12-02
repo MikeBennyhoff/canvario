@@ -1,0 +1,8 @@
+{
+  "id": "json-tickets", "title": "Support hours by priority", "warehouseId": "sample-data", "schema": "support", "table": "Tickets",
+  "blocks": [
+    { "id": "total", "type": "Kpi", "query": { "measure": "Hours", "aggregate": "sum", "valueType": "number" }, "label": "Support hours" },
+    { "id": "bar", "type": "Bar", "title": "Hours by priority", "subtitle": "Sum of Hours, from a JSON file",
+      "query": { "measure": "Hours", "dimension": "Priority", "aggregate": "sum", "sort": "Value", "sortDir": "Descending" } }
+  ]
+}

@@ -1,0 +1,24 @@
+```json
+{
+  "id": "owners-ranked-cards",
+  "title": "Owners by Total Amount",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "owner-cards",
+      "type": "Table",
+      "title": "Top Owners by Total Amount",
+      "query": {
+        "measure": "Amount",
+        "dimension": "OwnerId",
+        "sort": "Value",
+        "sortDir": "Descending",
+        "renderAs": "rankedCards",
+        "valueType": "money"
+      }
+    }
+  ]
+}
+```

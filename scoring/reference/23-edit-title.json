@@ -1,0 +1,8 @@
+{
+  "id": "bar-by-stage", "title": "Pipeline by stage", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",
+  "blocks": [
+    { "id": "bar", "type": "Bar", "title": "Opportunity amount by stage", "subtitle": "Sum of Amount",
+      "query": { "measure": "Amount", "dimension": "StageName", "aggregate": "sum", "sort": "Value", "sortDir": "Descending" } }
+  ]
+}
+

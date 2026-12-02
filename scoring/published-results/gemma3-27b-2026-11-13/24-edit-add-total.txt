@@ -1,0 +1,19 @@
+```json
+{
+  "id": "bar-by-stage", "title": "Amount by stage", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "kpi",
+      "type": "Kpi",
+      "label": "Total Opportunity Amount",
+      "query": {
+        "measure": "Amount",
+        "aggregate": "sum",
+        "valueType": "money"
+      }
+    },
+    { "id": "bar", "type": "Bar", "title": "Opportunity amount by stage", "subtitle": "Sum of Amount",
+      "query": { "measure": "Amount", "dimension": "StageName", "aggregate": "sum", "sort": "Value", "sortDir": "Descending" } }
+  ]
+}
+```

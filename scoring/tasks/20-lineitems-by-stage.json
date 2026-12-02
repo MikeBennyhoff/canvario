@@ -1,0 +1,16 @@
+{
+  "id": "20-lineitems-by-stage",
+  "kind": "new",
+  "prompt": "A bar chart of the line items' total price by the stage of the opportunity each line item belongs to.",
+  "checks": {
+    "blocks": [
+      "Bar"
+    ],
+    "table": "OpportunityLineItem",
+    "hasJoin": true,
+    "columns": [
+      "StageName",
+      "TotalPrice"
+    ]
+  }
+}

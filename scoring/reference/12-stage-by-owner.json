@@ -1,0 +1,1 @@
+{ "id": "r", "title": "Stage by owner", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",  "blocks": [ { "id": "b", "type": "Bar", "title": "Amount by stage and owner", "query": { "measure": "Amount", "dimension": "StageName", "seriesDimension": "OwnerId" } } ] }

@@ -1,0 +1,1 @@
+{ "id": "r", "title": "Line item totals", "warehouseId": "sample-data", "schema": "salesforce", "table": "OpportunityLineItem",  "blocks": [ { "id": "k", "type": "Kpi", "title": "Line item totals", "query": { "measure": "Quantity", "measures": ["Quantity", "TotalPrice"] } } ] }

@@ -1,0 +1,19 @@
+{
+  "id": "04-average-deal",
+  "kind": "new",
+  "prompt": "Show the average amount of an opportunity, as money.",
+  "checks": {
+    "blocks": [
+      "Kpi"
+    ],
+    "columns": [
+      "Amount"
+    ],
+    "aggregates": [
+      "avg"
+    ],
+    "valueType": [
+      "money"
+    ]
+  }
+}

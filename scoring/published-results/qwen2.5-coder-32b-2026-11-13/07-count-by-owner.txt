@@ -1,0 +1,24 @@
+```json
+{
+  "id": "opportunity-owners",
+  "title": "Opportunities by Owner",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "owner-bar",
+      "type": "Bar",
+      "title": "Number of Opportunities by Owner",
+      "query": {
+        "measure": "Id",
+        "aggregate": "count",
+        "dimension": "OwnerId",
+        "sort": "Value",
+        "sortDir": "Descending",
+        "valueType": "count"
+      }
+    }
+  ]
+}
+```

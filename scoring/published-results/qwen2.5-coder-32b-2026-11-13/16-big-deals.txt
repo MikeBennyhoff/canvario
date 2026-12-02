@@ -1,0 +1,34 @@
+```json
+{
+  "id": "deals-summary",
+  "title": "Deals Summary",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "filters": [
+    { "column": "Amount", "min": 10000 }
+  ],
+  "blocks": [
+    {
+      "id": "deals-count",
+      "type": "Kpi",
+      "label": "Number of Deals",
+      "query": {
+        "measure": "Id",
+        "aggregate": "count",
+        "valueType": "count"
+      }
+    },
+    {
+      "id": "total-amount",
+      "type": "Kpi",
+      "label": "Total Amount",
+      "query": {
+        "measure": "Amount",
+        "aggregate": "sum",
+        "valueType": "money"
+      }
+    }
+  ]
+}
+```

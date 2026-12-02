@@ -1,0 +1,18 @@
+{
+  "id": "14-product-mix",
+  "kind": "new",
+  "prompt": "Show how the units sold are split across products, as parts of a whole.",
+  "checks": {
+    "blocks": [
+      "Bar"
+    ],
+    "table": "OpportunityLineItem",
+    "columns": [
+      "Product2Id",
+      "Quantity"
+    ],
+    "renderAs": [
+      "treemap"
+    ]
+  }
+}

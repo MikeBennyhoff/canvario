@@ -1,0 +1,17 @@
+{
+  "id": "18-owner-cards",
+  "kind": "new",
+  "prompt": "Show owners as ranked cards, biggest total amount first.",
+  "checks": {
+    "blocks": [
+      "Table"
+    ],
+    "columns": [
+      "OwnerId",
+      "Amount"
+    ],
+    "renderAs": [
+      "rankedCards"
+    ]
+  }
+}

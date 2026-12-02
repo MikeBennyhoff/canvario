@@ -1,0 +1,141 @@
+Id,Name,AccountId,OwnerId,StageName,Amount,CloseDate
+006SAMPLE0001,Proseware - Opportunity 0001,Proseware,Sam Okafor,Negotiation,17500,2026-03-31
+006SAMPLE0002,Proseware - Opportunity 0002,Proseware,Casey Nguyen,Prospecting,61100,2026-04-30
+006SAMPLE0003,Fabrikam Inc - Opportunity 0003,Fabrikam Inc,Sam Okafor,Closed Lost,120700,2026-05-31
+006SAMPLE0004,Adventure Works - Opportunity 0004,Adventure Works,Avery Chen,Proposal,108000,2026-12-31
+006SAMPLE0005,Tailspin Toys - Opportunity 0005,Tailspin Toys,Riley Martin,Closed Lost,162000,2026-11-30
+006SAMPLE0006,Blue Yonder Airlines - Opportunity 0006,Blue Yonder Airlines,Morgan Ellis,Proposal,167000,2025-09-30
+006SAMPLE0007,Northwind Traders - Opportunity 0007,Northwind Traders,Sam Okafor,Prospecting,24250,2025-12-31
+006SAMPLE0008,Lucerne Publishing - Opportunity 0008,Lucerne Publishing,Sam Okafor,Closed Won,116100,2025-11-30
+006SAMPLE0009,Northwind Traders - Opportunity 0009,Northwind Traders,Riley Martin,Prospecting,103700,2026-03-31
+006SAMPLE0010,Contoso Ltd - Opportunity 0010,Contoso Ltd,Avery Chen,Qualification,9000,2026-05-31
+006SAMPLE0011,Wingtip Aviation - Opportunity 0011,Wingtip Aviation,Morgan Ellis,Prospecting,75000,2026-12-31
+006SAMPLE0012,Lucerne Publishing - Opportunity 0012,Lucerne Publishing,Sam Okafor,Proposal,97800,2026-01-31
+006SAMPLE0013,Tailspin Toys - Opportunity 0013,Tailspin Toys,Casey Nguyen,Closed Won,59950,2026-01-31
+006SAMPLE0014,Trey Research - Opportunity 0014,Trey Research,Sam Okafor,Closed Lost,64800,2025-08-31
+006SAMPLE0015,Proseware - Opportunity 0015,Proseware,Avery Chen,Proposal,6000,2026-06-30
+006SAMPLE0016,Blue Yonder Airlines - Opportunity 0016,Blue Yonder Airlines,Sam Okafor,Negotiation,39900,2026-02-28
+006SAMPLE0017,Trey Research - Opportunity 0017,Trey Research,Morgan Ellis,Closed Won,18000,2026-09-30
+006SAMPLE0018,Tailspin Toys - Opportunity 0018,Tailspin Toys,Sam Okafor,Closed Lost,112200,2026-04-30
+006SAMPLE0019,Litware Systems - Opportunity 0019,Litware Systems,Morgan Ellis,Qualification,128400,2025-08-31
+006SAMPLE0020,Coho Vineyard - Opportunity 0020,Coho Vineyard,Casey Nguyen,Qualification,108000,2026-05-31
+006SAMPLE0021,Proseware - Opportunity 0021,Proseware,Morgan Ellis,Closed Lost,126600,2026-06-30
+006SAMPLE0022,Blue Yonder Airlines - Opportunity 0022,Blue Yonder Airlines,Sam Okafor,Prospecting,49600,2025-11-30
+006SAMPLE0023,Contoso Ltd - Opportunity 0023,Contoso Ltd,Jordan Patel,Closed Won,3850,2026-09-30
+006SAMPLE0024,Wingtip Aviation - Opportunity 0024,Wingtip Aviation,Morgan Ellis,Closed Won,58100,2025-09-30
+006SAMPLE0025,Trey Research - Opportunity 0025,Trey Research,Morgan Ellis,Qualification,110700,2025-11-30
+006SAMPLE0026,Trey Research - Opportunity 0026,Trey Research,Casey Nguyen,Qualification,28350,2026-12-31
+006SAMPLE0027,Lucerne Publishing - Opportunity 0027,Lucerne Publishing,Jordan Patel,Closed Lost,55050,2025-12-31
+006SAMPLE0028,Contoso Ltd - Opportunity 0028,Contoso Ltd,Casey Nguyen,Closed Lost,75000,2026-02-28
+006SAMPLE0029,Trey Research - Opportunity 0029,Trey Research,Sam Okafor,Closed Lost,83250,2026-10-31
+006SAMPLE0030,Trey Research - Opportunity 0030,Trey Research,Riley Martin,Closed Won,11250,2026-09-30
+006SAMPLE0031,Litware Systems - Opportunity 0031,Litware Systems,Avery Chen,Closed Lost,36000,2026-06-30
+006SAMPLE0032,Adventure Works - Opportunity 0032,Adventure Works,Avery Chen,Closed Won,132000,2026-05-31
+006SAMPLE0033,Adventure Works - Opportunity 0033,Adventure Works,Jordan Patel,Closed Won,32400,2026-07-31
+006SAMPLE0034,Lucerne Publishing - Opportunity 0034,Lucerne Publishing,Avery Chen,Closed Won,96100,2026-01-31
+006SAMPLE0035,Proseware - Opportunity 0035,Proseware,Riley Martin,Closed Won,120000,2026-12-31
+006SAMPLE0036,Northwind Traders - Opportunity 0036,Northwind Traders,Avery Chen,Qualification,54000,2026-03-31
+006SAMPLE0037,Tailspin Toys - Opportunity 0037,Tailspin Toys,Jordan Patel,Prospecting,37250,2025-12-31
+006SAMPLE0038,Proseware - Opportunity 0038,Proseware,Jordan Patel,Closed Lost,24000,2025-12-31
+006SAMPLE0039,Northwind Traders - Opportunity 0039,Northwind Traders,Sam Okafor,Qualification,13200,2026-05-31
+006SAMPLE0040,Fabrikam Inc - Opportunity 0040,Fabrikam Inc,Jordan Patel,Prospecting,59400,2026-02-28
+006SAMPLE0041,Litware Systems - Opportunity 0041,Litware Systems,Morgan Ellis,Qualification,90750,2026-05-31
+006SAMPLE0042,Adventure Works - Opportunity 0042,Adventure Works,Casey Nguyen,Closed Lost,6000,2026-06-30
+006SAMPLE0043,Lucerne Publishing - Opportunity 0043,Lucerne Publishing,Morgan Ellis,Closed Won,16500,2026-06-30
+006SAMPLE0044,Contoso Ltd - Opportunity 0044,Contoso Ltd,Avery Chen,Qualification,140100,2026-04-30
+006SAMPLE0045,Wingtip Aviation - Opportunity 0045,Wingtip Aviation,Morgan Ellis,Closed Won,102500,2025-12-31
+006SAMPLE0046,Litware Systems - Opportunity 0046,Litware Systems,Morgan Ellis,Proposal,153600,2025-10-31
+006SAMPLE0047,Litware Systems - Opportunity 0047,Litware Systems,Casey Nguyen,Prospecting,171000,2026-03-31
+006SAMPLE0048,Northwind Traders - Opportunity 0048,Northwind Traders,Avery Chen,Negotiation,60500,2025-12-31
+006SAMPLE0049,Fabrikam Inc - Opportunity 0049,Fabrikam Inc,Casey Nguyen,Closed Won,11550,2025-12-31
+006SAMPLE0050,Tailspin Toys - Opportunity 0050,Tailspin Toys,Avery Chen,Closed Lost,140000,2025-08-31
+006SAMPLE0051,Wingtip Aviation - Opportunity 0051,Wingtip Aviation,Sam Okafor,Closed Lost,158400,2026-06-30
+006SAMPLE0052,Wingtip Aviation - Opportunity 0052,Wingtip Aviation,Morgan Ellis,Closed Lost,132150,2026-01-31
+006SAMPLE0053,Contoso Ltd - Opportunity 0053,Contoso Ltd,Riley Martin,Closed Won,194400,2026-07-31
+006SAMPLE0054,Contoso Ltd - Opportunity 0054,Contoso Ltd,Riley Martin,Closed Lost,161900,2026-10-31
+006SAMPLE0055,Contoso Ltd - Opportunity 0055,Contoso Ltd,Avery Chen,Negotiation,37250,2026-04-30
+006SAMPLE0056,Blue Yonder Airlines - Opportunity 0056,Blue Yonder Airlines,Avery Chen,Qualification,128250,2026-02-28
+006SAMPLE0057,Litware Systems - Opportunity 0057,Litware Systems,Riley Martin,Prospecting,145200,2026-03-31
+006SAMPLE0058,Lucerne Publishing - Opportunity 0058,Lucerne Publishing,Casey Nguyen,Qualification,14000,2026-07-31
+006SAMPLE0059,Contoso Ltd - Opportunity 0059,Contoso Ltd,Casey Nguyen,Closed Won,195000,2026-06-30
+006SAMPLE0060,Adventure Works - Opportunity 0060,Adventure Works,Morgan Ellis,Qualification,140500,2026-09-30
+006SAMPLE0061,Northwind Traders - Opportunity 0061,Northwind Traders,Sam Okafor,Closed Won,136500,2026-03-31
+006SAMPLE0062,Tailspin Toys - Opportunity 0062,Tailspin Toys,Morgan Ellis,Proposal,166000,2025-07-31
+006SAMPLE0063,Blue Yonder Airlines - Opportunity 0063,Blue Yonder Airlines,Morgan Ellis,Closed Won,127500,2025-09-30
+006SAMPLE0064,Fabrikam Inc - Opportunity 0064,Fabrikam Inc,Jordan Patel,Closed Won,128100,2026-05-31
+006SAMPLE0065,Contoso Ltd - Opportunity 0065,Contoso Ltd,Avery Chen,Qualification,149400,2025-12-31
+006SAMPLE0066,Northwind Traders - Opportunity 0066,Northwind Traders,Sam Okafor,Closed Lost,189900,2026-08-31
+006SAMPLE0067,Adventure Works - Opportunity 0067,Adventure Works,Jordan Patel,Negotiation,39600,2025-07-31
+006SAMPLE0068,Fabrikam Inc - Opportunity 0068,Fabrikam Inc,Sam Okafor,Closed Won,51300,2026-10-31
+006SAMPLE0069,Contoso Ltd - Opportunity 0069,Contoso Ltd,Jordan Patel,Prospecting,162700,2026-07-31
+006SAMPLE0070,Trey Research - Opportunity 0070,Trey Research,Riley Martin,Closed Won,36000,2025-07-31
+006SAMPLE0071,Fabrikam Inc - Opportunity 0071,Fabrikam Inc,Jordan Patel,Prospecting,39000,2026-01-31
+006SAMPLE0072,Wingtip Aviation - Opportunity 0072,Wingtip Aviation,Avery Chen,Prospecting,94000,2026-03-31
+006SAMPLE0073,Litware Systems - Opportunity 0073,Litware Systems,Avery Chen,Negotiation,81100,2026-03-31
+006SAMPLE0074,Coho Vineyard - Opportunity 0074,Coho Vineyard,Casey Nguyen,Closed Lost,53400,2026-06-30
+006SAMPLE0075,Trey Research - Opportunity 0075,Trey Research,Riley Martin,Closed Won,185250,2026-11-30
+006SAMPLE0076,Fabrikam Inc - Opportunity 0076,Fabrikam Inc,Jordan Patel,Prospecting,37500,2026-07-31
+006SAMPLE0077,Coho Vineyard - Opportunity 0077,Coho Vineyard,Casey Nguyen,Closed Lost,93300,2026-01-31
+006SAMPLE0078,Lucerne Publishing - Opportunity 0078,Lucerne Publishing,Riley Martin,Closed Won,60000,2026-04-30
+006SAMPLE0079,Proseware - Opportunity 0079,Proseware,Riley Martin,Qualification,196500,2026-08-31
+006SAMPLE0080,Fabrikam Inc - Opportunity 0080,Fabrikam Inc,Morgan Ellis,Qualification,156000,2026-05-31
+006SAMPLE0081,Litware Systems - Opportunity 0081,Litware Systems,Riley Martin,Proposal,65500,2025-07-31
+006SAMPLE0082,Contoso Ltd - Opportunity 0082,Contoso Ltd,Casey Nguyen,Proposal,63600,2026-06-30
+006SAMPLE0083,Trey Research - Opportunity 0083,Trey Research,Jordan Patel,Negotiation,75000,2025-12-31
+006SAMPLE0084,Wingtip Aviation - Opportunity 0084,Wingtip Aviation,Riley Martin,Qualification,28500,2026-10-31
+006SAMPLE0085,Contoso Ltd - Opportunity 0085,Contoso Ltd,Avery Chen,Proposal,105000,2026-03-31
+006SAMPLE0086,Coho Vineyard - Opportunity 0086,Coho Vineyard,Jordan Patel,Closed Won,70950,2026-10-31
+006SAMPLE0087,Blue Yonder Airlines - Opportunity 0087,Blue Yonder Airlines,Riley Martin,Negotiation,82000,2026-01-31
+006SAMPLE0088,Tailspin Toys - Opportunity 0088,Tailspin Toys,Avery Chen,Qualification,67250,2026-05-31
+006SAMPLE0089,Trey Research - Opportunity 0089,Trey Research,Jordan Patel,Closed Won,386100,2026-12-31
+006SAMPLE0090,Adventure Works - Opportunity 0090,Adventure Works,Casey Nguyen,Qualification,64250,2026-06-30
+006SAMPLE0091,Coho Vineyard - Opportunity 0091,Coho Vineyard,Jordan Patel,Prospecting,91500,2025-12-31
+006SAMPLE0092,Contoso Ltd - Opportunity 0092,Contoso Ltd,Jordan Patel,Prospecting,22500,2026-06-30
+006SAMPLE0093,Litware Systems - Opportunity 0093,Litware Systems,Avery Chen,Negotiation,94500,2025-12-31
+006SAMPLE0094,Coho Vineyard - Opportunity 0094,Coho Vineyard,Morgan Ellis,Qualification,68000,2026-11-30
+006SAMPLE0095,Tailspin Toys - Opportunity 0095,Tailspin Toys,Sam Okafor,Closed Won,73200,2025-12-31
+006SAMPLE0096,Contoso Ltd - Opportunity 0096,Contoso Ltd,Riley Martin,Prospecting,34650,2026-05-31
+006SAMPLE0097,Proseware - Opportunity 0097,Proseware,Sam Okafor,Prospecting,48400,2026-11-30
+006SAMPLE0098,Lucerne Publishing - Opportunity 0098,Lucerne Publishing,Jordan Patel,Closed Won,145050,2026-07-31
+006SAMPLE0099,Proseware - Opportunity 0099,Proseware,Sam Okafor,Closed Lost,69600,2026-12-31
+006SAMPLE0100,Adventure Works - Opportunity 0100,Adventure Works,Riley Martin,Closed Won,36000,2026-08-31
+006SAMPLE0101,Coho Vineyard - Opportunity 0101,Coho Vineyard,Jordan Patel,Closed Lost,184500,2026-03-31
+006SAMPLE0102,Tailspin Toys - Opportunity 0102,Tailspin Toys,Jordan Patel,Closed Won,22500,2026-05-31
+006SAMPLE0103,Proseware - Opportunity 0103,Proseware,Avery Chen,Qualification,144000,2026-06-30
+006SAMPLE0104,Adventure Works - Opportunity 0104,Adventure Works,Riley Martin,Closed Won,40500,2026-06-30
+006SAMPLE0105,Trey Research - Opportunity 0105,Trey Research,Jordan Patel,Qualification,40500,2025-10-31
+006SAMPLE0106,Contoso Ltd - Opportunity 0106,Contoso Ltd,Sam Okafor,Closed Lost,72450,2026-11-30
+006SAMPLE0107,Northwind Traders - Opportunity 0107,Northwind Traders,Casey Nguyen,Closed Lost,55350,2025-08-31
+006SAMPLE0108,Blue Yonder Airlines - Opportunity 0108,Blue Yonder Airlines,Riley Martin,Qualification,77450,2026-11-30
+006SAMPLE0109,Wingtip Aviation - Opportunity 0109,Wingtip Aviation,Avery Chen,Prospecting,295950,2025-07-31
+006SAMPLE0110,Lucerne Publishing - Opportunity 0110,Lucerne Publishing,Morgan Ellis,Proposal,74500,2025-07-31
+006SAMPLE0111,Fabrikam Inc - Opportunity 0111,Fabrikam Inc,Sam Okafor,Closed Won,140250,2026-01-31
+006SAMPLE0112,Fabrikam Inc - Opportunity 0112,Fabrikam Inc,Riley Martin,Negotiation,267000,2026-03-31
+006SAMPLE0113,Tailspin Toys - Opportunity 0113,Tailspin Toys,Riley Martin,Prospecting,152100,2026-12-31
+006SAMPLE0114,Adventure Works - Opportunity 0114,Adventure Works,Jordan Patel,Negotiation,74700,2026-05-31
+006SAMPLE0115,Fabrikam Inc - Opportunity 0115,Fabrikam Inc,Avery Chen,Closed Won,155850,2026-06-30
+006SAMPLE0116,Litware Systems - Opportunity 0116,Litware Systems,Avery Chen,Prospecting,112500,2026-04-30
+006SAMPLE0117,Coho Vineyard - Opportunity 0117,Coho Vineyard,Casey Nguyen,Prospecting,99600,2026-04-30
+006SAMPLE0118,Fabrikam Inc - Opportunity 0118,Fabrikam Inc,Avery Chen,Closed Won,73500,2026-01-31
+006SAMPLE0119,Contoso Ltd - Opportunity 0119,Contoso Ltd,Morgan Ellis,Closed Won,63050,2026-10-31
+006SAMPLE0120,Lucerne Publishing - Opportunity 0120,Lucerne Publishing,Jordan Patel,Closed Won,240600,2026-02-28
+006SAMPLE0121,Wingtip Aviation - Opportunity 0121,Wingtip Aviation,Avery Chen,Closed Won,18900,2026-01-31
+006SAMPLE0122,Fabrikam Inc - Opportunity 0122,Fabrikam Inc,Riley Martin,Prospecting,64800,2025-12-31
+006SAMPLE0123,Wingtip Aviation - Opportunity 0123,Wingtip Aviation,Casey Nguyen,Prospecting,199500,2026-02-28
+006SAMPLE0124,Litware Systems - Opportunity 0124,Litware Systems,Riley Martin,Negotiation,80550,2026-11-30
+006SAMPLE0125,Trey Research - Opportunity 0125,Trey Research,Jordan Patel,Closed Lost,207500,2026-08-31
+006SAMPLE0126,Fabrikam Inc - Opportunity 0126,Fabrikam Inc,Sam Okafor,Negotiation,96500,2026-05-31
+006SAMPLE0127,Proseware - Opportunity 0127,Proseware,Riley Martin,Proposal,56200,2026-11-30
+006SAMPLE0128,Litware Systems - Opportunity 0128,Litware Systems,Sam Okafor,Closed Won,32400,2026-04-30
+006SAMPLE0129,Trey Research - Opportunity 0129,Trey Research,Morgan Ellis,Negotiation,31050,2025-09-30
+006SAMPLE0130,Adventure Works - Opportunity 0130,Adventure Works,Riley Martin,Closed Lost,97800,2025-08-31
+006SAMPLE0131,Contoso Ltd - Opportunity 0131,Contoso Ltd,Morgan Ellis,Prospecting,86400,2025-08-31
+006SAMPLE0132,Fabrikam Inc - Opportunity 0132,Fabrikam Inc,Jordan Patel,Prospecting,53100,2025-08-31
+006SAMPLE0133,Fabrikam Inc - Opportunity 0133,Fabrikam Inc,Morgan Ellis,Prospecting,120000,2026-10-31
+006SAMPLE0134,Fabrikam Inc - Opportunity 0134,Fabrikam Inc,Riley Martin,Negotiation,20000,2026-06-30
+006SAMPLE0135,Northwind Traders - Opportunity 0135,Northwind Traders,Morgan Ellis,Closed Lost,42000,2026-03-31
+006SAMPLE0136,Coho Vineyard - Opportunity 0136,Coho Vineyard,Jordan Patel,Negotiation,175500,2026-12-31
+006SAMPLE0137,Blue Yonder Airlines - Opportunity 0137,Blue Yonder Airlines,Sam Okafor,Proposal,6000,2026-06-30
+006SAMPLE0138,Contoso Ltd - Opportunity 0138,Contoso Ltd,Avery Chen,Proposal,143050,2026-09-30
+006SAMPLE0139,Proseware - Opportunity 0139,Proseware,Sam Okafor,Closed Won,94800,2026-10-31
+006SAMPLE0140,Proseware - Opportunity 0140,Proseware,Sam Okafor,Closed Won,114750,2026-03-31

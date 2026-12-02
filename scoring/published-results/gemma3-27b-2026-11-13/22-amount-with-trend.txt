@@ -1,0 +1,22 @@
+```json
+{
+  "id": "opportunity-report",
+  "title": "Opportunity Report",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "total-amount",
+      "type": "Kpi",
+      "label": "Total Opportunity Amount",
+      "query": {
+        "measure": "Amount",
+        "valueType": "money",
+        "renderAs": "sparkline",
+        "dimension": "CloseDate"
+      }
+    }
+  ]
+}
+```

@@ -1,0 +1,15 @@
+{
+  "id": "13-lineitem-totals",
+  "kind": "new",
+  "prompt": "In one card show the total quantity and the total price of all line items.",
+  "checks": {
+    "blocks": [
+      "Kpi"
+    ],
+    "table": "OpportunityLineItem",
+    "columns": [
+      "Quantity",
+      "TotalPrice"
+    ]
+  }
+}

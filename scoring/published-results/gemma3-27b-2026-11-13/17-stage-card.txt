@@ -1,0 +1,33 @@
+```json
+{
+  "id": "opportunity-stages",
+  "title": "Opportunity Stages",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "stage-summary",
+      "type": "Table",
+      "title": "Opportunities by Stage",
+      "query": {
+        "dimension": "StageName",
+        "measures": [
+          {
+            "measure": "Id",
+            "aggregate": "count",
+            "valueType": "count",
+            "label": "Count"
+          },
+          {
+            "measure": "Amount",
+            "aggregate": "sum",
+            "valueType": "money",
+            "label": "Total Amount"
+          }
+        ]
+      }
+    }
+  ]
+}
+```

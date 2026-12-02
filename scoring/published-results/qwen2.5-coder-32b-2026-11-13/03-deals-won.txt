@@ -1,0 +1,27 @@
+```json
+{
+  "id": "won-deals",
+  "title": "Deals Won",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "won",
+      "type": "Kpi",
+      "label": "Deals won",
+      "query": {
+        "measure": "Id",
+        "aggregate": "count",
+        "valueType": "count",
+        "filters": [
+          {
+            "column": "StageName",
+            "in": ["Closed Won"]
+          }
+        ]
+      }
+    }
+  ]
+}
+```

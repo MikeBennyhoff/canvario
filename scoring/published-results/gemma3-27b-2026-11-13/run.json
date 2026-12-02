@@ -1,0 +1,8 @@
+{
+  "model": "gemma3:27b",
+  "setVersion": "e6e84d56394e77d38f3f75c137065dba038089b2",
+  "maxReplyTokens": 3000,
+  "temperature": 0,
+  "contextTokens": 8192,
+  "finishedUtc": "2026-11-13T18:14:30.3166139Z"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "bar-with-overlay", "title": "Amount and count by account", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",
+  "blocks": [
+    { "id": "combo", "type": "Bar", "title": "Amount (bars) and number of deals (line)",
+      "query": { "measure": "Amount", "dimension": "AccountId", "overlayMeasure": "Id", "overlayAggregate": "count" } }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "29-edit-average",
+  "kind": "edit",
+  "prompt": "Make the line chart show the average amount instead of the total.",
+  "start": "examples/08-line-by-month.json",
+  "checks": {
+    "aggregates": [
+      "avg"
+    ],
+    "keepIds": [
+      "trend"
+    ],
+    "mustDiffer": true
+  }
+}

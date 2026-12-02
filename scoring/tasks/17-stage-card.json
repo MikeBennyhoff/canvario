@@ -1,0 +1,15 @@
+{
+  "id": "17-stage-card",
+  "kind": "new",
+  "prompt": "One card with a row per stage, showing how many opportunities and how much amount are in each stage.",
+  "checks": {
+    "blocks": [
+      "Kpi"
+    ],
+    "columns": [
+      "StageName",
+      "Id",
+      "Amount"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "filters-and-period", "title": "First half 2026, deals over 10,000", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",
+  "period": { "column": "CloseDate", "start": "2026-01-01", "endExclusive": "2026-07-01" },
+  "filters": [ { "column": "Amount", "min": "10000" } ],
+  "blocks": [
+    { "id": "n", "type": "Kpi", "label": "Deals", "query": { "measure": "Id", "aggregate": "count", "valueType": "count" } },
+    { "id": "by-stage", "type": "Bar", "title": "By stage", "query": { "measure": "Amount", "dimension": "StageName" } }
+  ]
+}

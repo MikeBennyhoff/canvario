@@ -1,0 +1,18 @@
+{
+  "id": "30-edit-add-note",
+  "kind": "edit",
+  "prompt": "Add a note at the very bottom of the report that says \"Source: sample data\". Keep everything else exactly as it is.",
+  "start": "examples/11-layout-sections.json",
+  "checks": {
+    "blocks": [
+      "Text"
+    ],
+    "textContains": [
+      "Source: sample data"
+    ],
+    "unchanged": [
+      "headline",
+      "detail"
+    ]
+  }
+}

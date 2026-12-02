@@ -1,0 +1,1 @@
+{ "id": "r", "title": "Accounts", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",  "blocks": [ { "id": "b", "type": "Bar", "title": "Amount and deals per account", "query": { "measure": "Amount", "dimension": "AccountId", "overlayMeasure": "Id", "overlayAggregate": "count" } } ] }

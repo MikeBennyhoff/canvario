@@ -1,0 +1,75 @@
+{
+  "name": "Sales Pipeline Overview",
+  "category": "Sales",
+  "blurb": "A headline KPI row (open pipeline, deals won, average deal size) with a monthly pipeline trend line.",
+  "recipe": {
+    "id": "exec-pipeline-overview",
+    "title": "Executive Pipeline Overview",
+    "subtitle": "Open pipeline, win rate, and average deal size",
+    "warehouseId": "sample-data",
+    "table": "Opportunity",
+    "schema": "salesforce",
+    "blocks": [
+      {
+        "id": "kpirow",
+        "type": "Row",
+        "children": [
+          {
+            "id": "kpi-open",
+            "type": "Kpi",
+            "query": {
+              "measure": "Amount",
+              "aggregate": "sum",
+              "filters": [
+                {
+                  "column": "StageName",
+                  "notIn": [
+                    "Closed Won",
+                    "Closed Lost"
+                  ]
+                }
+              ]
+            },
+            "label": "Open Pipeline $"
+          },
+          {
+            "id": "kpi-winrate",
+            "type": "Kpi",
+            "query": {
+              "measure": "Id",
+              "aggregate": "count",
+              "filters": [
+                {
+                  "column": "StageName",
+                  "in": [
+                    "Closed Won"
+                  ]
+                }
+              ]
+            },
+            "label": "Deals Won"
+          },
+          {
+            "id": "kpi-avgdeal",
+            "type": "Kpi",
+            "query": {
+              "measure": "Amount",
+              "aggregate": "avg"
+            },
+            "label": "Avg Deal Size"
+          }
+        ]
+      },
+      {
+        "id": "trend",
+        "type": "Line",
+        "title": "Pipeline Amount by Month",
+        "query": {
+          "measure": "Amount",
+          "dimension": "CloseDate",
+          "aggregate": "sum"
+        }
+      }
+    ]
+  }
+}

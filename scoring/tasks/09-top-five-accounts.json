@@ -1,0 +1,18 @@
+{
+  "id": "09-top-five-accounts",
+  "kind": "new",
+  "prompt": "Show the five accounts with the highest total amount as a short ranked list.",
+  "checks": {
+    "blocks": [
+      "Table"
+    ],
+    "columns": [
+      "AccountId",
+      "Amount"
+    ],
+    "renderAs": [
+      "callout"
+    ],
+    "limit": 5
+  }
+}

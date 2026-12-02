@@ -1,0 +1,21 @@
+```json
+{
+  "id": "opportunity-count",
+  "title": "Total Opportunities",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "kpi-opportunity-count",
+      "type": "Kpi",
+      "label": "Number of Opportunities",
+      "query": {
+        "measure": "Id",
+        "aggregate": "count",
+        "valueType": "count"
+      }
+    }
+  ]
+}
+```

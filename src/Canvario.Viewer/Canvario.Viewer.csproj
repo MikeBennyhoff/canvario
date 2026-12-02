@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Canvario</AssemblyName>
+    <Version>0.1.0</Version>
+    <RootNamespace>Canvario.Viewer.Windows</RootNamespace>
+    <ApplicationIcon>..\..\assets\icons\editor.ico</ApplicationIcon>
+    <Product>Canvario – The Open Canvas Editor</Product>
+    <AssemblyTitle>Canvario – The Open Canvas Editor</AssemblyTitle>
+    <Company>BPS (Bennyhoff Products and Services)</Company>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The one color set and window frame of the Editor and the Reader, compiled in rather than copied. -->
+    <Compile Include="..\Canvario.Ui\Palette.cs" Link="Palette.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="..\..\assets\icons\editor-256.png" Link="editor-256.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The example reports and their sample data ship beside the app, for File > Open example. -->
+    <Content Include="..\..\examples\**\*" Exclude="..\..\examples\**\.canvario\**" Link="examples\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Windows only, so deliberately NOT in the main solution: the Linux builds of the server products never see this project. -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
+    <ProjectReference Include="..\Canvario.Viewer.Core\Canvario.Viewer.Core.csproj" />
+  </ItemGroup>
+</Project>

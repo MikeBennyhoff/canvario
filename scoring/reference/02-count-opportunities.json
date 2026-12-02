@@ -1,0 +1,1 @@
+{ "id": "r", "title": "Opportunities", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",  "blocks": [ { "id": "k", "type": "Kpi", "label": "Opportunities", "query": { "measure": "Id", "aggregate": "count", "valueType": "count" } } ] }

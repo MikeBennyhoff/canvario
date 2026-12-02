@@ -1,0 +1,17 @@
+{
+  "id": "06-amount-by-stage",
+  "kind": "new",
+  "prompt": "A bar chart of the total amount by stage, biggest first.",
+  "checks": {
+    "blocks": [
+      "Bar"
+    ],
+    "columns": [
+      "Amount",
+      "StageName"
+    ],
+    "aggregates": [
+      "sum"
+    ]
+  }
+}

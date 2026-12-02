@@ -1,0 +1,14 @@
+{
+  "id": "08-amount-over-time",
+  "kind": "new",
+  "prompt": "A line chart of the total amount over the close date.",
+  "checks": {
+    "blocks": [
+      "Line"
+    ],
+    "columns": [
+      "CloseDate",
+      "Amount"
+    ]
+  }
+}

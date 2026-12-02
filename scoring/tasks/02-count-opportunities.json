@@ -1,0 +1,16 @@
+{
+  "id": "02-count-opportunities",
+  "kind": "new",
+  "prompt": "Show how many opportunities there are.",
+  "checks": {
+    "blocks": [
+      "Kpi"
+    ],
+    "aggregates": [
+      "count"
+    ],
+    "valueType": [
+      "count"
+    ]
+  }
+}

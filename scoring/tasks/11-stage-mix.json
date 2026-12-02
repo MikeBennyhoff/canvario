@@ -1,0 +1,17 @@
+{
+  "id": "11-stage-mix",
+  "kind": "new",
+  "prompt": "Show how the total amount is split across stages, as parts of a whole.",
+  "checks": {
+    "blocks": [
+      "Bar"
+    ],
+    "columns": [
+      "StageName",
+      "Amount"
+    ],
+    "renderAs": [
+      "treemap"
+    ]
+  }
+}

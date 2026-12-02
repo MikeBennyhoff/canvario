@@ -1,0 +1,7 @@
+{
+  "id": "table-callout", "title": "Top five", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",
+  "blocks": [
+    { "id": "top5", "type": "Table", "title": "Five biggest accounts",
+      "query": { "measure": "Amount", "dimension": "AccountId", "aggregate": "sum", "sort": "Value", "sortDir": "Descending", "limit": 5, "renderAs": "callout", "valueType": "money" } }
+  ]
+}

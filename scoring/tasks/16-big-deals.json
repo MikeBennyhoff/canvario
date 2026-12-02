@@ -1,0 +1,13 @@
+{
+  "id": "16-big-deals",
+  "kind": "new",
+  "prompt": "Show the number of deals and their total amount, but only deals worth more than 10,000.",
+  "checks": {
+    "blocks": [
+      "Kpi"
+    ],
+    "filterColumns": [
+      "Amount"
+    ]
+  }
+}

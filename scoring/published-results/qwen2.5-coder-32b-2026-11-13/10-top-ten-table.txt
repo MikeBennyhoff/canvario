@@ -1,0 +1,25 @@
+```json
+{
+  "id": "top-accounts",
+  "title": "Top Ten Accounts by Total Amount",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "Opportunity",
+  "blocks": [
+    {
+      "id": "top-accounts-table",
+      "type": "Table",
+      "title": "Top Ten Accounts by Total Amount",
+      "query": {
+        "measure": "Amount",
+        "dimension": "AccountId",
+        "sort": "Value",
+        "sortDir": "Descending",
+        "limit": 10,
+        "renderAs": "callout",
+        "valueType": "money"
+      }
+    }
+  ]
+}
+```

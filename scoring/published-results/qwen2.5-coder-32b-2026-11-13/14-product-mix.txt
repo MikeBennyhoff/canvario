@@ -1,0 +1,23 @@
+```json
+{
+  "id": "product-split",
+  "title": "Units Sold by Product",
+  "warehouseId": "sample-data",
+  "schema": "salesforce",
+  "table": "OpportunityLineItem",
+  "blocks": [
+    {
+      "id": "product-split-chart",
+      "type": "Bar",
+      "title": "Units Sold by Product",
+      "query": {
+        "measure": "Quantity",
+        "dimension": "Product2Id",
+        "renderAs": "treemap",
+        "sort": "Value",
+        "sortDir": "Descending"
+      }
+    }
+  ]
+}
+```

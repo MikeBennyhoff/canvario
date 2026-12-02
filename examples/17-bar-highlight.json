@@ -1,0 +1,8 @@
+{
+  "id": "bar-highlight", "title": "Amount by stage, one stage marked", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",
+  "blocks": [
+    { "id": "bar", "type": "Bar", "title": "Opportunity amount by stage", "subtitle": "Negotiation is marked yellow",
+      "query": { "measure": "Amount", "dimension": "StageName", "aggregate": "sum", "sort": "Value", "sortDir": "Descending" },
+      "highlights": [ { "label": "Negotiation", "color": "yellow" }, { "label": "Closed Lost", "color": "gray" } ] }
+  ]
+}

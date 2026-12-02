@@ -1,0 +1,1 @@
+{ "id": "r", "title": "Stages", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",  "blocks": [ { "id": "k", "type": "Kpi", "title": "Stages", "query": { "measure": "Amount", "breakdownDimension": "StageName", "breakdownCountColumn": "Id", "breakdownValueMeasure": "Amount", "valueType": "money" } } ] }

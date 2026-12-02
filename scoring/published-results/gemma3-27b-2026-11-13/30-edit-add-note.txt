@@ -1,0 +1,22 @@
+```json
+{
+  "id": "layout-sections", "title": "Sales overview", "subtitle": "Sections, rows, a grid and a note", "eyebrow": "SAMPLE DATA",
+  "sourceLine": "Invented sample data", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",
+  "blocks": [
+    { "id": "headline", "type": "Section", "title": "Headline", "children": [
+      { "id": "numbers", "type": "Row", "children": [
+        { "id": "k1", "type": "Kpi", "label": "Pipeline", "query": { "measure": "Amount", "valueType": "money" } },
+        { "id": "k2", "type": "Kpi", "label": "Opportunities", "query": { "measure": "Id", "aggregate": "count", "valueType": "count" } }
+      ] }
+    ] },
+    { "id": "detail", "type": "Section", "title": "Detail", "children": [
+      { "id": "grid", "type": "Grid", "columns": 2, "children": [
+        { "id": "by-stage", "type": "Bar", "title": "By stage", "query": { "measure": "Amount", "dimension": "StageName" } },
+        { "id": "by-owner", "type": "Table", "title": "By owner", "query": { "measure": "Amount", "dimension": "OwnerId", "sort": "Value", "sortDir": "Descending", "valueType": "money" } }
+      ] },
+      { "id": "note", "type": "Text", "text": "Amounts are invented sample data." }
+    ] },
+    { "id": "source", "type": "Text", "text": "Source: sample data" }
+  ]
+}
+```

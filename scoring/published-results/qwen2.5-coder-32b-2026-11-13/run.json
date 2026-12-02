@@ -1,0 +1,8 @@
+{
+  "maxReplyTokens": 3000,
+  "finishedUtc": "2026-11-13T18:41:35.8416094Z",
+  "setVersion": "e6e84d56394e77d38f3f75c137065dba038089b2",
+  "model": "qwen2.5-coder:32b",
+  "contextTokens": 8192,
+  "temperature": 0
+}

@@ -1,0 +1,16 @@
+{
+  "id": "15-first-half-2026",
+  "kind": "new",
+  "prompt": "Show the total amount and the number of deals, only for opportunities closing from 1 January 2026 up to the end of 30 June 2026.",
+  "checks": {
+    "blocks": [
+      "Kpi"
+    ],
+    "filterColumns": [
+      "CloseDate"
+    ],
+    "columns": [
+      "Amount"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "kpi-sparkline", "title": "Pipeline with a trend", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",
+  "blocks": [
+    { "id": "spark", "type": "Kpi", "label": "Pipeline", "query": { "measure": "Amount", "dimension": "CloseDate", "renderAs": "sparkline", "valueType": "money" } }
+  ]
+}

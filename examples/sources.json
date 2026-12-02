@@ -1,0 +1,5 @@
+{
+  "sources": {
+    "sample-data": { "type": "csv", "folder": "data" }
+  }
+}

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(CanvasLibDir)BPS.Canvario.csproj" />
+    <ProjectReference Include="..\..\src\Canvario.Sources.Csv\Canvario.Sources.Csv.csproj" />
+    <ProjectReference Include="..\..\src\Canvario.Viewer.Core\Canvario.Viewer.Core.csproj" />
+    <ProjectReference Include="..\..\src\Canvario.Cli\Canvario.Cli.csproj" />
+    <ProjectReference Include="..\..\src\Canvario.Mcp\Canvario.Mcp.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The examples, sample CSVs, conformance cases and scoring files, linked (not copied) so the tests run the real files. -->
+    <Content Include="..\..\examples\**\*" Link="examples\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\conformance\**\*" Link="conformance\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\scoring\**\*" Link="scoring\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\spec\*.json" Link="spec\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Golden\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

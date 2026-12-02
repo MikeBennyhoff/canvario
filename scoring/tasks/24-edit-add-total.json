@@ -1,0 +1,21 @@
+{
+  "id": "24-edit-add-total",
+  "kind": "edit",
+  "prompt": "Add one number above the chart: the total amount, as money. Keep the chart as it is.",
+  "start": "examples/05-bar-by-stage.json",
+  "checks": {
+    "blocks": [
+      "Kpi",
+      "Bar"
+    ],
+    "valueType": [
+      "money"
+    ],
+    "keepIds": [
+      "bar"
+    ],
+    "unchanged": [
+      "bar"
+    ]
+  }
+}
