@@ -16,4 +16,4 @@ const html = await render(recipe, async (sql) => {
 
 Lower level: `plan(recipe, { dialect })` returns `{ complete, queries: [{ id, sql }] }`; `draw(recipe, rows, { dialect })` returns `{ complete: true, html }`, or `{ complete: false, queries }` when more queries are needed. `rows` is `{ queryId: [row, ...] }`.
 
-Dialects: `sqlserver` (default), `postgres`, `sqlite`, `duckdb`, `mysql`. Not yet on npm: `canvario/tools/Pack-DevKit.ps1` builds a local `.tgz`.
+Dialects: `sqlserver` (default), `postgres`, `sqlite`, `duckdb`, `mysql`. Not yet on npm: `tools/Pack-DevKit.ps1` builds a local `.tgz`.

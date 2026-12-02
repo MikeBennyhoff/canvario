@@ -16,8 +16,8 @@ The `bps-canvario` npm package does the loop for you: `render(recipe, runQuery, 
 
 Needs Node.js 22.5 or later (SQLite is built in) and the `canvasctl` command.
 
-1. Build the local package folder once (until the packages are published): run `canvario\tools\Pack-DevKit.ps1`.
-2. Install the command: `dotnet tool install BPS.Canvario.Tool --add-source canvario\artifacts\feed --global`. If you install it into a folder instead, set the environment variable `CANVASCTL` to the full path of `canvasctl.exe`.
+1. Build the local package folder once (until the packages are published): run `tools\Pack-DevKit.ps1`.
+2. Install the command: `dotnet tool install BPS.Canvario.Tool --add-source artifacts\feed --global`. If you install it into a folder instead, set the environment variable `CANVASCTL` to the full path of `canvasctl.exe`.
 3. In this folder: `npm install`, then `npm run dev`, and open the address it prints. `/` is your page with the report in a frame. `/report` is the report itself.
 4. `npm test` checks that `/report` returns the page.
 

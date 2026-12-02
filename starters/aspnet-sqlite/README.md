@@ -4,7 +4,7 @@ A web app with one report page. It reads sample data from a SQLite file and draw
 
 ## Run it
 
-1. Build the package feed once (until `BPS.Canvario` is on nuget.org): run `canvario\tools\Pack-DevKit.ps1`.
+1. Build the package feed once (until `BPS.Canvario` is on nuget.org): run `tools\Pack-DevKit.ps1`.
 2. In this folder: `dotnet run`, then open the address it prints. `/` shows your page with the report in a frame. `/report` is the report itself.
 
 ## What is where

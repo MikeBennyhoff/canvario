@@ -8,6 +8,7 @@ An open way to describe a report, and a free Windows viewer that shows it. A rep
 | [for-ai.md](for-ai.md) | give an AI agent its instructions for writing a report |
 | [writing-recipes.md](writing-recipes.md) | write a recipe yourself, starting from an example |
 | [common-mistakes.md](common-mistakes.md) | understand a message from `canvasctl` |
+| [add-to-your-app.md](add-to-your-app.md) | add reports to your own web app, Windows app or server in any language: the developer guide |
 | [agents-block.md](agents-block.md) | add reports to your own app: the text to paste into your repo's `AGENTS.md`, for an AI coding tool |
 | [`../starters`](../starters/aspnet-sqlite/README.md) | start from a working ASP.NET web app, Windows 11 (WPF) app or [Next.js app](../starters/nextjs-sqlite/README.md) that draws a report from SQLite |
 | [scoring.md](scoring.md) | measure how well an AI writes recipes |

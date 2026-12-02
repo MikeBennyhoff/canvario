@@ -31,7 +31,7 @@ The viewer reads CSV files, not the warehouse, so it needs the data beside the r
 
 ## Good to know
 
-- **Same checks as a normal save.** Import goes through `save_canvas_recipe`: the same licence, role, structure checks and recipe history. A recipe restricted by role cannot be overwritten by someone without that role.
+- **Same checks as a normal save.** Import goes through `save_canvas_recipe`: the same license, role, structure checks and recipe history. A recipe restricted by role cannot be overwritten by someone without that role.
 - **What readers get is a drawn page**, kept as it was drawn (frozen). Echo applies its own limits to a shared page: about 200 KB, no table over 100 data rows, no script, no external links. The viewer's pages already contain no script and no external links; trim a long table with `limit`.
 - **Who publishes:** the account Data-Studio-MCP is signed in as, with that account's tier. The viewer shows nothing about this and takes no part.
 - **Running a report on a schedule** (Tempo) uses the saved recipe through the existing schedule tools; it is not part of the steps above and needs a data source Tempo can reach. See Data-Studio-MCP's own guide.

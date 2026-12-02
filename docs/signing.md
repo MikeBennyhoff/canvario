@@ -17,7 +17,7 @@ A signature removes the "unknown publisher" label. It does not by itself remove 
 
 From SignPath's [terms](https://signpath.org/terms) (read 13 November 2026; they call it a draft code of conduct):
 
-- An OSI-approved licence for **all** components, with no commercial dual licensing, and **no proprietary components** (system libraries may be included).
+- An OSI-approved license for **all** components, with no commercial dual licensing, and **no proprietary components** (system libraries may be included).
 - The team that signs must own the source repository and maintain the build scripts; the project must be actively maintained and **already released** in the form to be signed.
 - Signed files must come from an **automated build of the code in the public repository**, which SignPath verifies; **each release is approved by hand**.
 - Roles written down (authors, reviewers, approvers) and **multi-factor sign-in** for SignPath and the repository.
@@ -27,7 +27,7 @@ From SignPath's [terms](https://signpath.org/terms) (read 13 November 2026; they
 ## What stands in the way for Canvario
 
 1. **The repository is not public yet**, and there is no release build in CI yet (the CI workflow tests and builds the viewer but does not make the installer). Both are needed first.
-2. **A possibly proprietary component.** The viewer uses Microsoft's WebView2 runtime (part of Windows 11, which counts as a system component) and the `Microsoft.Web.WebView2` NuGet package. We have not checked whether that package's licence counts as "open source" for SignPath. **This must be asked of SignPath before anyone applies**; if the answer is no, the free route is closed and Azure Artifact Signing is the next step.
+2. **A possibly proprietary component.** The viewer uses Microsoft's WebView2 runtime (part of Windows 11, which counts as a system component) and the `Microsoft.Web.WebView2` NuGet package. We have not checked whether that package's license counts as "open source" for SignPath. **This must be asked of SignPath before anyone applies**; if the answer is no, the free route is closed and Azure Artifact Signing is the next step.
 3. **The certificate would name SignPath Foundation as the publisher**, not BPS. Whether that is acceptable is a business decision.
 4. **Team roles and a privacy statement** have to be written (the viewer makes no network connections of its own, which keeps the privacy statement short).
 

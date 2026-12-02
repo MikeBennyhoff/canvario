@@ -2,13 +2,14 @@
 
 > Canvario turns one small JSON file (a "recipe") into a self-contained HTML report page: tiles, bars, lines and tables, with no script in the page. You give the library a function that runs a SQL query; your database connection stays in your own code. Apache 2.0.
 
-Install (.NET): `dotnet add package BPS.Canvario` (the library) and `dotnet tool install BPS.Canvario.Tool` (the `canvasctl` checker). Not yet on nuget.org: build a local feed with `canvario/tools/Pack-DevKit.ps1`.
+Install (.NET): `dotnet add package BPS.Canvario` (the library) and `dotnet tool install BPS.Canvario.Tool` (the `canvasctl` checker). Not yet on nuget.org: build a local feed with `tools/Pack-DevKit.ps1`.
 
-Any other language (Node, Python...): `canvasctl plan` lists the SQL a recipe needs, your code runs it on your own database and writes the rows as JSON, `canvasctl draw` prints the page. Node wrapper: `npm install bps-canvario` (not yet on npm; `canvario/tools/Pack-DevKit.ps1` builds a local tarball).
+Any other language (Node, Python...): `canvasctl plan` lists the SQL a recipe needs, your code runs it on your own database and writes the rows as JSON, `canvasctl draw` prints the page. Node wrapper: `npm install bps-canvario` (not yet on npm; `tools/Pack-DevKit.ps1` builds a local tarball).
 
 Use it in four steps: write a recipe, check it with `canvasctl validate report.json`, write the query function, show the page (WebView2 in a Windows app, an iframe in a web app).
 
 ## Docs
+- [Add reports to your own app](docs/add-to-your-app.md): the developer guide. Install, the query function, dialects, showing the page safely, a complete Python example.
 - [AGENTS.md block to copy into your repo](docs/agents-block.md): the rules and the C# call, written for an AI coding tool.
 - [Writing recipes](docs/writing-recipes.md): every block type and query field, with examples.
 - [Common mistakes](docs/common-mistakes.md): the error text and the fix.
