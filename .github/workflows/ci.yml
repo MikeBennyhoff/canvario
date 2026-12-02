@@ -20,9 +20,6 @@ jobs:
       - name: Packages the viewer, the command line and the MCP server ship have no High or Critical vulnerability
         shell: pwsh
         run: ./tools/Check-Packages.ps1
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
       # Packs into artifacts/feed, the folder the starters read their packages from.
       - name: The library and the command line pack (license, readme, icon included)
         run: ./tools/Pack-DevKit.ps1
@@ -37,30 +34,7 @@ jobs:
         shell: pwsh
         run: |
           dotnet tool install BPS.Canvario.Tool --add-source artifacts/feed --tool-path ${{ runner.temp }}/tools
-          "CANVASCTL=${{ runner.temp }}\tools\canvasctl.exe" >> $env:GITHUB_ENV
-          "CANVARIO_EXAMPLES=${{ github.workspace }}\examples" >> $env:GITHUB_ENV
-      - name: The npm wrapper plans, runs the queries and draws through the installed canvasctl
-        working-directory: npm
-        run: node --test
-      - name: The Next.js starter returns its report page
-        working-directory: starters/nextjs
-        run: npm install --no-audit --no-fund && npm test
-        shell: pwsh
-
-  npm:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Test the npm wrapper
-        working-directory: npm
-        run: node --test
-      - name: The npm wrapper has no known vulnerable dependency
-        working-directory: npm
-        # npm audit needs a lock file; the wrapper has no dependencies, so none is kept in the repository
-        run: npm install --package-lock-only --ignore-scripts && npm audit --omit=dev
+          & '${{ runner.temp }}\tools\canvasctl.exe' validate starters/aspnet/report.json
 
   dco:
     if: github.event_name == 'pull_request'

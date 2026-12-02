@@ -10,7 +10,7 @@ If you would rather read how it works first, see [add-to-your-app.md](add-to-you
 
 **2. Give it the rules once.** Copy the block in [agents-block.md](agents-block.md) into your project's `AGENTS.md` file (or `CLAUDE.md`, or your tool's rules file). After that, the AI follows the same rules in every chat, and your later prompts can be one sentence. The first prompt below does this for you.
 
-**One thing to know if your app is not .NET** (Next.js, Node, Python and others): the drawing is done by a small program, `canvasctl`, which needs the [.NET 10 SDK](https://dotnet.microsoft.com/download) installed wherever your app runs. That means your own computer **and** the server you deploy to. Check that your host lets you install it before you build on this; some serverless hosts do not.
+**One thing to know if your app is not .NET** (Python, Node and others): the drawing is done by a small program, `canvasctl`, which needs the [.NET 10 SDK](https://dotnet.microsoft.com/download) installed wherever your app runs. That means your own computer **and** the server you deploy to. Check that your host lets you install it before you build on this; some serverless hosts do not.
 
 ## Prompt 1: add Canvario to my app
 
@@ -26,7 +26,7 @@ Read these first, in the Canvario repository at https://github.com/MikeBennyhoff
 - the starter that is closest to my app, in the starters folder
 
 About my app:
-- It is a [Next.js / ASP.NET / WPF / Python Flask / other] app.
+- It is a [ASP.NET / WPF / Python / Node / other] app.
 - My database is [PostgreSQL / SQL Server / MySQL / SQLite / DuckDB].
 - The table I want a report on is [table name]. Look at the real schema before you use any column name.
 
@@ -83,15 +83,15 @@ Tell me which of these is the cause, then fix only that.
 Use this if you started from one of the starters.
 
 ```text
-This app was started from the Canvario [aspnet / wpf / nextjs] starter and still shows the demo data.
+This app was started from the Canvario [aspnet / wpf] starter and still shows the demo data.
 
 Switch it to my real database: [PostgreSQL / SQL Server / MySQL], using the connection this project already has in [file or setting name]. Do not paste a connection string into the code or the recipe; read it from the same place the rest of the app does.
 
-1. Write the query function (MyDatabase.cs or lib/my-database.js) with my database driver. Keep the rule: one row object per row, every value text or a plain number.
+1. Write the query function (MyDatabase.cs) with my database driver. Keep the rule: one row object per row, every value text or a plain number.
 2. Change the dialect setting to match my database.
 3. Update report.json: the table, the schema if I use one, and the column names, from the real schema.
 4. Run "canvasctl validate report.json", then run the app and confirm the page draws.
-5. Remove what only the demo needed: the DuckDB package and demo data line (.NET), or the demo function in lib/report.js (Next.js).
+5. Remove what only the demo needed: the DuckDB package and demo data line.
 ```
 
 ## Prompt 6: check that it is safe before I ship

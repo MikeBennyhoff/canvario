@@ -11,7 +11,7 @@ An open way to describe a report, and a free Windows viewer that shows it. A rep
 | [add-to-your-app.md](add-to-your-app.md) | add reports to your own web app, Windows app or server in any language: the developer guide |
 | [ask-your-ai.md](ask-your-ai.md) | have your AI coding tool add reports to your app: prompts to copy and paste |
 | [agents-block.md](agents-block.md) | add reports to your own app: the text to paste into your repo's `AGENTS.md`, for an AI coding tool |
-| [`../starters`](../starters/aspnet/README.md) | start from a working ASP.NET web app, Windows 11 (WPF) app or [Next.js app](../starters/nextjs/README.md) that draws a report from demo data |
+| [`../starters`](../starters/aspnet/README.md) | start from a working ASP.NET web app or Windows 11 (WPF) app that draws a report from demo data |
 | [scoring.md](scoring.md) | measure how well an AI writes recipes |
 | [viewer.md](viewer.md) | install and use the viewer: banner, history, PDF, print |
 | [publishing.md](publishing.md) | put a report in front of readers through BPS Data-Studio-MCP |

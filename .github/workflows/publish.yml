@@ -1,26 +1,19 @@
 name: publish
 
-# Publishes BPS.Canvario and BPS.Canvario.Tool to nuget.org, and bps-canvario to npm, with Trusted Publishing:
-# no API key or token is stored anywhere.
-# nuget.org and npm each trust this repository and THIS FILE NAME (publish.yml), so renaming the file breaks
-# publishing until the policy on nuget.org (your username, then Trusted Publishing) and the trusted publisher on
-# npm (the package's Settings) are changed to match.
+# Publishes BPS.Canvario and BPS.Canvario.Tool to nuget.org with Trusted Publishing: no API key is stored anywhere.
+# nuget.org trusts this repository and THIS FILE NAME (publish.yml), so renaming the file breaks publishing
+# until the policy on nuget.org (your username, then Trusted Publishing) is changed to match.
 #
 # It never runs on its own. Start it by hand: Actions, publish, Run workflow.
-# Leave both boxes unticked for a test run that builds, tests and packs but publishes nothing.
-# A published version is permanent: nuget.org can hide (unlist) a version but never delete or replace it,
-# and npm allows removal only for a short time.
-# Order for a release: nuget.org first (the npm wrapper needs the canvasctl tool from there), then npm.
+# Leave the box unticked for a test run that builds, tests and packs but publishes nothing.
+# A published version is permanent: nuget.org can hide (unlist) a version but never delete or replace it.
+# Every release needs a new version number: set <Version> in the two project files first.
 
 on:
   workflow_dispatch:
     inputs:
       push:
         description: Push to nuget.org (permanent). Leave unticked for a test run.
-        type: boolean
-        default: false
-      push_npm:
-        description: Publish to npm (permanent). Leave unticked for a test run.
         type: boolean
         default: false
 
@@ -66,37 +59,3 @@ jobs:
             dotnet nuget push $_.FullName --api-key '${{ steps.login.outputs.NUGET_API_KEY }}' --source https://api.nuget.org/v3/index.json --skip-duplicate --timeout 1200
             if ($LASTEXITCODE -ne 0) { throw "push failed for $($_.Name)" }
           }
-
-  npm:
-    # Only the main branch may publish.
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest   # npm trusted publishing needs a GitHub-hosted runner
-    permissions:
-      contents: read
-      id-token: write   # lets this job ask GitHub for the short-lived token npm checks
-    env:
-      REPO_URL: ${{ github.server_url }}/${{ github.repository }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          registry-url: https://registry.npmjs.org
-      # Trusted publishing needs npm 11.5.1 or later.
-      - name: Use a current npm
-        run: npm install --global npm@11 && npm --version
-      - name: Test the npm wrapper
-        working-directory: npm
-        run: node --test
-      # npm checks that the package names this repository, exactly.
-      - name: Name this repository in the package
-        working-directory: npm
-        run: npm pkg set "repository.type=git" "repository.url=git+$REPO_URL.git" "homepage=$REPO_URL" "bugs.url=$REPO_URL/issues"
-      - name: List what would be published
-        working-directory: npm
-        run: npm pack --dry-run
-      # No token is set: npm signs in with the short-lived GitHub token and adds a provenance record by itself.
-      - name: Publish to npm
-        if: inputs.push_npm
-        working-directory: npm
-        run: npm publish --access public

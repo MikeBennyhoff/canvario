@@ -4,7 +4,7 @@
 
 Install (.NET): `dotnet add package BPS.Canvario` (the library) and `dotnet tool install BPS.Canvario.Tool` (the `canvasctl` checker). Not yet on nuget.org: build a local feed with `tools/Pack-DevKit.ps1`.
 
-Any other language (Node, Python...): `canvasctl plan` lists the SQL a recipe needs, your code runs it on your own database and writes the rows as JSON, `canvasctl draw` prints the page. Node wrapper: `npm install bps-canvario` (not yet on npm; `tools/Pack-DevKit.ps1` builds a local tarball).
+Any other language (Python, Node...): `canvasctl plan` lists the SQL a recipe needs, your code runs it on your own database and writes the rows as JSON, `canvasctl draw` prints the page.
 
 Use it in four steps: write a recipe, check it with `canvasctl validate report.json`, write the query function, show the page (WebView2 in a Windows app, an iframe in a web app).
 
@@ -21,7 +21,6 @@ Use it in four steps: write a recipe, check it with `canvasctl validate report.j
 ## Starters
 - [ASP.NET web app](starters/aspnet/README.md)
 - [Windows 11 WPF app](starters/wpf/README.md)
-- [Next.js app](starters/nextjs/README.md)
 
 ## Optional
 - [Viewer](docs/viewer.md): a Windows app that opens a recipe and the files beside it.

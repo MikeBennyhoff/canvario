@@ -24,30 +24,27 @@ Three things follow from this design:
 |---|---|---|
 | ASP.NET or any .NET server | The `BPS.Canvario` library | [`starters/aspnet`](../starters/aspnet/README.md) |
 | Windows desktop (WPF, and the same idea for WinForms or WinUI) | The `BPS.Canvario` library and a WebView2 | [`starters/wpf`](../starters/wpf/README.md) |
-| Next.js or any Node server | The `bps-canvario` npm wrapper | [`starters/nextjs`](../starters/nextjs/README.md) |
-| Python, Go, Java, PHP or anything else | The `canvasctl` command: `plan`, then `draw` | [Any other language](#any-other-language) below |
+| Python, Node, Go, Java, PHP or anything else | The `canvasctl` command: `plan`, then `draw` | [Any other language](#any-other-language) below |
 
 All starters draw the same report from the invented demo data in [`../examples/data`](../examples/data), so there is no database to install.
 
 ## Install
 
-The library and the tool need the [.NET 10 SDK](https://dotnet.microsoft.com/download). The npm wrapper also needs Node.js 18 or later (the Next.js starter needs 18.18).
+The library and the tool need the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
-For an app that is not .NET, this means the .NET 10 SDK must be installed wherever the app runs, the server you deploy to included, because the npm wrapper and the `plan` and `draw` commands all run `canvasctl`. Check that your host allows it; some serverless hosts do not.
+For an app that is not .NET, this means the .NET 10 SDK must be installed wherever the app runs, the server you deploy to included, because the `plan` and `draw` commands run `canvasctl`. Check that your host allows it; some serverless hosts do not.
 
 ```
 dotnet add package BPS.Canvario
 dotnet tool install --global BPS.Canvario.Tool
-npm install bps-canvario
 ```
 
 | Package | What it is |
 |---|---|
 | `BPS.Canvario` | The library: reads a recipe, writes the SQL, draws the page. It has no dependencies. |
 | `BPS.Canvario.Tool` | The `canvasctl` command: checks a recipe, and plans and draws for other languages. |
-| `bps-canvario` | A thin Node wrapper over `canvasctl`. It needs the tool installed. |
 
-**Until the packages are on nuget.org and npm**, build them from this repository. One script makes a local folder with all three, and the starters already look there:
+**Until the packages are on nuget.org**, build them from this repository. One script makes a local folder with both, and the starters already look there:
 
 ```
 powershell -File tools\Pack-DevKit.ps1
@@ -169,18 +166,6 @@ Web.NavigateToString(html);
 
 Copy `Lockdown.cs` from [`starters/wpf`](../starters/wpf) as it is. `NavigateToString` takes a page of up to 2 MB; write a larger page to a file and open that instead. To refresh, draw again and call `NavigateToString` again.
 
-## A Node or Next.js app
-
-```js
-import { render } from 'bps-canvario';
-
-const html = await render(recipe, async (sql) => {
-  return await myDatabase.query(sql);   // an array of row objects
-}, { dialect: 'postgres' });
-```
-
-`recipe` is an object or the path of a recipe file. A cell may be text, a number, a boolean, a `Date`, a `bigint` or null. The wrapper starts `canvasctl` for you; it finds it on the PATH, or at the full path in the `CANVASCTL` environment variable. Return the HTML from a route handler with the headers shown under [Show the page safely](#show-the-page-safely).
-
 ## Any other language
 
 The same library runs inside the `canvasctl` command, so any language that can start a program and read JSON can draw a report. Your code keeps the database connection.
@@ -285,4 +270,4 @@ And for the app around it:
 | "This report is not valid" | Run `canvasctl validate report.json` and fix what it prints. See [common-mistakes.md](common-mistakes.md) |
 | A database error about a table or column | A name in the recipe does not match the database, or the dialect is wrong for your database |
 | An empty frame in the browser | The frame's route returned an error. Open the route by itself to read it |
-| `canvasctl` is not found (Node or Python) | Install the tool, or set `CANVASCTL` to the full path of the program |
+| `canvasctl` is not found (any other language) | Install the tool, or set `CANVASCTL` to the full path of the program |

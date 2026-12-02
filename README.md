@@ -42,12 +42,11 @@ var html = await CanvasRecipeRenderer.RenderAsync(recipe, db.QueryAsync, ct, Can
 |---|---|
 | ASP.NET or any .NET server | [`starters/aspnet`](starters/aspnet/README.md) |
 | Windows desktop (WPF with WebView2) | [`starters/wpf`](starters/wpf/README.md) |
-| Next.js or any Node server | [`starters/nextjs`](starters/nextjs/README.md) |
-| Python or any other language | the `canvasctl plan` and `draw` commands |
+| Python, Node or any other language | the `canvasctl plan` and `draw` commands |
 
 **[docs/add-to-your-app.md](docs/add-to-your-app.md) is the developer guide**: install, the query function, the SQL dialects (SQL Server, PostgreSQL, MySQL, SQLite, DuckDB), showing the page safely, and a complete Python example.
 
-The packages are `BPS.Canvario` (the library), `BPS.Canvario.Tool` (`canvasctl`) and `bps-canvario` (npm). Until they are on nuget.org and npm, `tools\Pack-DevKit.ps1` builds them into a local folder that the starters already read.
+The packages are `BPS.Canvario` (the library) and `BPS.Canvario.Tool` (`canvasctl`).
 
 ## What is in here
 
@@ -55,12 +54,11 @@ The packages are `BPS.Canvario` (the library), `BPS.Canvario.Tool` (`canvasctl`)
 |---|---|
 | `spec/` | the Canvario Report Spec and its JSON Schema |
 | `examples/` | 19 recipes, one per idea, with invented sample data to draw them against |
-| `starters/` | three small working apps that draw a report from the demo data: ASP.NET, WPF and Next.js |
+| `starters/` | two small working apps that draw a report from the demo data: ASP.NET and WPF |
 | `conformance/` | portable cases that say when a recipe is accepted or refused, with the exact messages |
 | `docs/` | the developer guide, for an AI agent, writing recipes, common mistakes, scoring, threat model |
 | `scoring/` | 30 tasks that measure how well an AI writes recipes, and the reference answers |
 | `src/` | the library (`BPS.Canvario`), `canvasctl` (the command line), `canvario-mcp` (a small MCP server for AI apps, see `docs/mcp.md`), the viewer and the CSV source |
-| `npm/` | `bps-canvario`, a thin Node wrapper over `canvasctl` |
 | `tests/` | the test suite, which also runs the conformance cases, the examples and the scoring set |
 
 ## Building with an AI coding tool?
