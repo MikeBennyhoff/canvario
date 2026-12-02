@@ -1,0 +1,132 @@
+name: release
+
+# Builds the downloadable Canvario editor for Windows from the source in this repository: the installer, a plain
+# zip of the app folder, the checksums and the package list.
+#
+# It never runs on its own. Start it by hand: Actions, release, Run workflow.
+#   - Leave "Create a draft release" unticked for a trial build. The files are kept with the run for 14 days
+#     (the Artifacts box on the run's page) and nothing else happens.
+#   - Tick it to also create a DRAFT release named v<version> with the files attached. A draft is visible only
+#     to people who can write to this repository. It becomes public when someone opens it on the Releases page
+#     and chooses Publish release.
+#
+# The files are NOT signed: Windows SmartScreen warns the first time someone runs the installer. See docs/signing.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to build, for example 0.1.0 (no leading v)
+        type: string
+        required: true
+        default: 0.1.0
+      draft_release:
+        description: Create a draft release with the files. Leave unticked for a trial build.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  editor:
+    # Only the main branch may make a release.
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    permissions:
+      contents: write        # to create the draft release
+      id-token: write        # for the build record below
+      attestations: write    # for the build record below
+    env:
+      VERSION: ${{ inputs.version }}
+      OUT: ${{ runner.temp }}\release
+    steps:
+      - name: The version is three numbers
+        shell: pwsh
+        run: if ($env:VERSION -notmatch '^\d+\.\d+\.\d+$') { throw "Give a version like 0.1.0, not '$env:VERSION'." }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Test before anything is built
+        run: dotnet test tests/Canvario.Tests/Canvario.Tests.csproj --nologo
+      - name: Inno Setup 6 (makes the installer)
+        shell: pwsh
+        run: |
+          if (-not (Test-Path -LiteralPath 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')) { choco install innosetup --yes --no-progress }
+          if (-not (Test-Path -LiteralPath 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')) { throw 'Inno Setup 6 could not be installed.' }
+
+      - name: Build the app and the installer
+        shell: pwsh
+        run: ./tools/Publish-Viewer.ps1 -Out $env:OUT -Installer -Version $env:VERSION
+      - name: The app starts on this clean machine and stays up
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath (Join-Path $env:OUT 'app\Canvario.exe') -ArgumentList (Join-Path $env:GITHUB_WORKSPACE 'examples\01-kpi-total.json') -PassThru
+          Start-Sleep -Seconds 20
+          if ($p.HasExited) { throw "Canvario.exe stopped by itself with exit code $($p.ExitCode)." }
+          "Canvario.exe is running (process $($p.Id))."
+          Stop-Process -Id $p.Id -Force
+      - name: Zip the app folder and add it to the checksums
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:OUT "Canvario-$env:VERSION-win-x64.zip"
+          Compress-Archive -Path (Join-Path $env:OUT 'app\*') -DestinationPath $zip
+          $line = '{0}  {1}' -f (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant(), (Split-Path -Leaf $zip)
+          Add-Content -LiteralPath (Join-Path $env:OUT 'SHA256SUMS.txt') -Value $line -Encoding ascii
+          Get-Content -LiteralPath (Join-Path $env:OUT 'SHA256SUMS.txt')
+          Get-ChildItem -LiteralPath $env:OUT -File | ForEach-Object { '{0}  {1:N1} MB' -f $_.Name, ($_.Length / 1MB) }
+
+      - name: Keep the files with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: canvario-editor-${{ inputs.version }}
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/release/Canvario-Setup-${{ inputs.version }}.exe
+            ${{ runner.temp }}/release/Canvario-${{ inputs.version }}-win-x64.zip
+            ${{ runner.temp }}/release/SHA256SUMS.txt
+            ${{ runner.temp }}/release/Canvario-packages.json
+
+      # A signed record, kept by GitHub, that these exact files were built by this workflow from this commit.
+      # It is not a Windows code signature and does not change the SmartScreen warning.
+      - name: Record where the files were built
+        if: inputs.draft_release
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            ${{ runner.temp }}/release/Canvario-Setup-${{ inputs.version }}.exe
+            ${{ runner.temp }}/release/Canvario-${{ inputs.version }}-win-x64.zip
+
+      - name: Create the draft release
+        if: inputs.draft_release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = Join-Path $env:RUNNER_TEMP 'notes.md'
+          @"
+          ## Canvario – The Open Canvas Editor $env:VERSION for Windows 11 (64-bit)
+
+          | File | What it is |
+          |---|---|
+          | ``Canvario-Setup-$env:VERSION.exe`` | The installer. Installs for your own account; no administrator needed. |
+          | ``Canvario-$env:VERSION-win-x64.zip`` | The same app as a plain folder. Unzip anywhere and run ``Canvario.exe``. |
+          | ``SHA256SUMS.txt`` | Checksums of the files above. |
+          | ``Canvario-packages.json`` | The list of packages inside the app. |
+
+          **These files are not signed yet.** The first time you run the installer, Windows shows "Windows protected your PC". Choose **More info**, then **Run anyway**. See [docs/signing.md]($env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/blob/main/docs/signing.md).
+
+          To check a download in PowerShell, compare the result with ``SHA256SUMS.txt``:
+
+              Get-FileHash .\Canvario-Setup-$env:VERSION.exe -Algorithm SHA256
+
+          Built by GitHub Actions from commit $env:GITHUB_SHA. How to use the app: [docs/viewer.md]($env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/blob/main/docs/viewer.md).
+          "@ -replace '(?m)^          ', '' | Set-Content -LiteralPath $notes -Encoding utf8
+          gh release create "v$env:VERSION" --repo $env:GITHUB_REPOSITORY --draft --target $env:GITHUB_SHA --title "Canvario $env:VERSION" --notes-file $notes `
+            (Join-Path $env:OUT "Canvario-Setup-$env:VERSION.exe") `
+            (Join-Path $env:OUT "Canvario-$env:VERSION-win-x64.zip") `
+            (Join-Path $env:OUT 'SHA256SUMS.txt') `
+            (Join-Path $env:OUT 'Canvario-packages.json')
+          if ($LASTEXITCODE -ne 0) { throw 'The draft release was not created.' }

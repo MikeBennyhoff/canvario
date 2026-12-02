@@ -6,7 +6,20 @@ A report is one JSON file, a *recipe*: which table to read, which blocks to show
 
 > **Status: v0.1, a draft.** The spec may change without notice until v1.0. See `spec/canvario-report-spec.md`.
 
-## Try it
+## Download the editor
+
+**Canvario – The Open Canvas Editor** for Windows 11 (64-bit) is on the [Releases page](https://github.com/MikeBennyhoff/canvario/releases). Take either file from the newest release:
+
+| File | What it is |
+|---|---|
+| `Canvario-Setup-<version>.exe` | The installer. Installs for your own account; no administrator needed. |
+| `Canvario-<version>-win-x64.zip` | The same app as a plain folder. Unzip anywhere and run `Canvario.exe`. |
+
+Nothing else has to be installed. **The files are not signed yet**, so Windows shows "Windows protected your PC" the first time: choose **More info**, then **Run anyway**. Each release is built by GitHub from the source in this repository and comes with checksums (`docs/signing.md` says how to check a download). `docs/viewer.md` is the guide to the app.
+
+If the Releases page is empty, no version has been released yet; build it from source as shown next.
+
+## Try it from source
 
 You need the [.NET 10 SDK](https://dotnet.microsoft.com/download). The viewer also needs Windows 11 (it uses the WebView2 runtime that ships with it).
 

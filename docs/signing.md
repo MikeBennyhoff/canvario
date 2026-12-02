@@ -26,20 +26,22 @@ From SignPath's [terms](https://signpath.org/terms) (read 13 November 2026; they
 
 ## What stands in the way for Canvario
 
-1. **The repository is not public yet**, and there is no release build in CI yet (the CI workflow tests and builds the viewer but does not make the installer). Both are needed first.
+1. **Done:** the repository is public and the `release` workflow builds the installer from the public source. SignPath also asks that the project is already released in the form to be signed, so at least one unsigned release has to be published first.
 2. **A possibly proprietary component.** The viewer uses Microsoft's WebView2 runtime (part of Windows 11, which counts as a system component) and the `Microsoft.Web.WebView2` NuGet package. We have not checked whether that package's license counts as "open source" for SignPath. **This must be asked of SignPath before anyone applies**; if the answer is no, the free route is closed and Azure Artifact Signing is the next step.
 3. **The certificate would name SignPath Foundation as the publisher**, not BPS. Whether that is acceptable is a business decision.
 4. **Team roles and a privacy statement** have to be written (the viewer makes no network connections of its own, which keeps the privacy statement short).
 
 ## Recommended order
 
-1. Make the repository public and add a release workflow that builds the installer from a tag.
+1. Done: the repository is public and the `release` workflow (`.github/workflows/release.yml`) builds the installer.
 2. Ask SignPath about the WebView2 package. If yes, apply; if no, decide between Azure Artifact Signing and staying unsigned.
 3. Until a signature exists, offer the installer **and** the plain zip of the app folder, and say plainly on the download page that it is not signed and what the SmartScreen message will look like.
 
 ## Verifying a download today
 
-The installer is built by `tools/Publish-Viewer.ps1 -Installer` from the source in this repository. Anyone can build the same thing themselves; the build is the real proof until a signature exists.
+Each release is built by the `release` workflow on GitHub, which runs `tools/Publish-Viewer.ps1 -Installer` on the source in this repository. Anyone can build the same thing themselves; the build is the real proof until a signature exists.
+
+GitHub also keeps a signed build record for the installer and the zip of each release. With the GitHub command line installed, `gh attestation verify Canvario-Setup-<version>.exe --repo <owner>/<repository>` confirms the file was built by that workflow from this repository. It is not a Windows code signature and does not change the SmartScreen warning.
 
 
 ## Checksums, the package list and the vulnerability check (until signing is done)

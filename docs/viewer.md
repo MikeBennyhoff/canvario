@@ -4,7 +4,7 @@ The viewer shows one report file and follows it. You (or an AI) edit the file an
 
 ## Install
 
-Windows 11, 64-bit. Either run `Canvario-Setup-<version>.exe` (installs for your own account, no administrator needed), or unzip the app folder anywhere and run `Canvario.exe`. The installer is **not signed yet**, so Windows will warn you: choose **More info**, then **Run anyway** (see [signing.md](signing.md)). Nothing else has to be installed.
+Windows 11, 64-bit. Download from the [Releases page](https://github.com/MikeBennyhoff/canvario/releases). Either run `Canvario-Setup-<version>.exe` (installs for your own account, no administrator needed), or unzip the app folder anywhere and run `Canvario.exe`. The installer is **not signed yet**, so Windows will warn you: choose **More info**, then **Run anyway** (see [signing.md](signing.md)). Nothing else has to be installed.
 
 ## The toolbar
 
