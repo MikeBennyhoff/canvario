@@ -39,8 +39,12 @@ jobs:
       attestations: write    # for the build record below
     env:
       VERSION: ${{ inputs.version }}
-      OUT: ${{ runner.temp }}\release
     steps:
+      # The output folder is set in a step: the machine's temp folder is not known where job-wide values are set.
+      - name: Choose the output folder
+        shell: pwsh
+        run: |
+          "OUT=$env:RUNNER_TEMP\release" >> $env:GITHUB_ENV
       - name: The version is three numbers
         shell: pwsh
         run: if ($env:VERSION -notmatch '^\d+\.\d+\.\d+$') { throw "Give a version like 0.1.0, not '$env:VERSION'." }
