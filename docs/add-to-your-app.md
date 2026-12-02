@@ -33,6 +33,8 @@ All starters use the same invented sample data in a SQLite file, so nothing has 
 
 The library and the tool need the [.NET 10 SDK](https://dotnet.microsoft.com/download). The npm wrapper also needs Node.js 18 or later (the Next.js starter needs 22.5 for its built-in SQLite).
 
+For an app that is not .NET, this means the .NET 10 SDK must be installed wherever the app runs, the server you deploy to included, because the npm wrapper and the `plan` and `draw` commands all run `canvasctl`. Check that your host allows it; some serverless hosts do not.
+
 ```
 dotnet add package BPS.Canvario
 dotnet tool install --global BPS.Canvario.Tool
@@ -260,6 +262,8 @@ And for the app around it:
 [threat-model.md](threat-model.md) has the reasoning.
 
 ## Let your AI coding tool do it
+
+[ask-your-ai.md](ask-your-ai.md) has ready-made prompts to copy and paste, from "add Canvario to my app" to "check it is safe before I ship".
 
 [agents-block.md](agents-block.md) is a short block of text to paste into your repository's `AGENTS.md` or your AI tool's rules file. It tells the tool how to add and change reports in your app: edit the recipe, run `canvasctl validate`, never write report HTML by hand. [`../llms.txt`](../llms.txt) is the same information as an index for tools that read that file.
 

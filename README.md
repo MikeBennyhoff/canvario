@@ -50,6 +50,10 @@ The packages are `BPS.Canvario` (the library), `BPS.Canvario.Tool` (`canvasctl`)
 | `npm/` | `bps-canvario`, a thin Node wrapper over `canvasctl` |
 | `tests/` | the test suite, which also runs the conformance cases, the examples and the scoring set |
 
+## Building with an AI coding tool?
+
+**[docs/ask-your-ai.md](docs/ask-your-ai.md) has prompts to copy and paste**: add Canvario to my app, make a new report, change a report, find out why a number is wrong, switch to my real database, and check it is safe before shipping.
+
 ## For an AI agent
 
 Give it `docs/for-ai.md` and let it run `canvasctl validate --render <recipe.json>` after every change. `docs/scoring.md` explains how to measure how well a given model does and how to report it fairly.

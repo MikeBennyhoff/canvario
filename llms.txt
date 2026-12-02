@@ -10,6 +10,7 @@ Use it in four steps: write a recipe, check it with `canvasctl validate report.j
 
 ## Docs
 - [Add reports to your own app](docs/add-to-your-app.md): the developer guide. Install, the query function, dialects, showing the page safely, a complete Python example.
+- [Prompts for an AI coding tool](docs/ask-your-ai.md): copy-and-paste prompts a person gives their AI tool to add Canvario to an app, make or change a report, and review safety.
 - [AGENTS.md block to copy into your repo](docs/agents-block.md): the rules and the C# call, written for an AI coding tool.
 - [Writing recipes](docs/writing-recipes.md): every block type and query field, with examples.
 - [Common mistakes](docs/common-mistakes.md): the error text and the fix.
