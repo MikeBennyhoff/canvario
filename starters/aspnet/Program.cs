@@ -6,7 +6,7 @@ using BPS.Canvario;
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
-var db = MyDatabase.OpenSample(AppContext.BaseDirectory);
+var db = MyDatabase.OpenDemo(AppContext.BaseDirectory);
 var jsonOptions = new JsonSerializerOptions { PropertyNameCaseInsensitive = true, Converters = { new JsonStringEnumConverter() } };
 
 // Your page: shows the report in a frame. Put the report anywhere in your own pages the same way.
@@ -24,7 +24,7 @@ app.MapGet("/report", async (CancellationToken ct) =>
     var problem = CanvasRecipeValidator.ValidateStructure(recipe.Blocks);
     if (problem is not null) return Results.Text("This report is not valid: " + problem, "text/plain", statusCode: 500);
 
-    var html = await CanvasRecipeRenderer.RenderAsync(recipe, db.QueryAsync, ct, CanvasSqlDialect.Sqlite);
+    var html = await CanvasRecipeRenderer.RenderAsync(recipe, db.QueryAsync, ct, CanvasSqlDialect.DuckDb);
     return Results.Content(html, "text/html; charset=utf-8");
 }).AddEndpointFilter(async (context, next) =>
 {

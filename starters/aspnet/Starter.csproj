@@ -7,10 +7,11 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="BPS.Canvario" Version="0.1.*" />
-    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
+    <PackageReference Include="DuckDB.NET.Data.Full" Version="1.2.0" />
   </ItemGroup>
   <ItemGroup>
     <Content Update="report.json" CopyToOutputDirectory="PreserveNewest" />
-    <None Update="seed.sql" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The demo data. Remove this line when MyDatabase.cs reads your own database. -->
+    <Content Include="..\..\examples\data\salesforce\Opportunity.csv" Link="data\salesforce\Opportunity.csv" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

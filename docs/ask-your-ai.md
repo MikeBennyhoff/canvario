@@ -78,20 +78,20 @@ Find out why before you change anything:
 Tell me which of these is the cause, then fix only that.
 ```
 
-## Prompt 5: move from the sample data to my real database
+## Prompt 5: move from the demo data to my real database
 
 Use this if you started from one of the starters.
 
 ```text
-This app was started from the Canvario [aspnet-sqlite / wpf-sqlite / nextjs-sqlite] starter and still reads the SQLite sample file.
+This app was started from the Canvario [aspnet / wpf / nextjs] starter and still shows the demo data.
 
 Switch it to my real database: [PostgreSQL / SQL Server / MySQL], using the connection this project already has in [file or setting name]. Do not paste a connection string into the code or the recipe; read it from the same place the rest of the app does.
 
-1. Replace the body of the query function (MyDatabase.cs or lib/my-database.js) with my database driver. Keep the rule: one row object per row, every value text or a plain number.
+1. Write the query function (MyDatabase.cs or lib/my-database.js) with my database driver. Keep the rule: one row object per row, every value text or a plain number.
 2. Change the dialect setting to match my database.
 3. Update report.json: the table, the schema if I use one, and the column names, from the real schema.
 4. Run "canvasctl validate report.json", then run the app and confirm the page draws.
-5. Remove the sample database file and the seed file.
+5. Remove what only the demo needed: the DuckDB package and demo data line (.NET), or the demo function in lib/report.js (Next.js).
 ```
 
 ## Prompt 6: check that it is safe before I ship

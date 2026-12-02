@@ -22,16 +22,16 @@ Three things follow from this design:
 
 | Your app | Use | Start from |
 |---|---|---|
-| ASP.NET or any .NET server | The `BPS.Canvario` library | [`starters/aspnet-sqlite`](../starters/aspnet-sqlite/README.md) |
-| Windows desktop (WPF, and the same idea for WinForms or WinUI) | The `BPS.Canvario` library and a WebView2 | [`starters/wpf-sqlite`](../starters/wpf-sqlite/README.md) |
-| Next.js or any Node server | The `bps-canvario` npm wrapper | [`starters/nextjs-sqlite`](../starters/nextjs-sqlite/README.md) |
+| ASP.NET or any .NET server | The `BPS.Canvario` library | [`starters/aspnet`](../starters/aspnet/README.md) |
+| Windows desktop (WPF, and the same idea for WinForms or WinUI) | The `BPS.Canvario` library and a WebView2 | [`starters/wpf`](../starters/wpf/README.md) |
+| Next.js or any Node server | The `bps-canvario` npm wrapper | [`starters/nextjs`](../starters/nextjs/README.md) |
 | Python, Go, Java, PHP or anything else | The `canvasctl` command: `plan`, then `draw` | [Any other language](#any-other-language) below |
 
-All starters use the same invented sample data in a SQLite file, so nothing has to be installed to try them.
+All starters draw the same report from the invented demo data in [`../examples/data`](../examples/data), so there is no database to install.
 
 ## Install
 
-The library and the tool need the [.NET 10 SDK](https://dotnet.microsoft.com/download). The npm wrapper also needs Node.js 18 or later (the Next.js starter needs 22.5 for its built-in SQLite).
+The library and the tool need the [.NET 10 SDK](https://dotnet.microsoft.com/download). The npm wrapper also needs Node.js 18 or later (the Next.js starter needs 18.18).
 
 For an app that is not .NET, this means the .NET 10 SDK must be installed wherever the app runs, the server you deploy to included, because the npm wrapper and the `plan` and `draw` commands all run `canvasctl`. Check that your host allows it; some serverless hosts do not.
 
@@ -167,7 +167,7 @@ var html = await CanvasRecipeRenderer.RenderAsync(recipe, db.QueryAsync, default
 Web.NavigateToString(html);
 ```
 
-Copy `Lockdown.cs` from [`starters/wpf-sqlite`](../starters/wpf-sqlite) as it is. `NavigateToString` takes a page of up to 2 MB; write a larger page to a file and open that instead. To refresh, draw again and call `NavigateToString` again.
+Copy `Lockdown.cs` from [`starters/wpf`](../starters/wpf) as it is. `NavigateToString` takes a page of up to 2 MB; write a larger page to a file and open that instead. To refresh, draw again and call `NavigateToString` again.
 
 ## A Node or Next.js app
 
@@ -199,20 +199,30 @@ The same library runs inside the `canvasctl` command, so any language that can s
 
 3. `canvasctl draw report.json --rows rows.json --dialect postgres --out page.html` writes the page. If it exits with code **3**, it printed more queries in the same JSON shape: a few blocks ask a second question after seeing the first answer. Run those, add their rows to the same file, and call `draw` again.
 
-A complete Python version, run against the starters' sample data:
+A complete Python version. Fill in `connect()` with your own database driver:
 
 ```python
-import json, os, sqlite3, subprocess
+import json, os, subprocess
 
 CANVASCTL = os.environ.get("CANVASCTL", "canvasctl")
-DIALECT = "sqlite"   # sqlserver, postgres, sqlite, duckdb or mysql
+DIALECT = "postgres"   # sqlserver, postgres, sqlite, duckdb or mysql
+
+
+def connect():
+    """THE ONE FUNCTION TO CHANGE: return a connection from your database driver (psycopg, pyodbc...)."""
+    raise NotImplementedError("connect to your database here")
 
 
 def run_query(sql):
-    """THE ONE FUNCTION TO CHANGE: run the SQL on your own database, return a list of row objects."""
-    with sqlite3.connect("sample.db") as conn:
-        conn.row_factory = sqlite3.Row
-        return [dict(row) for row in conn.execute(sql)]
+    """Run the SQL and return a list of row objects."""
+    conn = connect()
+    try:
+        cur = conn.cursor()
+        cur.execute(sql)
+        names = [column[0] for column in cur.description]
+        return [dict(zip(names, row)) for row in cur.fetchall()]
+    finally:
+        conn.close()
 
 
 def draw_report(recipe_path, page_path, rows_path="rows.json"):

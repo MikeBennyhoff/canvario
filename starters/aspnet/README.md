@@ -1,6 +1,6 @@
-# ASP.NET starter (SQLite)
+# ASP.NET starter
 
-A web app with one report page. It reads sample data from a SQLite file and draws the report with BPS.Canvario. The page has no script.
+A web app with one report page. It reads the repository's invented demo data (`examples/data`) and draws the report with BPS.Canvario. There is no database to install. The page has no script.
 
 ## Run it
 
@@ -12,15 +12,15 @@ A web app with one report page. It reads sample data from a SQLite file and draw
 | File | What it is |
 |---|---|
 | `report.json` | The report: one recipe. Change it and reload the page. Check it with `canvasctl validate report.json`. |
-| `MyDatabase.cs` | **The one file to change to use your own database.** It runs the SQL Canvario writes and returns the rows. Your connection lives here only. |
-| `Program.cs` | Two routes: your page (`/`) and the report (`/report`). The `CanvasSqlDialect.Sqlite` argument says which SQL flavor to write. |
-| `seed.sql` | Invented sample data. The app creates `sample.db` from it the first time it runs. |
+| `MyDatabase.cs` | **The one file to change to use your own database.** As shipped it loads the demo CSV file in memory with DuckDB. |
+| `Program.cs` | Two routes: your page (`/`) and the report (`/report`). The `CanvasSqlDialect.DuckDb` argument says which SQL flavor to write. |
 
 ## Use your own database
 
-1. In `MyDatabase.cs`, replace the SQLite connection with yours (Npgsql, SqlClient, MySqlConnector...). Keep the rule: one dictionary per row, every value a string.
-2. In `Program.cs`, change `CanvasSqlDialect.Sqlite` to `Postgres`, `SqlServer` or `MySql`.
+1. In `MyDatabase.cs`, replace the demo loading and the query function with your own driver (Npgsql, SqlClient, MySqlConnector...). Keep the rule: one dictionary per row, every value a string.
+2. In `Program.cs`, change `CanvasSqlDialect.DuckDb` to `Postgres`, `SqlServer`, `MySql` or `Sqlite`.
 3. In `report.json`, set `table` (and `schema` if you use one) to your table, and the column names in each block.
+4. In `Starter.csproj`, remove the DuckDB package and the demo data line.
 
 ## Check list for an app that is not a toy
 

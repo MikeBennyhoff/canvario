@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Proof for the ASP.NET starter: starts it in-process and asks for the report. Not part of the Canvario.Tests guard set
-       (it needs the BPS.Canvario package feed). Run:  dotnet test canvario\starters\aspnet-sqlite-tests -->
+       (it needs the BPS.Canvario package feed). Run:  dotnet test starters\aspnet-tests -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -17,6 +17,6 @@
     <Using Include="Xunit" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\aspnet-sqlite\Starter.csproj" />
+    <ProjectReference Include="..\aspnet\Starter.csproj" />
   </ItemGroup>
 </Project>

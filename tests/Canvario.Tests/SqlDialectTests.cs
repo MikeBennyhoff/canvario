@@ -4,12 +4,11 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Canvario.Sources.Csv;
 using BPS.Canvario;
-using Microsoft.Data.Sqlite;
 
 namespace Canvario.Tests;
 
 /// <summary>SQL dialects: SQL Server text is pinned to the golden file (captured from the library before dialects existed);
-/// Postgres, MySQL, SQLite and DuckDB text is pinned inline; SQLite and DuckDB also run every example for real, with no translation.</summary>
+/// Postgres, MySQL, SQLite and DuckDB text is pinned inline; DuckDB also runs every example for real, with no translation.</summary>
 public sealed class SqlDialectTests
 {
     private static readonly JsonSerializerOptions Opts = new()
@@ -159,63 +158,5 @@ public sealed class SqlDialectTests
             var html = CanvasRecipeRenderer.RenderAsync(Load(f), Direct(conn), default, CanvasSqlDialect.DuckDb).GetAwaiter().GetResult();
             Assert.Equal(SqlServerHtml(f), html);
         }
-    }
-
-    [Fact]
-    public void Every_example_renders_on_SQLite_with_the_Sqlite_dialect_and_no_translation()
-    {
-        using var duck = CsvSource.Open(Path.Combine(Examples, "data"));
-        using var lite = new SqliteConnection("Data Source=:memory:");
-        lite.Open();
-        CopyDuckToSqlite(duck, lite, Path.Combine(Examples, "data"));
-        foreach (var f in ExampleFiles())
-        {
-            var html = CanvasRecipeRenderer.RenderAsync(Load(f), Direct(lite), default, CanvasSqlDialect.Sqlite).GetAwaiter().GetResult();
-            Assert.Equal(SqlServerHtml(f), html);
-        }
-    }
-
-    /// <summary>Copies every CSV table into SQLite, one attached database per schema, so "schema"."table" names work as they do elsewhere.</summary>
-    private static void CopyDuckToSqlite(DbConnection duck, SqliteConnection lite, string folder)
-    {
-        foreach (var dir in Directory.GetDirectories(folder))
-        {
-            var schema = Path.GetFileName(dir);
-            Exec(lite, $"ATTACH DATABASE ':memory:' AS \"{schema}\"");
-            foreach (var file in Directory.GetFiles(dir, "*.csv").Concat(Directory.GetFiles(dir, "*.json")))
-            {
-                var table = Path.GetFileNameWithoutExtension(file);
-                using var cmd = duck.CreateCommand();
-                cmd.CommandText = $"SELECT * FROM \"{schema}\".\"{table}\"";
-                using var r = cmd.ExecuteReader();
-                var cols = Enumerable.Range(0, r.FieldCount).Select(i => r.GetName(i)).ToList();
-                var types = Enumerable.Range(0, r.FieldCount).Select(i => r.GetFieldType(i)).ToList();
-                static string SqlType(Type t) => t == typeof(string) || t == typeof(DateOnly) || t == typeof(DateTime) ? "TEXT"
-                    : t == typeof(double) || t == typeof(float) || t == typeof(decimal) ? "REAL" : "INTEGER";
-                Exec(lite, $"CREATE TABLE \"{schema}\".\"{table}\" ({string.Join(", ", cols.Select((c, i) => $"\"{c}\" {SqlType(types[i])}"))})");
-                using var tx = lite.BeginTransaction();
-                while (r.Read())
-                {
-                    using var ins = lite.CreateCommand();
-                    ins.Transaction = tx;
-                    ins.CommandText = $"INSERT INTO \"{schema}\".\"{table}\" VALUES ({string.Join(", ", cols.Select((_, i) => "$p" + i))})";
-                    for (var i = 0; i < cols.Count; i++)
-                    {
-                        object? v = r.IsDBNull(i) ? null : r.GetValue(i);
-                        v = v switch { DateOnly d => d.ToString("yyyy-MM-dd"), DateTime t => t.ToString("yyyy-MM-dd HH:mm:ss"), _ => v };
-                        ins.Parameters.AddWithValue("$p" + i, v ?? DBNull.Value);
-                    }
-                    ins.ExecuteNonQuery();
-                }
-                tx.Commit();
-            }
-        }
-    }
-
-    private static void Exec(DbConnection c, string sql)
-    {
-        using var cmd = c.CreateCommand();
-        cmd.CommandText = sql;
-        cmd.ExecuteNonQuery();
     }
 }

@@ -10,6 +10,6 @@ test('the report route returns the page with its blocks and the safe headers', a
   assert.match(res.headers.get('content-security-policy'), /default-src 'none'/);
   assert.strictEqual(res.headers.get('x-content-type-options'), 'nosniff');
   const html = await res.text();
-  for (const id of ['total', 'rows', 'by-region', 'by-month', 'top-products']) assert.ok(html.includes(id), `block ${id} is on the page`);
+  for (const id of ['total', 'rows', 'by-stage', 'by-month', 'top-accounts']) assert.ok(html.includes(id), `block ${id} is on the page`);
   assert.ok(!/<script/i.test(html), 'the page has no script');
 });

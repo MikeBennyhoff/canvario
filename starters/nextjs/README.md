@@ -1,8 +1,8 @@
-# Next.js starter (SQLite)
+# Next.js starter
 
-A Next.js app with one report page. It reads sample data from a SQLite file and draws the report with Canvario. The report page has no script. The same steps work in any Node server, and in Python by running the two `canvasctl` commands.
+A Next.js app with one report page. As shipped it draws the report from the repository's invented demo data (`examples/data`), so there is no database to install. The report page has no script. The same steps work in any Node server, and in Python by running the two `canvasctl` commands.
 
-## How it works
+## How it works with your database
 
 Canvario never touches your database. Three steps, all in your code:
 
@@ -10,11 +10,11 @@ Canvario never touches your database. Three steps, all in your code:
 2. Your code runs that SQL on your own database.
 3. `canvasctl draw` turns the rows into the page.
 
-The `bps-canvario` npm package does the loop for you: `render(recipe, runQuery, { dialect })`.
+The `bps-canvario` npm package does the loop for you: `render(recipe, runQuery, { dialect })`. Until you write `runQuery`, the starter calls `canvasctl render` on the demo data instead.
 
 ## Run it
 
-Needs Node.js 22.5 or later (SQLite is built in) and the `canvasctl` command.
+Needs Node.js 18.18 or later and the `canvasctl` command.
 
 `canvasctl` needs the [.NET 10 SDK](https://dotnet.microsoft.com/download) wherever the app runs: your own computer and the server you deploy to. Check that your host lets you install it; some serverless hosts do not.
 
@@ -28,16 +28,15 @@ Needs Node.js 22.5 or later (SQLite is built in) and the `canvasctl` command.
 | File | What it is |
 |---|---|
 | `report.json` | The report: one recipe. Change it and reload. Check it with `canvasctl validate report.json`. |
-| `lib/my-database.js` | **The one file to change to use your own database.** It runs the SQL and returns the rows. Your connection lives here only. |
-| `lib/report.js` | Loads the recipe, draws it, and holds the `dialect` (`sqlite` here) and the page headers. |
+| `lib/my-database.js` | **The one file to change to use your own database.** Empty as shipped, with an example. Your connection lives here only. |
+| `lib/report.js` | Loads the recipe, draws it, and holds the `dialect` and the page headers. |
 | `app/report/route.js` | The report route. Put your own sign-in check here. |
 | `app/page.js` | Your page, with the report in a frame. |
-| `seed.sql` | Invented sample data. The app creates `sample.db` from it the first time it runs. |
 
 ## Use your own database
 
-1. In `lib/my-database.js`, replace the SQLite connection with yours (`pg`, `mysql2`, `mssql`...). Keep the rule: an array of row objects, each value text, a number or null.
-2. In `lib/report.js`, change `dialect` to `postgres`, `sqlserver` or `mysql`.
+1. In `lib/my-database.js`, export your `runQuery` (`pg`, `mysql2`, `mssql`...). Keep the rule: an array of row objects, each value text, a number or null.
+2. In `lib/report.js`, set `dialect` to `postgres`, `sqlserver`, `mysql` or `sqlite`, and remove the demo function.
 3. In `report.json`, set `table` (and `schema` if you use one) and the column names in each block.
 
 ## Check list for an app that is not a toy

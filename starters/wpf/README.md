@@ -1,6 +1,6 @@
-# Windows 11 starter (WPF, SQLite)
+# Windows 11 starter (WPF)
 
-A desktop window that shows one report from a SQLite file, drawn by BPS.Canvario inside a locked-down WebView2. A Refresh button draws it again.
+A desktop window that shows one report from the repository's invented demo data (`examples/data`), drawn by BPS.Canvario inside a locked-down WebView2. A Refresh button draws it again. There is no database to install.
 
 ## Run it
 
@@ -14,16 +14,16 @@ To save a picture of the page and close (a check that it works): `CanvarioStarte
 | File | What it is |
 |---|---|
 | `report.json` | The report: one recipe. Check it with `canvasctl validate report.json`. |
-| `MyDatabase.cs` | **The one file to change to use your own database.** It runs the SQL Canvario writes and returns the rows. |
-| `MainWindow.xaml.cs` | Starts the web view, draws the report, handles Refresh. The `CanvasSqlDialect.Sqlite` argument says which SQL flavor to write. |
+| `MyDatabase.cs` | **The one file to change to use your own database.** As shipped it loads the demo CSV file in memory with DuckDB. |
+| `MainWindow.xaml.cs` | Starts the web view, draws the report, handles Refresh. The `CanvasSqlDialect.DuckDb` argument says which SQL flavor to write. |
 | `Lockdown.cs` | Copied from the Canvario viewer. No script, no links, no network, no downloads, no permissions in the page. **Do not loosen it.** |
-| `seed.sql` | Invented sample data. The app creates `sample.db` from it the first time it runs. |
 
 ## Use your own database
 
-1. In `MyDatabase.cs`, replace the SQLite connection with yours. Keep the rule: one dictionary per row, every value a string.
-2. In `MainWindow.xaml.cs`, change `CanvasSqlDialect.Sqlite` to `Postgres`, `SqlServer` or `MySql`.
+1. In `MyDatabase.cs`, replace the demo loading and the query function with your own driver. Keep the rule: one dictionary per row, every value a string.
+2. In `MainWindow.xaml.cs`, change `CanvasSqlDialect.DuckDb` to `Postgres`, `SqlServer`, `MySql` or `Sqlite`.
 3. In `report.json`, set `table` (and `schema`) and the column names in each block.
+4. In `Starter.csproj`, remove the DuckDB package and the demo data line.
 
 ## Notes
 

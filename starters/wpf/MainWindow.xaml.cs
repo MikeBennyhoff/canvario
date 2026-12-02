@@ -13,7 +13,7 @@ public partial class MainWindow : Window
 {
     private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true, Converters = { new JsonStringEnumConverter() } };
 
-    private readonly MyDatabase _db = MyDatabase.OpenSample(AppContext.BaseDirectory);
+    private readonly MyDatabase _db = MyDatabase.OpenDemo(AppContext.BaseDirectory);
     private readonly string? _screenshotPath = ReadScreenshotArgument();
     private bool _ready;
     private bool _screenshotArmed;
@@ -59,7 +59,7 @@ public partial class MainWindow : Window
             var problem = CanvasRecipeValidator.ValidateStructure(recipe.Blocks);
             if (problem is not null) { Status.Text = "This report is not valid: " + problem; return; }
 
-            var html = await CanvasRecipeRenderer.RenderAsync(recipe, _db.QueryAsync, default, CanvasSqlDialect.Sqlite);
+            var html = await CanvasRecipeRenderer.RenderAsync(recipe, _db.QueryAsync, default, CanvasSqlDialect.DuckDb);
             _screenshotArmed = true;
             Web.NavigateToString(html);   // the web view takes up to 2 MB of page this way; a larger page needs a file instead
             Status.Text = "Drawn at " + DateTime.Now.ToString("HH:mm:ss");

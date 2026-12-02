@@ -45,12 +45,12 @@ string html = await CanvasRecipeRenderer.RenderAsync(recipe, db.QueryAsync, ct, 
 2. Your code runs each `sql` on your own database and writes one JSON object, query id to an array of row objects: `{ "q1a2b...": [ { "Region": "East", "Value": "1200" } ] }`. Values are text, plain numbers or null.
 3. `canvasctl draw report.json --rows rows.json --dialect postgres --out page.html` writes the page. If it exits with code **3**, it printed more queries (a block asks a second question after seeing the first answer's rows): run those too, add their rows to the same file, and call `draw` again.
 
-Node has a wrapper that does the loop: `npm install bps-canvario`, then `const html = await render(recipe, async (sql) => rows, { dialect: 'postgres' })` where `rows` is an array of row objects. In Python, run the two commands with `subprocess` and read the JSON. Dialects: `sqlserver` (default), `postgres`, `sqlite`, `duckdb`, `mysql`. See `starters/nextjs-sqlite`.
+Node has a wrapper that does the loop: `npm install bps-canvario`, then `const html = await render(recipe, async (sql) => rows, { dialect: 'postgres' })` where `rows` is an array of row objects. In Python, run the two commands with `subprocess` and read the JSON. Dialects: `sqlserver` (default), `postgres`, `sqlite`, `duckdb`, `mysql`. See `starters/nextjs`.
 
 **Show the page**
-- Windows 11 app: a WebView2 with script off and navigation blocked; copy `Lockdown.cs` from `starters/wpf-sqlite`. Show it with `NavigateToString(html)`.
-- Web app: return the HTML from your own route and show it in an `<iframe sandbox>`, with `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src data:`. See `starters/aspnet-sqlite`.
-- Next.js or another Node server: return the HTML from a route handler with the same headers and show it in an `<iframe sandbox>`. See `starters/nextjs-sqlite`.
+- Windows 11 app: a WebView2 with script off and navigation blocked; copy `Lockdown.cs` from `starters/wpf`. Show it with `NavigateToString(html)`.
+- Web app: return the HTML from your own route and show it in an `<iframe sandbox>`, with `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src data:`. See `starters/aspnet`.
+- Next.js or another Node server: return the HTML from a route handler with the same headers and show it in an `<iframe sandbox>`. See `starters/nextjs`.
 
 **Never**
 - Never put a user's text into a recipe field without checking it is a real column or table name. The library refuses anything that is not a plain identifier, so keep that refusal.

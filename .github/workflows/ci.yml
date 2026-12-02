@@ -30,9 +30,9 @@ jobs:
 
       # From here on the packages are used the way a developer uses them: installed, not referenced as projects.
       - name: The ASP.NET starter installs the package and returns its report page
-        run: dotnet test starters/aspnet-sqlite-tests/Starter.Tests.csproj --nologo
+        run: dotnet test starters/aspnet-tests/Starter.Tests.csproj --nologo
       - name: The WPF starter builds against the package
-        run: dotnet build starters/wpf-sqlite/Starter.csproj --nologo
+        run: dotnet build starters/wpf/Starter.csproj --nologo
       - name: canvasctl installs as a tool from the package
         shell: pwsh
         run: |
@@ -43,7 +43,7 @@ jobs:
         working-directory: npm
         run: node --test
       - name: The Next.js starter returns its report page
-        working-directory: starters/nextjs-sqlite
+        working-directory: starters/nextjs
         run: npm install --no-audit --no-fund && npm test
         shell: pwsh
 

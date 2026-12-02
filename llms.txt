@@ -19,9 +19,9 @@ Use it in four steps: write a recipe, check it with `canvasctl validate report.j
 - [Threat model](docs/threat-model.md): why the page carries no script and what the viewer blocks.
 
 ## Starters
-- [ASP.NET web app with SQLite](starters/aspnet-sqlite/README.md)
-- [Windows 11 WPF app with SQLite](starters/wpf-sqlite/README.md)
-- [Next.js app with SQLite](starters/nextjs-sqlite/README.md)
+- [ASP.NET web app](starters/aspnet/README.md)
+- [Windows 11 WPF app](starters/wpf/README.md)
+- [Next.js app](starters/nextjs/README.md)
 
 ## Optional
 - [Viewer](docs/viewer.md): a Windows app that opens a recipe and the files beside it.

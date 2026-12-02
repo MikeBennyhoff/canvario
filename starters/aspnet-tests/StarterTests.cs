@@ -17,10 +17,10 @@ public sealed class StarterTests : IClassFixture<WebApplicationFactory<Program>>
 
         Assert.Equal(System.Net.HttpStatusCode.OK, response.StatusCode);
         Assert.StartsWith("text/html", response.Content.Headers.ContentType!.MediaType);
-        foreach (var id in new[] { "total", "rows", "by-region", "by-month", "top-products" })
+        foreach (var id in new[] { "total", "rows", "by-stage", "by-month", "top-accounts" })
             Assert.Contains(id, html);
-        Assert.Contains("West", html);       // a region from seed.sql
-        Assert.Contains("Widget", html);     // a product from seed.sql
+        Assert.Contains("Negotiation", html);   // a stage from the demo data
+        Assert.Contains("Fabrikam", html);      // an account from the demo data
         Assert.DoesNotContain("<script", html, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("default-src 'none'", response.Headers.GetValues("Content-Security-Policy").Single());
     }
