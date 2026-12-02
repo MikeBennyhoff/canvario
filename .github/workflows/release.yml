@@ -4,7 +4,7 @@ name: release
 # zip of the app folder, the checksums and the package list.
 #
 # It never runs on its own. Start it by hand: Actions, release, Run workflow.
-#   - Leave "Create a draft release" unticked for a trial build. The files are kept with the run for 14 days
+#   - Leave "Create a draft release" unticked for a test build. The files are kept with the run for 14 days
 #     (the Artifacts box on the run's page) and nothing else happens.
 #   - Tick it to also create a DRAFT release named v<version> with the files attached. A draft is visible only
 #     to people who can write to this repository. It becomes public when someone opens it on the Releases page
@@ -21,7 +21,7 @@ on:
         required: true
         default: 0.1.0
       draft_release:
-        description: Create a draft release with the files. Leave unticked for a trial build.
+        description: Create a draft release with the files. Leave unticked for a test build.
         type: boolean
         default: false
 

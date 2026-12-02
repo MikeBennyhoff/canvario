@@ -7,7 +7,7 @@ name: publish
 # npm (the package's Settings) are changed to match.
 #
 # It never runs on its own. Start it by hand: Actions, publish, Run workflow.
-# Leave both boxes unticked for a trial run that builds, tests and packs but publishes nothing.
+# Leave both boxes unticked for a test run that builds, tests and packs but publishes nothing.
 # A published version is permanent: nuget.org can hide (unlist) a version but never delete or replace it,
 # and npm allows removal only for a short time.
 # Order for a release: nuget.org first (the npm wrapper needs the canvasctl tool from there), then npm.
@@ -16,11 +16,11 @@ on:
   workflow_dispatch:
     inputs:
       push:
-        description: Push to nuget.org (permanent). Leave unticked for a trial run.
+        description: Push to nuget.org (permanent). Leave unticked for a test run.
         type: boolean
         default: false
       push_npm:
-        description: Publish to npm (permanent). Leave unticked for a trial run.
+        description: Publish to npm (permanent). Leave unticked for a test run.
         type: boolean
         default: false
 
