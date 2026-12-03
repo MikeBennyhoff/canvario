@@ -214,6 +214,9 @@ public static class CanvasRecipeRenderer
         var unionSql = CanvasSqlQueryBuilder.BuildUnionSeries(block.Query, schema, filters);
         var unionRows = await runQuery(unionSql, ct);
 
+        // An overlay with no table of its own reads the block's table when the block names one, like on any other bar. The sources above keep their own tables.
+        if (block.Table is not null) (table, schema, join) = (block.Table, block.Schema ?? schema, block.BlockJoin);
+
         var (overlayTbl, overlaySchema, overlayJoin) = ResolveOverlayContext(block.Query.OverlayTable, block.Query.OverlaySchema, block.Query.OverlayJoin, table, schema, join);
         List<Dictionary<string, object?>>? overlayRows = block.Query.OverlayMeasure is not null
             ? await runQuery(CanvasSqlQueryBuilder.BuildOverlay(overlayTbl, block.Query, overlaySchema, filters, overlayJoin), ct)
@@ -274,7 +277,7 @@ public static class CanvasRecipeRenderer
         }
         return plainBlock with
         {
-            Categories = categories, StackedSeries = singleSeries,
+            Categories = categories, StackedSeries = singleSeries, Highlights = null,
             OverlayLine = overlayLine, OverlayLabel = block.Query.OverlayMeasure,
             Overlay2Line = overlay2Line, Overlay2Label = block.Query.Overlay2Measure,
         };
@@ -419,6 +422,9 @@ public static class CanvasRecipeRenderer
                     Aggregate = source.Aggregate,
                     Dimension = source.DimensionColumn ?? block.Query.Dimension,
                     RenderAs = "table",
+                    // The cards decide which rows show: a lookup with their limit took its own top N and a card lost a segment it has.
+                    Limit = null,
+                    Sort = null,
                 };
                 var segRows = await runQuery(
                     CanvasSqlQueryBuilder.BuildTable(source.Table, segQuery, source.Schema ?? schema, filters, source.Join ?? join), ct);
@@ -432,7 +438,7 @@ public static class CanvasRecipeRenderer
         IReadOnlyDictionary<string, double>? marginNumeratorByLabel = null;
         if (block.Query.MarginMeasure is { } marginMeasure)
         {
-            var marginQuery = block.Query with { Measure = marginMeasure, RenderAs = "table" };
+            var marginQuery = block.Query with { Measure = marginMeasure, RenderAs = "table", Limit = null, Sort = null };
             var marginRows = await runQuery(
                 CanvasSqlQueryBuilder.BuildTable(block.Query.MarginTable ?? table, marginQuery,
                     block.Query.MarginSchema ?? schema, filters, block.Query.MarginJoin ?? join), ct);

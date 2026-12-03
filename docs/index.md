@@ -5,6 +5,7 @@ An open way to describe a report, and a free Windows viewer that shows it. A rep
 | Read this | If you want to |
 |---|---|
 | [`../spec/canvario-report-spec.md`](../spec/canvario-report-spec.md) | know exactly what a recipe is and when it is accepted |
+| [graph-reference.md](graph-reference.md) | see how each graph is drawn, its limits, what it will not do, and a recipe to copy |
 | [for-ai.md](for-ai.md) | give an AI agent its instructions for writing a report |
 | [writing-recipes.md](writing-recipes.md) | write a recipe yourself, starting from an example |
 | [common-mistakes.md](common-mistakes.md) | understand a message from `canvasctl` |

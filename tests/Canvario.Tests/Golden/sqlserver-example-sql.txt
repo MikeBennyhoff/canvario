@@ -33,7 +33,7 @@ SELECT [StageName], SUM([TotalPrice]) AS Value FROM [salesforce].[OpportunityLin
 SELECT [AccountId], COUNT([Id]) AS Value FROM [salesforce].[Opportunity] GROUP BY [AccountId] ORDER BY [AccountId] ASC;
 SELECT [AccountId], SUM([Amount]) AS Value FROM [salesforce].[Opportunity] GROUP BY [AccountId] ORDER BY [AccountId] ASC;
 ## 15-ranked-cards.json
-SELECT TOP 8 [AccountId], SUM([Amount]) AS Value FROM [salesforce].[Opportunity] GROUP BY [AccountId] ORDER BY [AccountId] ASC;
+SELECT TOP 8 [AccountId], SUM([Amount]) AS Value FROM [salesforce].[Opportunity] GROUP BY [AccountId] ORDER BY Value DESC;
 ## 16-kpi-sparkline.json
 SELECT SUM([Amount]) AS [Amount] FROM [salesforce].[Opportunity];
 SELECT [CloseDate], SUM([Amount]) AS Value FROM [salesforce].[Opportunity] GROUP BY [CloseDate] ORDER BY [CloseDate] ASC;

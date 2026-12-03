@@ -2,6 +2,6 @@
   "id": "ranked-cards", "title": "Accounts as cards", "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",
   "blocks": [
     { "id": "cards", "type": "Table", "title": "Accounts ranked by amount",
-      "query": { "measure": "Amount", "dimension": "AccountId", "limit": 8, "renderAs": "rankedCards", "valueType": "money" } }
+      "query": { "measure": "Amount", "dimension": "AccountId", "sort": "Value", "sortDir": "Descending", "limit": 8, "renderAs": "rankedCards", "valueType": "money" } }
   ]
 }

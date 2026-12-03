@@ -12,7 +12,7 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>canvasctl</ToolCommandName>
     <PackageId>BPS.Canvario.Tool</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>BPS</Authors>
     <Description>canvasctl: check a Canvario report recipe, draw it to an HTML page, print the schema and the AI prompts.</Description>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>

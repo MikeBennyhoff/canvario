@@ -204,8 +204,7 @@ public static class CanvasPage
             ? RenderStackedBarOrHeatMatrix(block, cats)
             : RenderPlainBarOrTreemap(block),
         CanvasBlockType.Line when block.LineSeries is { Count: > 0 } => RenderMultiLine(block),
-        CanvasBlockType.Line => NoteEmptyChart(block) + RenderChart(block, LineChart.Render(block.Points ?? Array.Empty<(string, double)>(), HighlightMap(block)),
-            valuesMaySparse: (block.Points?.Count ?? 0) > 8),
+        CanvasBlockType.Line => RenderPlainLine(block),
         CanvasBlockType.Table or CanvasBlockType.Matrix => RenderTable(block),
         CanvasBlockType.Text => RenderText(block),
         _ => "",
@@ -501,6 +500,15 @@ public static class CanvasPage
         if (points.Count == 0) CanvasRenderNotes.Fallback(block.Id, "values", "none", "the chart has no values: check the filter and the period");
         else if (points.All(p => p.Value == 0)) CanvasRenderNotes.Fallback(block.Id, "values", "all zero", "every value is zero: check the column and the filter");
         return "";
+    }
+
+    /// <summary>A one-series Line. INVARIANT: a line needs two points; with one the page shows the empty placeholder and a render note says there was one point, so it is not read as no data.</summary>
+    private static string RenderPlainLine(CanvasBlock block)
+    {
+        var points = block.Points ?? Array.Empty<(string, double)>();
+        NoteEmptyChart(block);
+        if (points.Count == 1) CanvasRenderNotes.Fallback(block.Id, "line", "no line", "there is only one point, and a line needs at least two; use a Bar or a Kpi");
+        return RenderChart(block, LineChart.Render(points, HighlightMap(block)), valuesMaySparse: points.Count > 8);
     }
 
     /// <summary>A plain (non-stacked) Bar block: draws as a treemap when the recipe asked

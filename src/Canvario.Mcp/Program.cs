@@ -14,7 +14,7 @@ public static class Program
         var builder = Host.CreateApplicationBuilder(args);
         // stdout carries the protocol, so every log line goes to stderr
         builder.Logging.AddConsole(o => o.LogToStandardErrorThreshold = LogLevel.Trace);
-        builder.Services.AddMcpServer(o => o.ServerInfo = new() { Name = "canvario", Version = "0.1.0" })
+        builder.Services.AddMcpServer(o => o.ServerInfo = new() { Name = "canvario", Version = "0.1.1" })
             .WithStdioServerTransport()
             .WithToolsFromAssembly();
         await builder.Build().RunAsync();

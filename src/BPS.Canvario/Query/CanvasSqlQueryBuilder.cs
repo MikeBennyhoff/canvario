@@ -251,8 +251,12 @@ public static class CanvasSqlQueryBuilder
         if (query.Measure != "ignored")
             throw new CanvasRecipeException(
                 "seriesSources leaf's own measure is unused — set it to \"ignored\" (same convention a Kpi breakdown leaf already uses for its own unused measure).");
+        var labels = new HashSet<string>(StringComparer.Ordinal);
         foreach (var src in query.SeriesSources)
         {
+            // NEVER: let two sources share a label: rows are matched back by label, so both segments would show the sum.
+            if (!labels.Add(src.SeriesLabel))
+                throw new CanvasRecipeException($"seriesSources uses seriesLabel '{src.SeriesLabel}' twice; give each source its own label.");
             if (src.DimensionColumn is null && query.Dimension is null)
                 throw new CanvasRecipeException(
                     $"seriesSources leaf needs dimension set, or every source needs its own dimensionColumn — source '{src.SeriesLabel}' has neither.");
@@ -303,12 +307,13 @@ public static class CanvasSqlQueryBuilder
     /// <summary>Builds the SELECT for a bar leaf's overlay line (<see cref="CanvasLeafQuery.OverlayMeasure"/>):
     /// same dimension buckets as the bars themselves, aggregating the overlay measure instead —
     /// reuses <see cref="BuildSeries"/> against a query record swapped to the overlay fields, so
-    /// the two never drift into two different GROUP BY/sort conventions.</summary>
+    /// the two never drift into two different GROUP BY/sort conventions.
+    /// INVARIANT: no limit. The bars decide which buckets show; a limited overlay took its own top N, and a bar outside it read 0 on the line.</summary>
     public static string BuildOverlay(string table, CanvasLeafQuery query, string? schema = null, IReadOnlyList<CanvasRecipeFilter>? filters = null, CanvasRecipeJoin? join = null)
     {
         if (query.OverlayMeasure is null)
             throw new CanvasRecipeException("BuildOverlay called without an OverlayMeasure.");
-        var overlayQuery = query with { Measure = query.OverlayMeasure, Aggregate = query.OverlayAggregate };
+        var overlayQuery = query with { Measure = query.OverlayMeasure, Aggregate = query.OverlayAggregate, Limit = null };
         return BuildSeries(table, overlayQuery, schema, filters, join);
     }
 
@@ -319,7 +324,7 @@ public static class CanvasSqlQueryBuilder
     {
         if (query.Overlay2Measure is null)
             throw new CanvasRecipeException("BuildOverlay2 called without an Overlay2Measure.");
-        var overlayQuery = query with { Measure = query.Overlay2Measure, Aggregate = query.Overlay2Aggregate };
+        var overlayQuery = query with { Measure = query.Overlay2Measure, Aggregate = query.Overlay2Aggregate, Limit = null };
         return BuildSeries(table, overlayQuery, schema, filters, join);
     }
 

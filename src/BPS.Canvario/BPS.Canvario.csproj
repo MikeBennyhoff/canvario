@@ -10,7 +10,7 @@
        OpenPackage leaves out Hierarchy\ (it stays internal, like Export-Canvario.ps1 does). A normal build or a project reference is unchanged. -->
   <PropertyGroup>
     <PackageId>BPS.Canvario</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>BPS</Authors>
     <Description>Turns a small JSON recipe into one self-contained HTML report page (charts, tiles, tables; no script). You supply the function that runs a SQL query, so your database connection stays in your own code.</Description>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>

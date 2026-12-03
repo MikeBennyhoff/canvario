@@ -13,10 +13,14 @@ public static class CsvSource
     private static readonly Regex Bracketed = new(@"\[(\w+)\]", RegexOptions.Compiled);
     private static readonly Regex Top = new(@"^\s*SELECT\s+TOP\s+(\d+)\s+", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
+    // INVARIANT: only the two null-to-zero calls of the period-movers query, matched whole, so text inside a filter value is never rewritten.
+    private static readonly Regex PeriodNullToZero = new(@"\bISNULL\((c\.CurVal|p\.PriorVal),0\)", RegexOptions.Compiled);
+
     /// <summary>T-SQL as CanvasSqlQueryBuilder emits it -> DuckDB.</summary>
     public static string Translate(string sql)
     {
         var s = Bracketed.Replace(sql.Trim().TrimEnd(';'), "\"$1\"");
+        s = PeriodNullToZero.Replace(s, "COALESCE($1,0)");
         var m = Top.Match(s);
         return m.Success ? $"SELECT {s[m.Length..]} LIMIT {m.Groups[1].Value}" : s;
     }

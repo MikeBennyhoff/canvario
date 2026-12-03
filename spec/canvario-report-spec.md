@@ -23,7 +23,7 @@ Words: MUST, SHOULD and MAY are used in their usual sense.
 | File | What |
 |---|---|
 | `spec/canvario-recipe.schema.json` | JSON Schema of a recipe |
-| `examples/*.json` | 17 recipes that are valid and draw against `examples/data` (one per idea) |
+| `examples/*.json` | 19 recipes that are valid and draw against `examples/data` (one per idea) |
 | `examples/data`, `examples/sources.json` | invented sample data and its mapping |
 | `conformance/cases.json` | the portable cases an implementation is checked against |
 | `scoring/` | tasks that measure how well an AI writes recipes (see `docs/scoring.md`) |
@@ -95,7 +95,7 @@ Presentations (`renderAs`), each falling back to the plain default **with a note
 | Block | Values |
 |---|---|
 | `Bar` | `bar` (default), `treemap`, `pie`, `donut`; with `seriesDimension`: `stackedBars` (default), `heatCells` |
-| `Kpi` | `value` (default), `sparkline` (needs `dimension`, runs a second query); with a breakdown: `rows` (default), `proportionalBar` |
+| `Kpi` | `value` (default), `sparkline` (needs `dimension`, runs a second query), `gauge` (needs `planMeasure` above zero, one measure and a value of zero or more); with a breakdown: `rows` (default), `proportionalBar` |
 | `Table` | `table` (default), `callout` (a short ranked list: sort `Value` descending, `limit` 5 to 10), `rankedCards` |
 
 More query fields, each used by one kind of block:
@@ -108,7 +108,7 @@ More query fields, each used by one kind of block:
 | Kpi total row | `totalLabel` with at least one of `totalCountColumn` / `totalValueMeasure`, and `totalDistinctByColumn` |
 | Stacked bar | `seriesDimension`: a second column whose values become stacked segments |
 | Overlays on a bar | `overlayMeasure` (+ `overlayAggregate`, `overlayTable`, `overlaySchema`, `overlayJoin`), and a second right-axis 0 to 100 % line `overlay2Measure` (+ the same family) |
-| Several tables in one bar | `seriesSources`: at least two `{ table, measure, seriesLabel, schema?, aggregate?, dimensionColumn?, join? }`; `measure` on the leaf is then the literal `"ignored"` |
+| Several tables in one bar | `seriesSources`: at least two `{ table, measure, seriesLabel, schema?, aggregate?, dimensionColumn?, join? }`, each with its own `seriesLabel`; `measure` on the leaf is then the literal `"ignored"` |
 | Period movers (table) | `priorPeriodColumn` with `currentPeriodStart`, `currentPeriodEndExclusive`, `priorPeriodStart`, `priorPeriodEndExclusive`: the change per dimension value between two windows |
 | Ranked cards | `sparklineDimension`, `segmentSources`, `marginMeasure` (+ `marginDenominator` `total` or `primary`, `marginTable`, `marginSchema`, `marginJoin`) |
 | Kpi sparkline | `sparklineTable`, `sparklineSchema`, `sparklineJoin` |
@@ -146,11 +146,11 @@ Unknown fields are **warnings**, not refusals.
 
 ## 9. Naming the data: sources
 
-`warehouseId` is a **logical source name**, not a connection. A recipe MUST NOT carry a server, a password, a path or a token. How a name becomes data is the implementation's business; the reference implementation reads CSV files:
+`warehouseId` is a **logical source name**, not a connection. A recipe MUST NOT carry a server, a password, a path or a token. How a name becomes data is the implementation's business; the reference implementation reads CSV and JSON files:
 
 - A `sources.json` beside the recipe: `{ "sources": { "sample-data": { "type": "csv", "folder": "data" } } }`. Only `"type": "csv"` exists in v0.1. The `folder` is relative to the file and MUST resolve **inside** the folder that holds `sources.json`; anything outside is refused.
 - With no `sources.json`, a folder called `data` beside the recipe is used.
-- Layout: `<folder>/<schema>/<table>.csv`, a header row, columns named as in the recipe. Folder and file names use letters, digits and underscores only. (A recipe's `schema` is the folder name; its `table` is the file name.)
+- Layout: `<folder>/<schema>/<table>.csv` (a header row) or `<table>.json` (an array of row objects), not both; columns named as in the recipe. Folder and file names use letters, digits and underscores only. (A recipe's `schema` is the folder name; its `table` is the file name.)
 - Cells are read as typed values and shown as invariant text.
 
 Live databases are outside v0.1.

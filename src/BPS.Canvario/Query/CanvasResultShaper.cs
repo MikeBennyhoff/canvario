@@ -150,7 +150,7 @@ public static class CanvasResultShaper
             var lines = results.Select((res, i) => new CanvasLineSeries(LabelOf(res.Measure), res.Measure.Style,
                 Enumerable.Range(0, categories.Count).Select(c => ToNullableDouble(raw[i].GetValueOrDefault(c))).ToList())).ToList();
             return new CanvasBlock(recipeBlock.Id, CanvasBlockType.Line, Title: recipeBlock.Title, Subtitle: recipeBlock.Subtitle,
-                Categories: categories, LineSeries: lines, ForecastFrom: query.ForecastFrom, RenderAs: query.RenderAs);
+                Categories: categories, LineSeries: lines, ForecastFrom: query.ForecastFrom, RenderAs: query.RenderAs, Caption: recipeBlock.Caption);
         }
 
         var columns = new List<string> { Humanize(dimCol) };
@@ -162,7 +162,7 @@ public static class CanvasResultShaper
             return (IReadOnlyList<string>)cells;
         }).ToList();
         return new CanvasBlock(recipeBlock.Id, CanvasBlockType.Table, Title: recipeBlock.Title, TableColumns: columns, TableRows: tableRows,
-            ValueColumnIndex: recipeBlock.Format?.ThresholdColumnIndex ?? 1, Thresholds: recipeBlock.Format?.Thresholds, RenderAs: "table");
+            ValueColumnIndex: recipeBlock.Format?.ThresholdColumnIndex ?? 1, Thresholds: recipeBlock.Format?.Thresholds, RenderAs: "table", Caption: recipeBlock.Caption);
     }
 
     /// <summary>Bucket positions in dimension order: numbers, else dates, else text; a value of another kind keeps the whole set in its given order.</summary>
@@ -296,7 +296,7 @@ public static class CanvasResultShaper
         }
 
         var lookup = rows.ToDictionaryTolerant(
-            r => (FormatLabel(r.GetValueOrDefault("Dim")), FormatLabel(r.GetValueOrDefault("Series"))),
+            r => (FormatLabel(r.GetValueOrDefault("Dim")), RawKey(r.GetValueOrDefault("Series"))),
             r => ToDouble(r.GetValueOrDefault("Value")));
 
         var stackedSeries = recipeBlock.Query!.SeriesSources!.Select(src => (
