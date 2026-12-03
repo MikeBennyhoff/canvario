@@ -8,7 +8,7 @@
 |---|---|---|---|
 | **Nothing yet** (now) | free | nothing | "Unknown publisher" and a SmartScreen warning |
 | **SignPath Foundation**, free signing for open-source projects | free | the conditions below | **SignPath Foundation**, not BPS |
-| **Azure Artifact Signing** (Microsoft, formerly Trusted Signing) | about $9.99 a month for up to 5,000 signatures (Basic) | an Azure subscription and identity validation of the organisation; generally available to organisations in the US, Canada, the EU and the UK, and to individuals in the US and Canada | the validated legal name of the organisation (BPS) |
+| **Azure Artifact Signing** (Microsoft, formerly Trusted Signing) | about $9.99 a month for up to 5,000 signatures (Basic) | an Azure subscription and identity validation of the organization; generally available to organizations in the US, Canada, the EU and the UK, and to individuals in the US and Canada | the validated legal name of the organization (BPS) |
 | A paid code-signing certificate from a certificate authority | varies | identity validation; a hardware key or a cloud signing service | the name on the certificate |
 
 A signature removes the "unknown publisher" label. It does not by itself remove the SmartScreen warning for a brand-new file: Windows also builds reputation from how many people download and run it. Expect the warning to ease over weeks, not vanish on day one.
@@ -48,7 +48,7 @@ GitHub also keeps a signed build record for the installer and the zip of each re
 
 Until the installer is signed, a person can still check what they downloaded and what is inside it:
 
-- **`SHA256SUMS.txt`** is written beside the installer by `tools/Publish-Viewer.ps1 -Installer`: the SHA-256 of `Canvario-Setup-<version>.exe` and of `Canvario.exe`. Publish it with the download. To check a download in PowerShell: `Get-FileHash .\Canvario-Setup-0.1.0.exe -Algorithm SHA256` and compare.
+- **`SHA256SUMS.txt`** is written beside the installer by `tools/Publish-Viewer.ps1 -Installer`: the SHA-256 of `Canvario-Setup-<version>.exe` and of `Canvario.exe`. Publish it with the download. To check a download in PowerShell: `Get-FileHash .\Canvario-Setup-0.1.1.exe -Algorithm SHA256` and compare.
 - **`Canvario-packages.json`** is the list of packages inside the viewer, with their versions and the packages they pull in (WebView2 and DuckDB.NET today). It is a plain bill of materials from NuGet, not the CycloneDX format (that needs a tool installed). The file name only is kept, never a path on the build PC.
 - **`tools/Check-Packages.ps1`** asks NuGet's advisory data about the packages the viewer, the command line and the MCP server ship, and fails on any **High** or **Critical** finding. It exits 2, "NOT CHECKED", when it cannot reach the data, never "clean". The CI runs it on every push and pull request.
 

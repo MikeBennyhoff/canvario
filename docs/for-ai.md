@@ -21,7 +21,7 @@ You are asked to make or change a report. A report is **one JSON file** (a recip
 - **Use the example's field names.** Do not invent fields; an unknown field is ignored and only warned about.
 - **Money and counts:** add `"valueType": "money"` for dollar amounts and `"valueType": "count"` for counts.
 - **Part of a whole:** use a `Bar` with `"renderAs": "pie"` or `"donut"` (up to 6 categories, no negative value) or `"treemap"` (up to 8). A pie or donut that cannot be drawn honestly comes back as a plain bar with a `NOTE`.
-- **Colour one bar or point:** add `"highlights": [{ "label": "Closed Won", "color": "yellow" }]` to the `Bar` or `Line` block (beside `query`, not inside it). The label is the bar's label as drawn. Colours: yellow, orange, red, green, blue, gray, never hex. If a person pasted a selection ("Selected part: bar \"Closed Won: 3.6M\""), the label is the text before the colon. Not drawn on a treemap or stacked bars; a label that matches nothing comes back as a `NOTE`.
+- **Color one bar or point:** add `"highlights": [{ "label": "Closed Won", "color": "yellow" }]` to the `Bar` or `Line` block (beside `query`, not inside it). The label is the bar's label as drawn. Colors: yellow, orange, red, green, blue, gray, never hex. If a person pasted a selection ("Selected part: bar \"Closed Won: 3.6M\""), the label is the text before the colon. Not drawn on a treemap or stacked bars; a label that matches nothing comes back as a `NOTE`.
 - **Ranking:** a `Table` with `"sort": "Value"`, `"sortDir": "Descending"` and a `limit`.
 - **Do not put connection details in the recipe.** `warehouseId` is only a name; `sources.json` says where the data is.
 - **Do not edit `sources.json` or the data** unless you were asked to.

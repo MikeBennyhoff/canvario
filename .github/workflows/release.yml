@@ -16,10 +16,10 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Version to build, for example 0.1.0 (no leading v)
+        description: Version to build, for example 0.1.1 (no leading v)
         type: string
         required: true
-        default: 0.1.0
+        default: 0.1.1
       draft_release:
         description: Create a draft release with the files. Leave unticked for a test build.
         type: boolean
@@ -47,7 +47,7 @@ jobs:
           "OUT=$env:RUNNER_TEMP\release" >> $env:GITHUB_ENV
       - name: The version is three numbers
         shell: pwsh
-        run: if ($env:VERSION -notmatch '^\d+\.\d+\.\d+$') { throw "Give a version like 0.1.0, not '$env:VERSION'." }
+        run: if ($env:VERSION -notmatch '^\d+\.\d+\.\d+$') { throw "Give a version like 0.1.1, not '$env:VERSION'." }
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:

@@ -49,7 +49,7 @@ Two models have been scored so far. Each run's answers, score table and settings
 
 ## The guide changed after these runs
 
-Both runs above used the guide as it was at set version `e6e84d56`. On 2026-11-13 the guide gained a line about `highlights` (colouring a named bar or point). No task asks for highlights and its example overlaps no task, so scores should not move, but the set version is now different: re-run before comparing a new score with these rows. A task that asks for a highlight is not in the set yet.
+Both runs above used the guide as it was at set version `e6e84d56`. On 2026-11-13 the guide gained a line about `highlights` (coloring a named bar or point). No task asks for highlights and its example overlaps no task, so scores should not move, but the set version is now different: re-run before comparing a new score with these rows. A task that asks for a highlight is not in the set yet.
 
 ## Known limits of this set (version `e6e84d56`)
 

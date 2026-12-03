@@ -10,7 +10,7 @@ It starts no other program, opens no network connection, holds no connection det
 |---|---|
 | `validate_report` | Checks a report file exactly as the viewer does and answers `OK` or lists the problems in plain words, plus notes such as "this chart is empty". The AI should call it after every edit. |
 | `render_report_page` | Draws the report and saves one self-contained `.html` page (no script, no other file). The page must be saved in the report's folder or the temp folder. Nothing is written if the report has problems. |
-| `get_instructions` | The rules for writing a report (shape, query, colouring one bar, what never to do), with the report file named first. |
+| `get_instructions` | The rules for writing a report (shape, query, coloring one bar, what never to do), with the report file named first. |
 | `read_selection` | What you have selected in the viewer right now (block ids, bars or rows by label, your note), read from `.canvario/<report file name>.selection.json`. |
 | `list_examples` / `get_example` | The shipped example reports, one line each, and the text of one to copy. |
 | `get_schema` | The JSON Schema of a report, generated from the same code the viewer uses. |

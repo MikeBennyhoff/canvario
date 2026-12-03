@@ -35,7 +35,7 @@ public static class CanvarioTools
         return $"Saved {Path.GetFullPath(outPath)} ({r.HtmlChars / 1024:N0} KB, drew in {r.DrawMs / 1000.0:0.0} s)." + Notes(r);
     }
 
-    [McpServerTool(Name = "get_instructions"), Description("The rules for writing a Canvario report (shape, query, colouring one bar, what never to do), with the report file named first. Read it before changing a report.")]
+    [McpServerTool(Name = "get_instructions"), Description("The rules for writing a Canvario report (shape, query, coloring one bar, what never to do), with the report file named first. Read it before changing a report.")]
     public static string GetInstructions([Description("Full path of the report .json file the person wants changed.")] string path) =>
         AiText.InstructionsFor(Path.GetFullPath(path));
 

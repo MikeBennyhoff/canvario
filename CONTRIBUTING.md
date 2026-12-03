@@ -4,7 +4,7 @@ Thank you for helping. Every pull request is reviewed by the maintainer, so smal
 
 ## Sign your commits (DCO)
 
-There is no contributor licence agreement. Instead every commit carries a sign-off saying you have the right to contribute it, under the [Developer Certificate of Origin](https://developercertificate.org/):
+There is no contributor license agreement. Instead every commit carries a sign-off saying you have the right to contribute it, under the [Developer Certificate of Origin](https://developercertificate.org/):
 
 ```
 git commit -s -m "Describe the change"
@@ -29,6 +29,6 @@ This adds a `Signed-off-by: Your Name <you@example.com>` line. A pull request wi
 
 Anything that makes the viewer fetch from the network, run a recipe's content, or hold credentials without a threat-model update.
 
-## Behaviour
+## Behavior
 
 Be kind and be specific. Disagree about the work, not the person.

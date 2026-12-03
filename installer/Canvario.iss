@@ -2,7 +2,7 @@
 ; Per-user install (no administrator needed). The installer is NOT signed, so Windows SmartScreen will warn: see docs\signing.md.
 
 #ifndef AppVersion
-  #define AppVersion "0.1.0"
+  #define AppVersion "0.1.1"
 #endif
 #ifndef SourceDir
   #error SourceDir must point at the published app folder (use tools\Publish-Viewer.ps1).

@@ -27,9 +27,9 @@ If the person pasted "Selected block" and "Selected part" lines, they point at t
 - `filters` (in a query or at the top of the recipe): `{ "column": "Amount", "min": "10000" }`, `{ "column": "StageName", "in": ["Closed Won"] }`, `"notIn"`.
 - `period` (top of the recipe): `{ "column": "CloseDate", "start": "2026-01-01", "endExclusive": "2026-07-01" }`.
 
-## Colouring one bar or point
+## Coloring one bar or point
 
-On a `Bar` or `Line` block, beside `query` (not inside it): `"highlights": [ { "label": "Closed Won", "color": "yellow" } ]`. `label` is the bar's or point's label as drawn (the `dimension` value). Colours: `yellow`, `orange`, `red`, `green`, `blue`, `gray`; never a hex code. If a person pasted `Selected part: bar "Closed Won: 3.6M"`, the label is the text before the colon. Not drawn on a treemap or stacked bars.
+On a `Bar` or `Line` block, beside `query` (not inside it): `"highlights": [ { "label": "Closed Won", "color": "yellow" } ]`. `label` is the bar's or point's label as drawn (the `dimension` value). Colors: `yellow`, `orange`, `red`, `green`, `blue`, `gray`; never a hex code. If a person pasted `Selected part: bar "Closed Won: 3.6M"`, the label is the text before the colon. Not drawn on a treemap or stacked bars.
 
 ## What the person has selected
 

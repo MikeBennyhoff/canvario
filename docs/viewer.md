@@ -10,7 +10,7 @@ Windows 11, 64-bit. Download from the [Releases page](https://github.com/MikeBen
 
 Under the menu, each button has a small picture and a short label, in three groups: **Open**, **Save** (saves what you typed in the code box), **PDF** and **Email**; then **Refresh** (read the file again, F5), **Code** (View code) and **History**; then the two blue AI buttons, **Select area** and **Copy for AI**. The buttons and the menu items are the same switches, so either one works. A button that is switched on (Code, History, Select area) has a clear outline. Hover a button for its name and shortcut.
 
-On the right is a **status chip** (hover it to see how long the page took to draw and how big it is): *Up to date*, *New version waiting*, *Problems (n)* or *No report open*. It only repeats what the coloured bars below say.
+On the right is a **status chip** (hover it to see how long the page took to draw and how big it is): *Up to date*, *New version waiting*, *Problems (n)* or *No report open*. It only repeats what the colored bars below say.
 
 - **Drag a report file (.json) onto the window** to open it.
 
@@ -109,7 +109,7 @@ Every page the viewer draws carries a strict Content-Security-Policy tag (no scr
 
 ## Save as PDF and print
 
-**File > Save as PDF** (Ctrl+S) and **File > Print** (Ctrl+P) use the page as drawn, with its colours. **File > Page layout (PDF)** chooses portrait or landscape and a scale (100, 90, 75 or 50 percent); it is remembered, and applies to Save as PDF. From a command line, `Canvario.exe report.json --pdf out.pdf` always uses portrait at 100 percent, saves the PDF and exits (exit code 0 on success): handy in a script.
+**File > Save as PDF** (Ctrl+S) and **File > Print** (Ctrl+P) use the page as drawn, with its colors. **File > Page layout (PDF)** chooses portrait or landscape and a scale (100, 90, 75 or 50 percent); it is remembered, and applies to Save as PDF. From a command line, `Canvario.exe report.json --pdf out.pdf` always uses portrait at 100 percent, saves the PDF and exits (exit code 0 on success): handy in a script.
 
 ## About
 

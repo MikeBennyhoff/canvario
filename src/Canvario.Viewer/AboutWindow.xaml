@@ -9,7 +9,7 @@
         <TextBlock TextWrapping="Wrap" Margin="0,0,0,10"
                    Text="Canvario is an open way to describe a report, and this is its free viewer. A report is one small file; any AI, editor or script can write it, and this window follows the file as it changes. A new version waits behind a banner until you load it, and a bad save never blanks the page you are looking at." />
         <TextBlock TextWrapping="Wrap" Margin="0,0,0,10"
-                   Text="The spec, the examples and the source are open under the Apache-2.0 licence. Canvario itself makes no network connections: it reads only the files you open." />
+                   Text="The spec, the examples and the source are open under the Apache-2.0 license. Canvario itself makes no network connections: it reads only the files you open." />
         <TextBlock Margin="0,0,0,2" Text="Made by BPS (Bennyhoff Products and Services)" FontWeight="SemiBold" />
         <DockPanel Margin="0,0,0,18">
             <Button DockPanel.Dock="Right" Content="Copy link" Padding="12,2" Margin="8,0,0,0" Click="OnCopyLink" />

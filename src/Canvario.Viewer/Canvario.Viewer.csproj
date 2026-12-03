@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Canvario</AssemblyName>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <RootNamespace>Canvario.Viewer.Windows</RootNamespace>
     <ApplicationIcon>..\..\assets\icons\editor.ico</ApplicationIcon>
     <Product>Canvario – The Open Canvas Editor</Product>

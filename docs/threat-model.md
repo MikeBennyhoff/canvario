@@ -32,14 +32,14 @@ Someone who can write a recipe file, a CSV file, a `sources.json`, or the text i
 | A bad save while someone is looking | The last good page stays; the problems are listed beside it | `ViewerStateTests` |
 | A new version while someone is reading | Waits behind a banner; the page never changes by itself | `ViewerStateTests` |
 | A script in the page | Does not run (a script that changes the page title was seen not to) | `Canvario --selftest` in the running window, run by `tools/Smoke-Viewer.ps1` |
-| A redirect (meta refresh) or a frame pointing at the web | Cancelled; the window stays on its own page | `--selftest` |
+| A redirect (meta refresh) or a frame pointing at the web | Canceled; the window stays on its own page | `--selftest` |
 | An image or style sheet from a web address | Refused at the network layer (any request to an http, https, ftp or file address gets a 403) | `--selftest` |
 | Developer tools, right-click menus, script dialogs, browser shortcut keys, web messages, host objects, downloads, permission prompts | Off or refused; the settings are read back from the running window | `--selftest` (settings read back); downloads and permissions are refused in code and not exercised |
 | History written next to the recipe | A copy of recipe text only, never data rows; a revert refuses if the file changed since you looked | `RecipeHistoryTests`, and a revert through the real window in `tools/Smoke-Viewer.ps1` |
 
 ## Known limits (be honest about these)
 
-- **Two lockdown pieces are not exercised live:** a person clicking a link, and a page asking for a new window. They need a click, so `--selftest` cannot do them. Both are one-line handlers (a navigation is cancelled; a new window is marked handled), and the redirect, frame and resource checks above go through the same handlers.
+- **Two lockdown pieces are not exercised live:** a person clicking a link, and a page asking for a new window. They need a click, so `--selftest` cannot do them. Both are one-line handlers (a navigation is canceled; a new window is marked handled), and the redirect, frame and resource checks above go through the same handlers.
 - **A draw that is given up on is not killed.** The viewer stops waiting after the time limit, but a query that ignores the cancel signal keeps running in the background until it ends. A deliberately slow recipe can keep a core busy for a while; it cannot take over the window.
 - **`allowedRoles` is ignored.** The viewer shows any recipe to whoever opens it. Do not rely on it to hide a report.
 - **Local files are only as private as the folder.** The viewer reads what it is pointed at and keeps nothing: it stores the last file name and the window size, never data.

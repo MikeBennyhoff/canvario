@@ -30,7 +30,7 @@ The messages below are the real ones, captured from the reference implementation
 | A misspelled column (`"Ammount"`) | `The report could not be drawn: ...` and the database's own message | Copy the name from the CSV header. |
 | A table that does not exist, or the wrong `schema` | `The report could not be drawn: Catalog Error: Table with name Opportunity does not exist!` | `schema` is the folder under `data`; `table` is the file name without `.csv`. |
 | A column that exists on both joined tables (`Id`) | `Binder Error: Ambiguous reference to column name "Id" ...` | Use a column that exists on one table only. |
-| Totalling a text column (`sum` of `StageName`) | `Binder Error: No function matches ... sum(VARCHAR)` | Total a number column, or use `"aggregate": "count"`. |
+| Totaling a text column (`sum` of `StageName`) | `Binder Error: No function matches ... sum(VARCHAR)` | Total a number column, or use `"aggregate": "count"`. |
 
 ## Accepted, drawn, and wrong: the quiet ones
 

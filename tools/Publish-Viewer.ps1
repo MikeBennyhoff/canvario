@@ -2,14 +2,14 @@
   Builds the Canvario viewer so it runs on a Windows 11 PC with nothing else installed (self-contained, win-x64), and optionally the installer.
 
   Usage (PowerShell 7, .NET 10 SDK; for -Installer also Inno Setup 6):
-    ./Publish-Viewer.ps1 -Out 'C:\full\path\to\empty-folder' [-Installer] [-Version 0.1.0]
+    ./Publish-Viewer.ps1 -Out 'C:\full\path\to\empty-folder' [-Installer] [-Version 0.1.1]
 
   Result: <Out>\app\Canvario.exe and its files; with -Installer also <Out>\Canvario-Setup-<Version>.exe (not signed: see docs/signing.md).
   It does not install anything and does not sign anything.
 #>
 param(
   [Parameter(Mandatory)] [string] $Out,
-  [string] $Version = '0.1.0',
+  [string] $Version = '0.1.1',
   [switch] $Installer,
   [switch] $Sign,            # sign the exe and the installer with Azure Artifact Signing (see Sign-Release.ps1, docs/signing.md)
   [string] $SigningMetadata, # full path of the signing metadata json
