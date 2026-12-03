@@ -42,7 +42,9 @@ var html = await CanvasRecipeRenderer.RenderAsync(recipe, db.QueryAsync, ct, Can
 |---|---|
 | ASP.NET or any .NET server | [`starters/aspnet`](starters/aspnet/README.md) |
 | Windows desktop (WPF with WebView2) | [`starters/wpf`](starters/wpf/README.md) |
-| Python, Node or any other language | the `canvasctl plan` and `draw` commands |
+| Python | [`starters/python`](starters/python/README.md) |
+| Node.js | [`starters/node`](starters/node/README.md) |
+| Any other language | the `canvasctl plan` and `draw` commands |
 
 **[docs/add-to-your-app.md](docs/add-to-your-app.md) is the developer guide**: install, the query function, the SQL dialects (SQL Server, PostgreSQL, MySQL, SQLite, DuckDB), showing the page safely, and a complete Python example.
 
@@ -54,7 +56,7 @@ The packages are on nuget.org: [`BPS.Canvario`](https://www.nuget.org/packages/B
 |---|---|
 | `spec/` | the Canvario Report Spec and its JSON Schema |
 | `examples/` | 19 recipes, one per idea, with invented sample data to draw them against |
-| `starters/` | two small working apps that draw a report from the demo data: ASP.NET and WPF |
+| `starters/` | small working apps that draw a report from the demo data: ASP.NET, WPF, Python and Node.js |
 | `conformance/` | portable cases that say when a recipe is accepted or refused, with the exact messages |
 | `docs/` | the developer guide, for an AI agent, writing recipes, common mistakes, scoring, threat model |
 | `scoring/` | 30 tasks that measure how well an AI writes recipes, and the reference answers |

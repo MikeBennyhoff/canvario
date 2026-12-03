@@ -1,0 +1,13 @@
+{
+  "name": "canvario-node-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@duckdb/node-api": "2.0.1-r.1"
+  },
+  "engines": { "node": ">=20" }
+}

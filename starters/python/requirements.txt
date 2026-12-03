@@ -1,0 +1,2 @@
+# Only the demo data needs this. Remove it when my_database.py reads your own database, and add your driver.
+duckdb>=1.1

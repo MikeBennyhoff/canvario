@@ -1,0 +1,13 @@
+{
+  "id": "sales-overview", "title": "Sales overview", "subtitle": "Invented demo data", "eyebrow": "STARTER",
+  "warehouseId": "sample-data", "schema": "salesforce", "table": "Opportunity",
+  "blocks": [
+    { "id": "numbers", "type": "Row", "children": [
+      { "id": "total", "type": "Kpi", "label": "Total amount", "query": { "measure": "Amount", "aggregate": "sum", "valueType": "money" } },
+      { "id": "rows", "type": "Kpi", "label": "Opportunities", "query": { "measure": "Id", "aggregate": "count", "valueType": "count" } }
+    ] },
+    { "id": "by-stage", "type": "Bar", "title": "Amount by stage", "query": { "measure": "Amount", "dimension": "StageName", "aggregate": "sum", "sort": "Value", "sortDir": "Descending", "valueType": "money" } },
+    { "id": "by-month", "type": "Line", "title": "Amount by close date", "query": { "measure": "Amount", "dimension": "CloseDate", "aggregate": "sum", "valueType": "money" } },
+    { "id": "top-accounts", "type": "Table", "title": "Top 10 accounts by amount", "query": { "measure": "Amount", "dimension": "AccountId", "aggregate": "sum", "sort": "Value", "sortDir": "Descending", "limit": 10, "valueType": "money" } }
+  ]
+}

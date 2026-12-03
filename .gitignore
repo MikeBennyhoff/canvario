@@ -5,3 +5,5 @@ obj/
 results/
 *.trx
 artifacts/
+node_modules/
+__pycache__/

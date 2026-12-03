@@ -21,6 +21,8 @@ Use it in four steps: write a recipe, check it with `canvasctl validate report.j
 ## Starters
 - [ASP.NET web app](starters/aspnet/README.md)
 - [Windows 11 WPF app](starters/wpf/README.md)
+- [Python web app](starters/python/README.md)
+- [Node.js web app](starters/node/README.md)
 
 ## Optional
 - [Viewer](docs/viewer.md): a Windows app that opens a recipe and the files beside it.

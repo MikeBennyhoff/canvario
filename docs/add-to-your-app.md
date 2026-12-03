@@ -24,7 +24,9 @@ Three things follow from this design:
 |---|---|---|
 | ASP.NET or any .NET server | The `BPS.Canvario` library | [`starters/aspnet`](../starters/aspnet/README.md) |
 | Windows desktop (WPF, and the same idea for WinForms or WinUI) | The `BPS.Canvario` library and a WebView2 | [`starters/wpf`](../starters/wpf/README.md) |
-| Python, Node, Go, Java, PHP or anything else | The `canvasctl` command: `plan`, then `draw` | [Any other language](#any-other-language) below |
+| Python | The `canvasctl` command: `plan`, then `draw` | [`starters/python`](../starters/python/README.md) |
+| Node.js | The `canvasctl` command: `plan`, then `draw` | [`starters/node`](../starters/node/README.md) |
+| Go, Java, PHP or anything else | The `canvasctl` command: `plan`, then `draw` | [Any other language](#any-other-language) below |
 
 All starters draw the same report from the invented demo data in [`../examples/data`](../examples/data), so there is no database to install.
 
@@ -46,7 +48,7 @@ dotnet tool install --global BPS.Canvario.Tool
 
 Both packages are on nuget.org: [BPS.Canvario](https://www.nuget.org/packages/BPS.Canvario) and [BPS.Canvario.Tool](https://www.nuget.org/packages/BPS.Canvario.Tool).
 
-**The starters are different:** they build against packages made from this repository's source. Run this once before you run a starter:
+**The .NET starters are different:** they build against packages made from this repository's source. The Python and Node.js starters use the published `canvasctl` tool. Run this once before you run a .NET starter:
 
 ```
 powershell -File tools\Pack-DevKit.ps1
