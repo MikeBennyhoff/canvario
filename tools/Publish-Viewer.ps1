@@ -4,8 +4,8 @@
   Usage (PowerShell 7, .NET 10 SDK; for -Installer also Inno Setup 6):
     ./Publish-Viewer.ps1 -Out 'C:\full\path\to\empty-folder' [-Installer] [-Version 0.1.1]
 
-  Result: <Out>\app\Canvario.exe and its files; with -Installer also <Out>\Canvario-Setup-<Version>.exe (not signed: see docs/signing.md).
-  It does not install anything and does not sign anything.
+  Result: <Out>\app\Canvario.exe and its files; with -Installer also <Out>\Canvario-Setup-<Version>.exe (signed only with -Sign: see docs/signing.md).
+  It does not install anything, and signs only with -Sign.
 #>
 param(
   [Parameter(Mandatory)] [string] $Out,

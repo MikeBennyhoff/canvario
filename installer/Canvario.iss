@@ -1,5 +1,5 @@
 ; Inno Setup 6 script for the Canvario viewer. Built by tools\Publish-Viewer.ps1 -Installer, which passes AppVersion, SourceDir and OutputDir.
-; Per-user install (no administrator needed). The installer is NOT signed, so Windows SmartScreen will warn: see docs\signing.md.
+; Per-user install (no administrator needed). Signed only when the release asks for it: see docs\signing.md.
 
 #ifndef AppVersion
   #define AppVersion "0.1.1"

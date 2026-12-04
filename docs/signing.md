@@ -1,6 +1,6 @@
 # Signing the Canvario installer
 
-**Today the installer and the viewer are not signed.** Windows SmartScreen will say "Windows protected your PC" the first time someone runs the installer, and they have to choose "More info", then "Run anyway". That is the honest state of a free download from a small project. This page says what the options are and what each one needs. It was checked on 13 November 2026; prices and rules change, so check the linked pages before acting.
+**From version 0.1.1 the viewer and its installer are signed** with Azure Artifact Signing; the publisher is Bennyhoff Products And Services LLC. Version 0.1.0 is not signed. Windows SmartScreen may still say "Windows protected your PC" for a new release until enough people have run it: choose "More info", check the publisher name, then "Run anyway". The options below are kept as the record of the choice; they were checked on 13 November 2026, and prices and rules change.
 
 ## The options
 
@@ -34,25 +34,27 @@ From SignPath's [terms](https://signpath.org/terms) (read 13 November 2026; they
 ## Recommended order
 
 1. Done: the repository is public and the `release` workflow (`.github/workflows/release.yml`) builds the installer.
-2. Ask SignPath about the WebView2 package. If yes, apply; if no, decide between Azure Artifact Signing and staying unsigned.
-3. Until a signature exists, offer the installer **and** the plain zip of the app folder, and say plainly on the download page that it is not signed and what the SmartScreen message will look like.
+2. Decided 2026-11-18: Azure Artifact Signing (setup below). SignPath was not applied for.
+3. Offer the installer **and** the plain zip of the app folder.
 
-## Verifying a download today
+## Verifying a download
 
-Each release is built by the `release` workflow on GitHub, which runs `tools/Publish-Viewer.ps1 -Installer` on the source in this repository. Anyone can build the same thing themselves; the build is the real proof until a signature exists.
+Each release is built by the `release` workflow on GitHub, which runs `tools/Publish-Viewer.ps1 -Installer` on the source in this repository. Anyone can build the same thing themselves; a build you make yourself is not signed.
 
-GitHub also keeps a signed build record for the installer and the zip of each release. With the GitHub command line installed, `gh attestation verify Canvario-Setup-<version>.exe --repo <owner>/<repository>` confirms the file was built by that workflow from this repository. It is not a Windows code signature and does not change the SmartScreen warning.
+From 0.1.1, right-click the installer, **Properties**, **Digital Signatures**: the signer is Bennyhoff Products And Services LLC.
+
+GitHub also keeps a signed build record for the installer and the zip of each release. With the GitHub command line installed, `gh attestation verify Canvario-Setup-<version>.exe --repo <owner>/<repository>` confirms the file was built by that workflow from this repository. It is separate from the Windows code signature.
 
 
-## Checksums, the package list and the vulnerability check (until signing is done)
+## Checksums, the package list and the vulnerability check
 
-Until the installer is signed, a person can still check what they downloaded and what is inside it:
+A person can also check what they downloaded and what is inside it:
 
 - **`SHA256SUMS.txt`** is written beside the installer by `tools/Publish-Viewer.ps1 -Installer`: the SHA-256 of `Canvario-Setup-<version>.exe` and of `Canvario.exe`. Publish it with the download. To check a download in PowerShell: `Get-FileHash .\Canvario-Setup-0.1.1.exe -Algorithm SHA256` and compare.
 - **`Canvario-packages.json`** is the list of packages inside the viewer, with their versions and the packages they pull in (WebView2 and DuckDB.NET today). It is a plain bill of materials from NuGet, not the CycloneDX format (that needs a tool installed). The file name only is kept, never a path on the build PC.
 - **`tools/Check-Packages.ps1`** asks NuGet's advisory data about the packages the viewer, the command line and the MCP server ship, and fails on any **High** or **Critical** finding. It exits 2, "NOT CHECKED", when it cannot reach the data, never "clean". The CI runs it on every push and pull request.
 
-None of this replaces signing: a checksum on the same web page as the download proves the file was not damaged, not that BPS made it.
+None of this replaces the signature: a checksum on the same web page as the download proves the file was not damaged, not that BPS made it.
 
 ## Azure Artifact Signing: setup (decided 2026-11-18)
 
@@ -66,7 +68,7 @@ BPS signs the Windows installers with **Azure Artifact Signing** (Basic, about $
 5. Create a **service principal** (app registration) used only for signing, and give it the **Artifact Signing Certificate Profile Signer** role on the profile. Role names are as Microsoft's documentation gives them; the portal may word them slightly differently.
 
 ### Signing in the release workflow (the normal way; no secret)
-1. On the app registration: **Certificates & secrets, Federated credentials, Add credential**, scenario **GitHub Actions deploying Azure resources**. Organization and repository: this repository's owner and name. Entity type: **Environment**, name `release`.
+1. On the app registration: **Certificates & secrets, Federated credentials, Add credential**, scenario **GitHub Actions deploying Azure resources**. Organization and repository: this repository's owner and name, and their numeric IDs (**Organization ID**, **Repository ID**). A repository made after mid-2026 sends the IDs in its sign-in subject, so leaving the placeholders in stops signing; `gh api repos/<owner>/<repository>` shows both (`owner.id` and `id`). Entity type: **Environment**, name `release`.
 2. In the GitHub repository: **Settings, Environments**, create `release`, add yourself as **required reviewer**, and limit it to the `main` branch.
 3. **Settings, Secrets and variables, Actions, Variables**: `AZURE_CLIENT_ID` (the app registration's client ID), `AZURE_TENANT_ID`, `SIGNING_ENDPOINT` (the account's **Account URI**), `SIGNING_ACCOUNT`, `SIGNING_PROFILE`. None is a secret.
 4. Run **Actions, release** with **Sign the app and the installer** ticked, and approve the run.
@@ -85,5 +87,4 @@ The app registration also needs a client secret; keep it in the password manager
 This signs the app exe, builds the installer with it, signs the installer, and writes the checksums of the signed files. Only the installer and the main exe are signed (each signed file counts against the 5,000 a month); the uninstaller and the DLLs are not. `tools/Sign-Release.ps1` can also be run alone on any file. A signature removes the "Unknown publisher" label; SmartScreen may still warn on a brand-new file until it has been downloaded enough.
 
 ### Status
-The scripts are built and refuse to run without the setup above; **signing has not been tried against a real account yet**. Until it is, the first signed release must be checked by hand: right-click the installer, Properties, Digital Signatures, and `signtool verify /pa`.
-
+Signing in the release workflow worked on 2026-12-04 and 0.1.1 was published signed. Signing on a build PC has not been tried.

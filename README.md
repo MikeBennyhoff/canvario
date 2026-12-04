@@ -15,7 +15,7 @@ A report is one JSON file, a *recipe*: which table to read, which blocks to show
 | `Canvario-Setup-<version>.exe` | The installer. Installs for your own account; no administrator needed. |
 | `Canvario-<version>-win-x64.zip` | The same app as a plain folder. Unzip anywhere and run `Canvario.exe`. |
 
-Nothing else has to be installed. **The files are not signed yet**, so Windows shows "Windows protected your PC" the first time: choose **More info**, then **Run anyway**. Each release is built by GitHub from the source in this repository and comes with checksums (`docs/signing.md` says how to check a download). `docs/viewer.md` is the guide to the app.
+Nothing else has to be installed. From version 0.1.1 the app and the installer are **signed** by Bennyhoff Products And Services LLC. Windows may still show "Windows protected your PC" on a new release: choose **More info**, check the publisher name, then **Run anyway**. Each release is built by GitHub from the source in this repository and comes with checksums (`docs/signing.md` says how to check a download). `docs/viewer.md` is the guide to the app.
 
 If the Releases page is empty, no version has been released yet; build it from source as shown next.
 
@@ -28,7 +28,7 @@ dotnet run --project src/Canvario.Cli -- validate --render examples/01-kpi-total
 dotnet run --project src/Canvario.Viewer -- examples/05-bar-by-stage.json
 ```
 
-The first command checks a recipe and draws it. The second opens it in the viewer: edit the file in any editor, or ask an AI to, and the viewer offers the new version behind a banner. A bad save never blanks the page you are looking at. The viewer also keeps a history you can go back through, saves PDFs and prints (`docs/viewer.md`). There is no signed installer yet (`docs/signing.md`).
+The first command checks a recipe and draws it. The second opens it in the viewer: edit the file in any editor, or ask an AI to, and the viewer offers the new version behind a banner. A bad save never blanks the page you are looking at. The viewer also keeps a history you can go back through, saves PDFs and prints (`docs/viewer.md`). `docs/signing.md` says how the releases are signed.
 
 ## Add reports to your own app
 

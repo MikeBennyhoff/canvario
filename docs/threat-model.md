@@ -43,7 +43,7 @@ Someone who can write a recipe file, a CSV file, a `sources.json`, or the text i
 - **A draw that is given up on is not killed.** The viewer stops waiting after the time limit, but a query that ignores the cancel signal keeps running in the background until it ends. A deliberately slow recipe can keep a core busy for a while; it cannot take over the window.
 - **`allowedRoles` is ignored.** The viewer shows any recipe to whoever opens it. Do not rely on it to hide a report.
 - **Local files are only as private as the folder.** The viewer reads what it is pointed at and keeps nothing: it stores the last file name and the window size, never data.
-- **No signing yet.** The installer is not signed with a trusted certificate, so Windows will warn when it is run. See `signing.md`.
+- **Signing says who built it, not that it is safe.** From 0.1.1 the app and the installer are signed; 0.1.0 is not. The DLLs and the uninstaller are not signed, and Windows may still warn on a new release. See `signing.md`.
 - **The installer has not been run on a clean machine.** It is built and the published app was run on a development PC; nobody has yet installed it on a fresh Windows 11 virtual machine.
 - **Live databases are out of scope for v0.1.** When they arrive they bring credentials, and this page will need a new section.
 
