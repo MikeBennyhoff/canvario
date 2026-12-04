@@ -6,8 +6,9 @@
 
   Needs (docs/signing.md has the one-time setup, mostly done by a person in the Azure portal):
     - the signing account, certificate profile and an identity that may sign (the "Artifact Signing Certificate Profile Signer" role)
-    - the sign-in for that identity in this session's environment: AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET (a service principal made for signing only)
-    - signtool.exe from the Windows SDK and Azure.CodeSigning.Dlib.dll from the Microsoft.Trusted.Signing.Client NuGet package
+    - a sign-in for that identity. In GitHub Actions: the azure/login step before this script (no secret). On a PC: AZURE_TENANT_ID,
+      AZURE_CLIENT_ID, AZURE_CLIENT_SECRET in this session (a service principal made for signing only)
+    - signtool.exe from the Windows SDK and Azure.CodeSigning.Dlib.dll from the Microsoft.ArtifactSigning.Client NuGet package
     - the metadata file: Endpoint, CodeSigningAccountName, CertificateProfileName (see tools/signing-metadata.example.json); it holds no secret
   Sign only the installer and the main exes, not every DLL: Basic allows 5,000 signatures a month and each signed file counts one.
   It never prints a secret, never signs a file that is already signed by the same publisher unless -Force, and exits non-zero if any file fails to sign or to verify.
@@ -31,8 +32,11 @@ if (-not $signtool) { throw 'signtool.exe was not found under C:\Program Files (
 $meta = Get-Content -LiteralPath $MetadataFile -Raw | ConvertFrom-Json
 foreach ($f in 'Endpoint', 'CodeSigningAccountName', 'CertificateProfileName') { if (-not $meta.$f -or $meta.$f -like '<*') { throw "The metadata file has no value for $f (copy tools/signing-metadata.example.json and fill it in)." } }
 if ((Get-Content -LiteralPath $MetadataFile -Raw) -match '(?i)secret|password|key"') { throw 'The metadata file must hold no secret: remove it. Sign-in comes from the AZURE_* environment variables.' }
-foreach ($v in 'AZURE_TENANT_ID', 'AZURE_CLIENT_ID', 'AZURE_CLIENT_SECRET') {
-  if (-not [Environment]::GetEnvironmentVariable($v)) { throw "$v is not set in this session. Set the three AZURE_* variables for the signing service principal (docs/signing.md)." }
+# In GitHub Actions the azure/login step has already signed in. A PC's own Azure sign-in is never used by accident.
+if ($env:GITHUB_ACTIONS -ne 'true') {
+  foreach ($v in 'AZURE_TENANT_ID', 'AZURE_CLIENT_ID', 'AZURE_CLIENT_SECRET') {
+    if (-not [Environment]::GetEnvironmentVariable($v)) { throw "$v is not set in this session. Set the three AZURE_* variables for the signing service principal (docs/signing.md)." }
+  }
 }
 
 $fails = 0

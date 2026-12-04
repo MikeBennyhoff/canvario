@@ -10,7 +10,10 @@ name: release
 #     to people who can write to this repository. It becomes public when someone opens it on the Releases page
 #     and chooses Publish release.
 #
-# The files are NOT signed: Windows SmartScreen warns the first time someone runs the installer. See docs/signing.md.
+# Signing: tick "Sign the app and the installer" to sign Canvario.exe and the setup file with Azure Artifact
+# Signing. It needs the one-time setup in docs/signing.md. Unticked, the files are NOT signed and Windows
+# SmartScreen warns the first time someone runs the installer.
+# The job uses the "release" environment: protect it with a required reviewer so nothing is signed unasked.
 
 on:
   workflow_dispatch:
@@ -24,6 +27,10 @@ on:
         description: Create a draft release with the files. Leave unticked for a test build.
         type: boolean
         default: false
+      sign:
+        description: Sign the app and the installer (needs the setup in docs/signing.md)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -33,12 +40,14 @@ jobs:
     # Only the main branch may make a release.
     if: github.ref == 'refs/heads/main'
     runs-on: windows-latest
+    environment: release     # the signing sign-in trusts this environment only
     permissions:
       contents: write        # to create the draft release
-      id-token: write        # for the build record below
+      id-token: write        # for the build record below and the signing sign-in
       attestations: write    # for the build record below
     env:
       VERSION: ${{ inputs.version }}
+      SIGN: ${{ inputs.sign }}
     steps:
       # The output folder is set in a step: the machine's temp folder is not known where job-wide values are set.
       - name: Choose the output folder
@@ -60,9 +69,54 @@ jobs:
           if (-not (Test-Path -LiteralPath 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')) { choco install innosetup --yes --no-progress }
           if (-not (Test-Path -LiteralPath 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')) { throw 'Inno Setup 6 could not be installed.' }
 
+      # Signing. None of these values is a secret: they are repository variables (docs/signing.md).
+      - name: Signing is set up
+        if: inputs.sign
+        shell: pwsh
+        env:
+          AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+          SIGNING_ENDPOINT: ${{ vars.SIGNING_ENDPOINT }}
+          SIGNING_ACCOUNT: ${{ vars.SIGNING_ACCOUNT }}
+          SIGNING_PROFILE: ${{ vars.SIGNING_PROFILE }}
+        run: |
+          $missing = 'AZURE_CLIENT_ID', 'AZURE_TENANT_ID', 'SIGNING_ENDPOINT', 'SIGNING_ACCOUNT', 'SIGNING_PROFILE' | Where-Object { -not [Environment]::GetEnvironmentVariable($_) }
+          if ($missing) { throw "Repository variables not set: $($missing -join ', '). See docs/signing.md." }
+          $meta = Join-Path $env:RUNNER_TEMP 'signing-metadata.json'
+          @{ Endpoint = $env:SIGNING_ENDPOINT; CodeSigningAccountName = $env:SIGNING_ACCOUNT; CertificateProfileName = $env:SIGNING_PROFILE; ExcludeCredentials = @('ManagedIdentityCredential') } | ConvertTo-Json | Set-Content -LiteralPath $meta -Encoding ascii
+          # The signing client library, from nuget.org at a fixed version.
+          $zip = Join-Path $env:RUNNER_TEMP 'signing-client.zip'
+          $dir = Join-Path $env:RUNNER_TEMP 'signing-client'
+          Invoke-WebRequest -Uri 'https://api.nuget.org/v3-flatcontainer/microsoft.artifactsigning.client/1.0.151/microsoft.artifactsigning.client.1.0.151.nupkg' -OutFile $zip
+          Expand-Archive -LiteralPath $zip -DestinationPath $dir
+          $dlib = Join-Path $dir 'bin\x64\Azure.CodeSigning.Dlib.dll'
+          if (-not (Test-Path -LiteralPath $dlib)) { throw 'Azure.CodeSigning.Dlib.dll is not where it was expected in the package.' }
+          "SIGNING_METADATA=$meta" >> $env:GITHUB_ENV
+          "SIGNING_DLIB=$dlib" >> $env:GITHUB_ENV
+      # No password is stored: GitHub proves to Azure which repository and environment is running.
+      - name: Sign in to Azure
+        if: inputs.sign
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
       - name: Build the app and the installer
         shell: pwsh
-        run: ./tools/Publish-Viewer.ps1 -Out $env:OUT -Installer -Version $env:VERSION
+        run: |
+          $more = @{}
+          if ($env:SIGN -eq 'true') { $more = @{ Sign = $true; SigningMetadata = $env:SIGNING_METADATA; SigningDlib = $env:SIGNING_DLIB } }
+          ./tools/Publish-Viewer.ps1 -Out $env:OUT -Installer -Version $env:VERSION @more
+      - name: The signatures verify
+        if: inputs.sign
+        shell: pwsh
+        run: |
+          foreach ($f in (Join-Path $env:OUT 'app\Canvario.exe'), (Join-Path $env:OUT "Canvario-Setup-$env:VERSION.exe")) {
+            $s = Get-AuthenticodeSignature -LiteralPath $f
+            if ($s.Status -ne 'Valid' -or -not $s.TimeStamperCertificate) { throw "Not signed and timestamped: $f ($($s.Status))" }
+            "Signed: $(Split-Path -Leaf $f) by $($s.SignerCertificate.Subject)"
+          }
       - name: The app starts on this clean machine and stays up
         shell: pwsh
         run: |
@@ -94,7 +148,7 @@ jobs:
             ${{ runner.temp }}/release/Canvario-packages.json
 
       # A signed record, kept by GitHub, that these exact files were built by this workflow from this commit.
-      # It is not a Windows code signature and does not change the SmartScreen warning.
+      # It is separate from the Windows code signature above.
       - name: Record where the files were built
         if: inputs.draft_release
         uses: actions/attest-build-provenance@v2
@@ -110,6 +164,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $notes = Join-Path $env:RUNNER_TEMP 'notes.md'
+          $signing = "**These files are not signed yet.** The first time you run the installer, Windows shows ""Windows protected your PC"". Choose **More info**, then **Run anyway**."
+          if ($env:SIGN -eq 'true') { $signing = "The app and the installer are **signed**. Windows may still warn on a new release until enough people have run it: choose **More info**, check the publisher name, then **Run anyway**." }
           @"
           ## Canvario – The Open Canvas Editor $env:VERSION for Windows 11 (64-bit)
 
@@ -120,7 +176,7 @@ jobs:
           | ``SHA256SUMS.txt`` | Checksums of the files above. |
           | ``Canvario-packages.json`` | The list of packages inside the app. |
 
-          **These files are not signed yet.** The first time you run the installer, Windows shows "Windows protected your PC". Choose **More info**, then **Run anyway**. See [docs/signing.md]($env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/blob/main/docs/signing.md).
+          $signing See [docs/signing.md]($env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/blob/main/docs/signing.md).
 
           To check a download in PowerShell, compare the result with ``SHA256SUMS.txt``:
 

@@ -63,12 +63,22 @@ BPS signs the Windows installers with **Azure Artifact Signing** (Basic, about $
 2. Create an **Artifact Signing account** (choose the region; its endpoint looks like `https://eus.codesigning.azure.net`). Pick the Basic tier.
 3. Give yourself the **Artifact Signing Identity Verifier** role on the account, then start **identity validation** for the organization (legal name, address, registration or tax documents). It can take hours to days. Microsoft's current rules on who may enroll (country, years in business) are on its FAQ page: if validation is refused, fall back to a code-signing certificate from a certificate authority.
 4. When validation passes, create a **certificate profile** of type **Public Trust** linked to that validation.
-5. Create a **service principal** (app registration) used only for signing, and give it the **Artifact Signing Certificate Profile Signer** role on the profile. Keep its secret in the password manager. Role names are as Microsoft's documentation gives them; the portal may word them slightly differently.
+5. Create a **service principal** (app registration) used only for signing, and give it the **Artifact Signing Certificate Profile Signer** role on the profile. Role names are as Microsoft's documentation gives them; the portal may word them slightly differently.
+
+### Signing in the release workflow (the normal way; no secret)
+1. On the app registration: **Certificates & secrets, Federated credentials, Add credential**, scenario **GitHub Actions deploying Azure resources**. Organization and repository: this repository's owner and name. Entity type: **Environment**, name `release`.
+2. In the GitHub repository: **Settings, Environments**, create `release`, add yourself as **required reviewer**, and limit it to the `main` branch.
+3. **Settings, Secrets and variables, Actions, Variables**: `AZURE_CLIENT_ID` (the app registration's client ID), `AZURE_TENANT_ID`, `SIGNING_ENDPOINT` (the account's **Account URI**), `SIGNING_ACCOUNT`, `SIGNING_PROFILE`. None is a secret.
+4. Run **Actions, release** with **Sign the app and the installer** ticked, and approve the run.
+
+### Signing on a build PC (only if the workflow cannot be used)
+The app registration also needs a client secret; keep it in the password manager.
+
 6. On the build PC, set `AZURE_TENANT_ID`, `AZURE_CLIENT_ID` and `AZURE_CLIENT_SECRET` for the signing session only. Never put them in a file in this repository.
-7. Get the signing client library: the NuGet package **Microsoft.Trusted.Signing.Client** (it holds `Azure.CodeSigning.Dlib.dll`), and the Windows SDK's **signtool** (already on the build PC). Keep the dll outside the repository.
+7. Get the signing client library: the NuGet package **Microsoft.ArtifactSigning.Client** (it holds `Azure.CodeSigning.Dlib.dll`), and the Windows SDK's **signtool** (already on the build PC). Keep the dll outside the repository.
 8. Copy `tools/signing-metadata.example.json` outside the repository, fill in the endpoint, account name and certificate profile name (no secret goes in it).
 
-### Each release
+### Each release on a build PC
 ```
 ./tools/Publish-Viewer.ps1 -Out 'F:\full\path\empty-folder' -Installer -Version 0.1.2 -Sign -SigningMetadata 'F:\full\path\signing-metadata.json' -SigningDlib 'F:\full\path\Azure.CodeSigning.Dlib.dll'
 ```
